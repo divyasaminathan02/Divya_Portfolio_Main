@@ -1,0 +1,179 @@
+@import "tailwindcss";
+
+@theme {
+  --color-sand: #E9DFD0;
+  --color-sand-soft: #E3D6C4;
+  --color-obsidian: #101010;
+  --color-charcoal: #191817;
+  --color-gold: #B69A68;
+  --color-gold-antique: #C6AC7E;
+  --color-umber: #4B4035;
+  --color-ivory: #F5EFE5;
+
+  --font-serif: "Cormorant Garamond", "Bodoni Moda", Georgia, serif;
+  --font-display: "Bodoni Moda", "Cormorant Garamond", Georgia, serif;
+  --font-sans: "Inter", -apple-system, BlinkMacSystemFont, "Segoe UI", sans-serif;
+}
+
+:root {
+  --bg-sand: #E9DFD0;
+  --bg-sand-soft: #E3D6C4;
+  --bg-obsidian: #101010;
+  --bg-charcoal: #191817;
+  --gold-champagne: #B69A68;
+  --gold-antique: #C6AC7E;
+  --ink-umber: #4B4035;
+  --ink-ivory: #F5EFE5;
+}
+
+@layer base {
+  html {
+    background-color: #E9DFD0;
+    color: #101010;
+    font-family: var(--font-sans);
+    scroll-behavior: smooth;
+    scroll-padding-top: 4.5rem;
+  }
+
+  body {
+    background-color: #E9DFD0;
+    color: #101010;
+    overflow-x: hidden;
+  }
+
+  ::selection {
+    background-color: rgba(182, 154, 104, 0.28);
+    color: #101010;
+  }
+
+  :focus-visible {
+    outline: 1.5px solid #C6AC7E;
+    outline-offset: 3px;
+  }
+}
+
+/* Luxury Editorial Typography Utilities */
+.font-editorial {
+  font-family: "Cormorant Garamond", Georgia, serif;
+}
+
+.font-monument {
+  font-family: "Bodoni Moda", "Cormorant Garamond", Georgia, serif;
+}
+
+.label-micro {
+  font-family: "Inter", sans-serif;
+  font-size: 0.6875rem;
+  letter-spacing: 0.24em;
+  text-transform: uppercase;
+  font-weight: 500;
+}
+
+/* Delicate Champagne-Gold Hairline Borders & Subtle Luminous Hover */
+.gold-border-fine {
+  border: 0.75px solid rgba(182, 154, 104, 0.42);
+  transition: border-color 420ms cubic-bezier(0.22, 1, 0.36, 1),
+    box-shadow 420ms cubic-bezier(0.22, 1, 0.36, 1),
+    transform 420ms cubic-bezier(0.22, 1, 0.36, 1);
+}
+
+.gold-border-fine:hover {
+  border-color: rgba(198, 172, 126, 0.82);
+  box-shadow: 0 0 22px rgba(182, 154, 104, 0.14), inset 0 0 12px rgba(198, 172, 126, 0.06);
+}
+
+.gold-border-dark {
+  border: 0.75px solid rgba(182, 154, 104, 0.34);
+  transition: border-color 420ms cubic-bezier(0.22, 1, 0.36, 1),
+    box-shadow 420ms cubic-bezier(0.22, 1, 0.36, 1);
+}
+
+.gold-border-dark:hover {
+  border-color: rgba(198, 172, 126, 0.78);
+  box-shadow: 0 0 26px rgba(198, 172, 126, 0.13), inset 0 0 14px rgba(198, 172, 126, 0.05);
+}
+
+.gold-hairline-h {
+  height: 0.75px;
+  background: linear-gradient(
+    90deg,
+    rgba(182, 154, 104, 0.08) 0%,
+    rgba(182, 154, 104, 0.58) 50%,
+    rgba(182, 154, 104, 0.08) 100%
+  );
+}
+
+.gold-hairline-left {
+  height: 0.75px;
+  background: linear-gradient(
+    90deg,
+    rgba(182, 154, 104, 0.72) 0%,
+    rgba(182, 154, 104, 0.25) 65%,
+    rgba(182, 154, 104, 0) 100%
+  );
+}
+
+.gold-hairline-v {
+  width: 0.75px;
+  background: linear-gradient(
+    180deg,
+    rgba(182, 154, 104, 0.06) 0%,
+    rgba(182, 154, 104, 0.5) 50%,
+    rgba(182, 154, 104, 0.06) 100%
+  );
+}
+
+/* Soft Editorial Botanical Sunlight Wash (Inspired by Reference Hero) */
+.hero-sunlight-wash {
+  background-color: #E9DFD0;
+  background-image:
+    radial-gradient(ellipse 68% 58% at 78% 24%, rgba(245, 239, 229, 0.52) 0%, rgba(233, 223, 208, 0) 68%),
+    linear-gradient(122deg, rgba(75, 64, 53, 0.06) 0%, rgba(233, 223, 208, 0) 34%, rgba(75, 64, 53, 0.05) 52%, rgba(245, 239, 229, 0.24) 72%, rgba(75, 64, 53, 0.04) 100%);
+}
+
+/* Subtle Architectural Paper Grain Overlay */
+.editorial-grain {
+  background-image: radial-gradient(rgba(75, 64, 53, 0.045) 0.5px, transparent 0.5px);
+  background-size: 18px 18px;
+}
+
+/* Custom Understated Scrollbar */
+::-webkit-scrollbar {
+  width: 7px;
+  height: 7px;
+}
+
+::-webkit-scrollbar-track {
+  background: #191817;
+}
+
+::-webkit-scrollbar-thumb {
+  background: rgba(182, 154, 104, 0.55);
+}
+
+::-webkit-scrollbar-thumb:hover {
+  background: #C6AC7E;
+}
+
+/* Slow Seal Rotation */
+@keyframes slow-spin {
+  from {
+    transform: rotate(0deg);
+  }
+  to {
+    transform: rotate(360deg);
+  }
+}
+
+.animate-seal {
+  animation: slow-spin 34s linear infinite;
+}
+
+@media (prefers-reduced-motion: reduce) {
+  html {
+    scroll-behavior: auto;
+  }
+  .animate-seal {
+    animation: none;
+  }
+}
