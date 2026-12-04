@@ -29,7 +29,7 @@ export default function HeroSection() {
   return (
     <section
       id="hero"
-      className="relative min-h-screen hero-sunlight-wash text-[#101010] pt-24 sm:pt-28 pb-10 sm:pb-14 overflow-x-clip flex flex-col justify-between"
+      className="relative min-h-screen hero-sunlight-wash text-[#171511] pt-24 sm:pt-28 pb-10 sm:pb-14 overflow-x-clip flex flex-col justify-between"
     >
       {/* Subtle architectural paper grain */}
       <div
@@ -53,13 +53,13 @@ export default function HeroSection() {
           transition={{ duration: 0.7, ease: EASE_EDITORIAL }}
           className="flex items-center justify-between gap-4 pb-4 relative"
         >
-          <span className="label-micro text-[#2C251F] truncate">
+          <span className="label-micro text-[#39342C] truncate">
             {PERSONAL_INFO.headlineTag}
           </span>
 
           <div className="flex items-center gap-2.5 shrink-0">
-            <DiamondSparkle className="w-3 h-3 text-[#8C6D3B]" />
-            <span className="label-micro text-[#2C251F]">
+            <DiamondSparkle className="w-3 h-3 text-[#806B43]" />
+            <span className="label-micro text-[#39342C]">
               PORTFOLIO / {PERSONAL_INFO.editionYear}
             </span>
           </div>
@@ -71,7 +71,7 @@ export default function HeroSection() {
             animate={{ scaleX: 1 }}
             transition={{ duration: 1.05, delay: 0.15, ease: EASE_EDITORIAL }}
             style={{ transformOrigin: '0% 50%' }}
-            className="absolute bottom-0 inset-x-0 h-[1.5px] bg-gradient-to-r from-[#A88955] via-[#C6AC7E] to-[#A88955]/35 shadow-[0_0_8px_rgba(198,172,126,0.28)]"
+            className="absolute bottom-0 inset-x-0 h-[1.5px] bg-gradient-to-r from-[#9E8050] via-[#D2B77F] to-[#9E8050]/40 shadow-[0_0_10px_rgba(210,183,127,0.28)]"
           />
         </motion.div>
 
@@ -85,14 +85,14 @@ export default function HeroSection() {
               transition={{ duration: 0.65, delay: 0.1, ease: EASE_EDITORIAL }}
               className="inline-flex items-center gap-3 mb-5"
             >
-              <span className="w-9 h-[1.5px] bg-[#A88955]" />
-              <span className="label-micro text-[#8C6D3B]">
+              <span className="w-9 h-[1.5px] bg-[#9E8050]" />
+              <span className="label-micro text-[#806B43]">
                 Personal Engineering Portfolio
               </span>
             </motion.div>
 
             {/* Oversized Editorial Serif Name */}
-            <h1 className="font-monument uppercase text-[#101010] font-normal tracking-[-0.015em] leading-[0.95] text-[clamp(2.2rem,8.2vw,5.4rem)] lg:text-[clamp(3.35rem,5.2vw,5.4rem)]">
+            <h1 className="font-monument uppercase text-[#171511] font-normal tracking-[-0.015em] leading-[0.95] text-[clamp(2.2rem,8.2vw,5.4rem)] lg:text-[clamp(3.35rem,5.2vw,5.4rem)]">
               <span className="block overflow-hidden pb-1">
                 <motion.span
                   initial={{ y: '100%', opacity: 0 }}
@@ -177,7 +177,7 @@ export default function HeroSection() {
                   rel="noreferrer"
                   aria-label="Open Resume PDF in new tab"
                   title="Open Resume PDF in new tab"
-                  className="inline-flex items-center justify-center px-3.5 bg-[#191817] text-[#C6AC7E] border-y-[1.5px] border-r-[1.5px] border-[#B69A68] hover:bg-[#C6AC7E] hover:text-[#101010] transition-colors"
+                  className="inline-flex items-center justify-center px-3.5 bg-[#49382C] text-[#D2B77F] border-y-[1.5px] border-r-[1.5px] border-[#C6AC7E] hover:bg-[#D2B77F] hover:text-[#171511] transition-colors"
                 >
                   <ArrowUpRight className="w-4 h-4" />
                 </a>

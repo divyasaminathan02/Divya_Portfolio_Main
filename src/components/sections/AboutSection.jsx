@@ -47,7 +47,7 @@ export default function AboutSection({ onOpenLightbox }) {
   return (
     <section
       id="about"
-      className="relative bg-[#E3D6C4] text-[#101010] py-24 sm:py-32 overflow-x-clip border-t-[1.5px] border-[#A88955]"
+      className="relative bg-[#E3D6C4] text-[#171511] py-24 sm:py-32 overflow-x-clip border-t-[1.5px] border-[#9E8050]"
     >
       {/* Subtle architectural paper grain */}
       <div
@@ -59,7 +59,7 @@ export default function AboutSection({ onOpenLightbox }) {
         {/* SECTION MASTHEAD STRIP */}
         <EditorialReveal>
           <div className="flex items-center gap-4 mb-12 sm:mb-16">
-            <span className="label-micro text-[#8C6D3B] shrink-0">
+            <span className="label-micro text-[#806B43] shrink-0">
               02 — About Me &amp; Education
             </span>
             <motion.div
@@ -80,8 +80,8 @@ export default function AboutSection({ onOpenLightbox }) {
         <div className="grid grid-cols-1 lg:grid-cols-12 gap-12 lg:gap-12 items-start">
           {/* LEFT — EDITORIAL BIOGRAPHY (7 columns) */}
           <EditorialReveal className="lg:col-span-7">
-            <p className="label-micro text-[#8C6D3B] mb-3">Biography</p>
-            <h2 className="font-monument uppercase text-4xl sm:text-5xl lg:text-[56px] font-normal tracking-[-0.015em] leading-[1.02] text-[#101010]">
+            <p className="label-micro text-[#806B43] mb-3">Biography</p>
+            <h2 className="font-monument uppercase text-4xl sm:text-5xl lg:text-[56px] font-normal tracking-[-0.015em] leading-[1.02] text-[#171511]">
               {PERSONAL_INFO.aboutHeading}
             </h2>
 
@@ -92,19 +92,19 @@ export default function AboutSection({ onOpenLightbox }) {
               viewport={{ once: true, amount: 0.4 }}
               transition={{ duration: 0.85, delay: 0.1, ease: EASE_EDITORIAL }}
               style={{ transformOrigin: '0% 50%' }}
-              className="w-28 h-[2px] bg-gradient-to-r from-[#A88955] via-[#C6AC7E] to-transparent shadow-[0_0_8px_rgba(198,172,126,0.28)] my-7 sm:my-8"
+              className="w-28 h-[2px] bg-gradient-to-r from-[#9E8050] via-[#D2B77F] to-transparent shadow-[0_0_10px_rgba(210,183,127,0.28)] my-7 sm:my-8"
             />
 
             <div className="space-y-5 max-w-2xl">
-              <p className="font-editorial text-2xl sm:text-[28px] font-medium text-[#101010] leading-[1.42]">
+              <p className="font-editorial text-2xl sm:text-[28px] font-medium text-[#171511] leading-[1.42]">
                 {PERSONAL_INFO.aboutParagraphs[0]}
               </p>
 
-              <p className="text-base sm:text-[17px] text-[#2C251F] leading-[1.82]">
+              <p className="text-base sm:text-[17px] text-[#39342C] leading-[1.82]">
                 {PERSONAL_INFO.aboutParagraphs[1]}
               </p>
 
-              <p className="pl-5 border-l-2 border-[#A88955] text-base sm:text-[17px] text-[#2C251F] leading-[1.82]">
+              <p className="pl-5 border-l-2 border-[#9E8050] text-base sm:text-[17px] text-[#39342C] leading-[1.82]">
                 {PERSONAL_INFO.aboutParagraphs[2]}
               </p>
             </div>
@@ -184,17 +184,17 @@ export default function AboutSection({ onOpenLightbox }) {
           <GoldCornerFrame
             dark
             cornerSize={16}
-            className="bg-[#101010] text-[#F5EFE5] p-7 sm:p-11 lg:p-14 shadow-[0_30px_80px_-34px_rgba(16,16,16,0.55)]"
+            className="bg-[#312820] text-[#F5EFE5] p-7 sm:p-11 lg:p-14 shadow-[0_30px_80px_-34px_rgba(16,16,16,0.55)]"
           >
             {/* Top College Feature Header */}
-            <div className="flex flex-wrap items-center justify-between gap-4 pb-6 border-b-[1.5px] border-[#C6AC7E]/45">
+            <div className="flex flex-wrap items-center justify-between gap-4 pb-6 border-b-[1.5px] border-[#D2B77F]/55">
               <div className="flex items-center gap-3">
-                <DiamondSparkle className="w-3 h-3 text-[#C6AC7E]" />
-                <span className="label-micro text-[#C6AC7E]">
+                <DiamondSparkle className="w-3 h-3 text-[#D2B77F]" />
+                <span className="label-micro text-[#D2B77F]">
                   {college.label} — {college.eyebrow}
                 </span>
               </div>
-              <span className="px-4 py-1.5 text-xs font-semibold uppercase tracking-[0.22em] border-[1.5px] border-[#C6AC7E]/75 text-[#F5EFE5] bg-[#191817]">
+              <span className="px-4 py-1.5 text-xs font-semibold uppercase tracking-[0.22em] border-[1.5px] border-[#D2B77F] text-[#F5EFE5] bg-[#49382C]">
                 {college.period}
               </span>
             </div>
@@ -255,12 +255,12 @@ export default function AboutSection({ onOpenLightbox }) {
                     className="pointer-events-none hidden sm:block absolute -top-3 -right-3 bottom-3 left-3 border-[0.5px] border-[#B69A68]/30"
                   />
 
-                  <GoldCornerFrame dark cornerSize={12} className="relative bg-[#191817] p-2.5">
+                  <GoldCornerFrame dark cornerSize={12} className="relative bg-[#49382C] p-2.5">
                     {primaryCollegePhoto ? (
                       <button
                         type="button"
                         onClick={() => openPhotoInLightbox(primaryCollegePhoto.src)}
-                        className="group relative block w-full aspect-[4/5] overflow-hidden bg-[#101010] cursor-pointer"
+                        className="group relative block w-full aspect-[4/5] overflow-hidden bg-[#292722] cursor-pointer"
                       >
                         <motion.img
                           src={primaryCollegePhoto.src}
@@ -271,38 +271,38 @@ export default function AboutSection({ onOpenLightbox }) {
                           transition={{ duration: 0.9, ease: EASE_EDITORIAL }}
                           className="w-full h-full object-cover transition-transform duration-700 group-hover:scale-[1.03]"
                         />
-                        <div className="absolute inset-x-0 bottom-0 bg-gradient-to-t from-[#101010]/85 via-[#101010]/30 to-transparent p-4 flex items-end justify-between gap-2">
-                          <span className="text-xs text-[#F5EFE5]/90 text-left">
+                        <div className="absolute inset-x-0 bottom-0 bg-gradient-to-t from-[#292722]/90 via-[#292722]/35 to-transparent p-4 flex items-end justify-between gap-2">
+                          <span className="text-xs text-[#F5EFE5] text-left">
                             {primaryCollegePhoto.caption || college.institution}
                           </span>
-                          <Expand className="w-3.5 h-3.5 text-[#C6AC7E] shrink-0" />
+                          <Expand className="w-3.5 h-3.5 text-[#D2B77F] shrink-0" />
                         </div>
                       </button>
                     ) : (
-                      <div className="relative aspect-[4/5] w-full bg-gradient-to-b from-[#191817] to-[#121110] flex flex-col justify-between p-6 sm:p-8 text-center">
+                      <div className="relative aspect-[4/5] w-full bg-gradient-to-b from-[#49382C] to-[#312820] flex flex-col justify-between p-6 sm:p-8 text-center">
                         <div
                           aria-hidden="true"
-                          className="pointer-events-none absolute inset-3.5 border-[0.5px] border-[#B69A68]/22"
+                          className="pointer-events-none absolute inset-3.5 border border-[#D2B77F]/45"
                         />
-                        <div className="relative z-10 flex items-center justify-between text-[10px] uppercase tracking-[0.22em] text-[#C6AC7E]/80">
+                        <div className="relative z-10 flex items-center justify-between text-xs uppercase tracking-[0.2em] text-[#D2B77F]">
                           <span>Campus Feature</span>
                           <span>{college.period}</span>
                         </div>
 
                         <div className="relative z-10 my-auto py-4">
-                          <span className="font-monument text-5xl sm:text-6xl font-normal text-[#B69A68]/20 block leading-none select-none">
+                          <span className="font-monument text-5xl sm:text-6xl font-normal text-[#D2B77F]/30 block leading-none select-none">
                             SECE
                           </span>
-                          <p className="mt-4 font-editorial text-2xl font-light text-[#F5EFE5]">
+                          <p className="mt-4 font-editorial text-2xl font-medium text-[#F5EFE5]">
                             College Photograph
                           </p>
-                          <p className="mt-2 text-xs text-[#F5EFE5]/55 leading-relaxed max-w-[230px] mx-auto">
+                          <p className="mt-2 text-xs text-[#E8DFD1] leading-relaxed max-w-[230px] mx-auto">
                             Add campus or engineering photographs in{' '}
-                            <code className="text-[#C6AC7E]">src/data/personal.js</code>
+                            <code className="text-[#D2B77F]">src/data/personal.js</code>
                           </p>
                         </div>
 
-                        <div className="relative z-10 pt-3 border-t border-[#B69A68]/20 flex items-center justify-center gap-2 text-[10px] uppercase tracking-[0.2em] text-[#C6AC7E]/75">
+                        <div className="relative z-10 pt-3 border-t border-[#D2B77F]/35 flex items-center justify-center gap-2 text-xs uppercase tracking-[0.18em] text-[#D2B77F]">
                           <Images className="w-3.5 h-3.5" />
                           <span>public/assets/academics/</span>
                         </div>

@@ -35,7 +35,7 @@ export default function CertificatePreviewCard({
       dark={dark}
       cornerSize={10}
       className={`overflow-hidden ${
-        dark ? 'bg-[#101010] text-[#F5EFE5]' : 'bg-[#E9DFD0] text-[#101010]'
+        dark ? 'bg-[#292722] text-[#F5EFE5]' : 'bg-[#E9DFD0] text-[#171511]'
       } ${compact ? 'p-4' : 'p-5 sm:p-6'}`}
     >
       <div className="grid grid-cols-1 sm:grid-cols-12 gap-5 items-center">
@@ -44,17 +44,17 @@ export default function CertificatePreviewCard({
           type="button"
           onClick={handlePreview}
           className={`sm:col-span-5 group relative block w-full overflow-hidden border-[1.5px] ${
-            dark ? 'border-[#C6AC7E]/70 bg-[#191817]' : 'border-[#A88955] bg-[#E3D6C4]'
+            dark ? 'border-[#D2B77F]/85 bg-[#363129]' : 'border-[#9E8050] bg-[#E3D6C4]'
           } cursor-pointer`}
           aria-label={`Preview ${certificate.title}`}
         >
           {isPdf ? (
             <div className="aspect-[16/11] flex flex-col items-center justify-center p-4 text-center">
-              <FileText className="w-7 h-7 text-[#C6AC7E] mb-2 stroke-[1.5]" />
-              <span className="label-micro text-[#C6AC7E]">Original PDF</span>
+              <FileText className="w-7 h-7 text-[#D2B77F] mb-2 stroke-[1.5]" />
+              <span className="label-micro text-[#D2B77F]">Original PDF</span>
             </div>
           ) : (
-            <div className="aspect-[16/11] overflow-hidden bg-[#191817]">
+            <div className="aspect-[16/11] overflow-hidden bg-[#363129]">
               <img
                 src={certificate.src}
                 alt={certificate.title || `${organization} certificate`}
@@ -68,7 +68,7 @@ export default function CertificatePreviewCard({
         {/* Organization, Role & Actions */}
         <div className="sm:col-span-7 flex flex-col justify-between gap-3">
           <div>
-            <p className={`label-micro ${dark ? 'text-[#C6AC7E]' : 'text-[#8C6D3B]'}`}>
+            <p className={`label-micro ${dark ? 'text-[#D2B77F]' : 'text-[#806B43]'}`}>
               Verified Internship Certificate
             </p>
             <h4 className="mt-1.5 font-editorial text-2xl sm:text-3xl font-medium leading-snug">
@@ -76,7 +76,7 @@ export default function CertificatePreviewCard({
             </h4>
             <p
               className={`mt-1 text-xs uppercase tracking-[0.18em] font-medium ${
-                dark ? 'text-[#E3D6C4]' : 'text-[#2C251F]'
+                dark ? 'text-[#E8DFD1]' : 'text-[#39342C]'
               }`}
             >
               {role || certificate.role}

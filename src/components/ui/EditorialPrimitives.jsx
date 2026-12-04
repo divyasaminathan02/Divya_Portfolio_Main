@@ -25,12 +25,12 @@ export function GoldCornerFrame({
   const borderClass = dark
     ? hoverGlow
       ? 'gold-border-dark'
-      : 'border-[1.5px] border-[#C6AC7E]/65'
+      : 'border-[1.5px] border-[#D2B77F]/75'
     : hoverGlow
       ? 'gold-border-fine'
-      : 'border-[1.5px] border-[#A88955]';
+      : 'border-[1.5px] border-[#9E8050]';
 
-  const tickColor = dark ? 'border-[#C6AC7E]' : 'border-[#8C6D3B]';
+  const tickColor = dark ? 'border-[#D2B77F]' : 'border-[#806B43]';
 
   return (
     <div className={`relative ${borderClass} ${className}`}>
@@ -114,7 +114,7 @@ export function CircularSeal({ monogram = 'SD', ringText = 'AI ENGINEER • FULL
           />
         </defs>
         <text
-          fill="#2C251F"
+          fill="#39342C"
           fontSize="7.6"
           fontWeight="600"
           letterSpacing="2.3"
@@ -126,7 +126,7 @@ export function CircularSeal({ monogram = 'SD', ringText = 'AI ENGINEER • FULL
         </text>
       </svg>
       <div className="absolute inset-0 flex items-center justify-center">
-        <span className="font-editorial text-3xl sm:text-4xl font-semibold tracking-wider text-[#8C6D3B]">
+        <span className="font-editorial text-3xl sm:text-4xl font-semibold tracking-wider text-[#806B43]">
           {monogram}
         </span>
       </div>
@@ -307,7 +307,7 @@ export function AssetViewerModal({ modalState, onClose }) {
           animate={{ opacity: 1 }}
           exit={{ opacity: 0 }}
           transition={{ duration: 0.25 }}
-          className="fixed inset-0 z-[60] bg-[#101010]/94 backdrop-blur-md flex items-center justify-center p-4 sm:p-8"
+          className="fixed inset-0 z-[60] bg-[#292722]/94 backdrop-blur-md flex items-center justify-center p-4 sm:p-8"
           onClick={onClose}
           role="dialog"
           aria-modal="true"
@@ -317,7 +317,7 @@ export function AssetViewerModal({ modalState, onClose }) {
             animate={{ opacity: 1, scale: 1, y: 0 }}
             exit={{ opacity: 0, scale: 0.96, y: 12 }}
             transition={{ duration: 0.3, ease: [0.22, 1, 0.36, 1] }}
-            className="relative w-full max-w-5xl bg-[#191817] border-[1.5px] border-[#C6AC7E]/80 shadow-[0_0_24px_rgba(198,172,126,0.2)] p-5 sm:p-7 max-h-[90vh] flex flex-col"
+            className="relative w-full max-w-5xl bg-[#312820] border-2 border-[#D2B77F] shadow-[0_0_24px_rgba(210,183,127,0.28)] p-5 sm:p-7 max-h-[90vh] flex flex-col"
             onClick={(e) => e.stopPropagation()}
           >
             {/* Header */}
