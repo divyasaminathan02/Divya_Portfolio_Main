@@ -43,14 +43,14 @@ export default function Navbar({ activeSection }) {
       <header
         className={`fixed top-0 inset-x-0 z-40 transition-all duration-300 ${
           scrolled
-            ? 'bg-[#40202E]/96 backdrop-blur-md border-b border-[#C6AC7E]/75 shadow-[0_10px_28px_-14px_rgba(32,14,22,0.55)]'
-            : 'bg-[#542638]/92 backdrop-blur-sm border-b border-[#C6AC7E]/45'
+            ? 'bg-[#F5EFE5]/96 backdrop-blur-md border-b-[1.5px] border-[#C6AC7E] shadow-[0_10px_26px_-18px_rgba(84,38,56,0.22)]'
+            : 'bg-[#F5EFE5]/92 backdrop-blur-sm border-b-[1.5px] border-[#C6AC7E]/90'
         }`}
       >
         {/* Subtle champagne-gold reading progress line */}
         <motion.div
           style={{ scaleX: smoothProgress, transformOrigin: '0% 50%' }}
-          className="absolute top-0 left-0 right-0 h-[2px] bg-[#D2B77F]"
+          className="absolute top-0 left-0 right-0 h-[2px] bg-[#C6AC7E]"
         />
 
         <div className="max-w-7xl mx-auto px-5 sm:px-8 lg:px-10 h-16 sm:h-[74px] flex items-center justify-between gap-4">
@@ -60,14 +60,14 @@ export default function Navbar({ activeSection }) {
             onClick={(e) => handleNavClick(e, 'hero')}
             className="flex items-center gap-3 group shrink-0"
           >
-            <span className="w-9 h-9 rounded-[4px] flex items-center justify-center border-[1.5px] border-[#C6AC7E] text-[#F5EFE5] bg-[#40202E] font-editorial text-base font-semibold tracking-widest group-hover:border-[#D2B77F] group-hover:text-[#D2B77F] transition-all duration-300">
+            <span className="w-9 h-9 rounded-[4px] flex items-center justify-center border-[1.5px] border-[#C6AC7E] text-[#542638] bg-[#E9DFD0]/70 font-editorial text-base font-semibold tracking-widest group-hover:border-[#542638] group-hover:text-[#79465A] transition-all duration-300">
               {PERSONAL_INFO.monogram}
             </span>
             <div className="hidden sm:block leading-none">
-              <span className="block text-[12.5px] font-semibold uppercase tracking-[0.18em] text-[#F5EFE5] group-hover:text-[#D2B77F] transition-colors">
+              <span className="block text-[12.5px] font-semibold uppercase tracking-[0.18em] text-[#542638] group-hover:text-[#79465A] transition-colors">
                 {PERSONAL_INFO.shortName}
               </span>
-              <span className="block text-[10.5px] font-semibold tracking-[0.18em] uppercase mt-1 text-[#D2B77F]">
+              <span className="block text-[10.5px] font-semibold tracking-[0.18em] uppercase mt-1 text-[#79465A]">
                 AI &amp; Full-Stack
               </span>
             </div>
@@ -86,8 +86,8 @@ export default function Navbar({ activeSection }) {
                   onClick={(e) => handleNavClick(e, item.id)}
                   className={`relative py-2 text-[12px] font-semibold uppercase tracking-[0.14em] whitespace-nowrap transition-colors duration-250 group ${
                     active
-                      ? 'text-[#D2B77F]'
-                      : 'text-[#F5EFE5]/90 hover:text-[#D2B77F]'
+                      ? 'text-[#542638]'
+                      : 'text-[#542638]/88 hover:text-[#79465A]'
                   }`}
                 >
                   {item.label}
@@ -95,7 +95,7 @@ export default function Navbar({ activeSection }) {
                     <motion.span
                       layoutId="activeNavGoldLine"
                       transition={{ type: 'spring', stiffness: 320, damping: 30 }}
-                      className="absolute left-0 right-0 -bottom-0.5 h-[2px] bg-[#D2B77F]"
+                      className="absolute left-0 right-0 -bottom-0.5 h-[2px] bg-[#C6AC7E]"
                     />
                   ) : (
                     <span className="absolute left-0 right-0 -bottom-0.5 h-[1.5px] bg-[#C6AC7E] scale-x-0 group-hover:scale-x-100 origin-left transition-transform duration-300" />
@@ -106,13 +106,13 @@ export default function Navbar({ activeSection }) {
           </nav>
 
           {/* Right Controls */}
-          <div className="flex items-center gap-2.5 shrink-0">
+          <div className="flex items-center gap-2 shrink-0">
             <a
               href={PERSONAL_INFO.resumeFile}
               download={PERSONAL_INFO.resumeFileName}
-              className="hidden md:inline-flex items-center gap-1.5 px-4 py-2 text-[11px] uppercase tracking-[0.18em] btn-gold-primary"
+              className="hidden md:inline-flex items-center gap-1.5 px-4 py-2 rounded-[4px] bg-[#542638] text-[#F5EFE5] border-[1.5px] border-[#542638] text-[11px] font-semibold uppercase tracking-[0.18em] shadow-[0_6px_16px_-10px_rgba(84,38,56,0.45)] hover:bg-[#713448] hover:border-[#C6AC7E] hover:-translate-y-0.5 transition-all duration-300"
             >
-              <Download className="w-3.5 h-3.5" />
+              <Download className="w-3.5 h-3.5 text-[#F5EFE5]" />
               <span>Resume</span>
             </a>
 
@@ -122,7 +122,7 @@ export default function Navbar({ activeSection }) {
               rel="noreferrer"
               aria-label="Open Resume PDF in new tab"
               title="Open Resume PDF in new tab"
-              className="hidden md:inline-flex items-center justify-center p-2 btn-outline-dark"
+              className="hidden md:inline-flex items-center justify-center p-2 rounded-[4px] bg-[#E9DFD0]/45 text-[#542638] border-[1.5px] border-[#542638] hover:border-[#C6AC7E] hover:bg-[#C6AC7E]/25 hover:-translate-y-0.5 transition-all duration-300"
             >
               <ArrowUpRight className="w-3.5 h-3.5" />
             </a>
@@ -130,7 +130,7 @@ export default function Navbar({ activeSection }) {
             <button
               type="button"
               onClick={() => setMobileOpen(true)}
-              className="xl:hidden inline-flex items-center gap-2 px-3.5 py-2 btn-outline-dark cursor-pointer"
+              className="xl:hidden inline-flex items-center gap-2 px-3.5 py-2 rounded-[4px] bg-[#E9DFD0]/55 text-[#542638] border-[1.5px] border-[#542638] hover:border-[#C6AC7E] hover:bg-[#C6AC7E]/25 transition-all duration-300 cursor-pointer"
               aria-label="Open menu"
             >
               <span className="text-xs font-semibold uppercase tracking-[0.18em] hidden sm:inline">

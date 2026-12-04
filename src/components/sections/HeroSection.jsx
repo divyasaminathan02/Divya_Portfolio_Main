@@ -162,13 +162,13 @@ export default function HeroSection() {
               transition={{ duration: 0.72, delay: 0.58, ease: EASE_EDITORIAL }}
               className="mt-8 sm:mt-9 flex flex-wrap items-center gap-4"
             >
-              <div className="inline-flex items-stretch">
+              <div className="inline-flex items-stretch gap-2">
                 <a
                   href={PERSONAL_INFO.resumeFile}
                   download={PERSONAL_INFO.resumeFileName}
-                  className="group inline-flex items-center gap-3 px-6 sm:px-7 py-3.5 text-xs uppercase tracking-[0.2em] rounded-l-[4px] bg-[#C6AC7E] text-[#542638] border-[1.5px] border-[#C6AC7E] font-semibold hover:bg-[#D2B77F] hover:border-[#542638] hover:-translate-y-0.5 transition-all duration-300 shadow-[0_8px_20px_-14px_rgba(64,32,46,0.35)]"
+                  className="group inline-flex items-center gap-3 px-6 sm:px-7 py-3.5 text-xs uppercase tracking-[0.2em] rounded-[4px] bg-[#542638] text-[#F5EFE5] border-[1.5px] border-[#542638] font-semibold shadow-[0_10px_22px_-12px_rgba(84,38,56,0.45)] hover:bg-[#713448] hover:border-[#C6AC7E] hover:-translate-y-0.5 transition-all duration-300"
                 >
-                  <Download className="w-4 h-4 transition-transform duration-300 group-hover:translate-y-0.5" />
+                  <Download className="w-4 h-4 text-[#F5EFE5] transition-transform duration-300 group-hover:translate-y-0.5" />
                   <span>Download Resume</span>
                 </a>
                 <a
@@ -177,7 +177,7 @@ export default function HeroSection() {
                   rel="noreferrer"
                   aria-label="Open Resume PDF in new tab"
                   title="Open Resume PDF in new tab"
-                  className="inline-flex items-center justify-center px-3.5 rounded-r-[4px] bg-[#D2B77F] text-[#542638] border-y-[1.5px] border-r-[1.5px] border-[#C6AC7E] hover:bg-[#542638] hover:text-[#F5EFE5] hover:border-[#542638] transition-colors duration-300"
+                  className="inline-flex items-center justify-center px-3.5 rounded-[4px] bg-[#E9DFD0]/55 text-[#542638] border-[1.5px] border-[#542638] hover:border-[#C6AC7E] hover:bg-[#C6AC7E]/25 hover:-translate-y-0.5 transition-all duration-300"
                 >
                   <ArrowUpRight className="w-4 h-4" />
                 </a>
