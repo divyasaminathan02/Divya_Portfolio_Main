@@ -25,7 +25,7 @@ const EASE = [0.22, 1, 0.36, 1];
 
 /**
  * Minimalist Luxury Editorial Chessboard Composition
- * Styled strictly in Deep Black (#101010), Warm Beige (#E9DFD0), and Champagne Gold (#B69A68).
+ * Styled strictly in Deep Black (#24151A), Warm Beige (#E9DFD0), and Champagne Gold (#B69A68).
  */
 function EditorialChessComposition() {
   const files = ['a', 'b', 'c', 'd', 'e', 'f'];
@@ -44,24 +44,24 @@ function EditorialChessComposition() {
       {/* Decorative Floating Chess Piece Medallions (Desktop only — never obstructs board or text) */}
       <div
         aria-hidden="true"
-        className="hidden xl:flex absolute -top-5 -left-6 z-20 w-12 h-12 bg-[#49382C] border-[1.5px] border-[#D2B77F] shadow-[0_0_12px_rgba(210,183,127,0.28)] items-center justify-center text-2xl text-[#D2B77F] animate-float-gentle"
+        className="hidden xl:flex absolute -top-5 -left-6 z-20 w-12 h-12 bg-[#713448] border-[1.5px] border-[#D2B77F] shadow-[0_0_12px_rgba(210,183,127,0.28)] items-center justify-center text-2xl text-[#D2B77F] animate-float-gentle"
       >
         ♔
       </div>
       <div
         aria-hidden="true"
-        className="hidden xl:flex absolute -bottom-5 -right-6 z-20 w-12 h-12 bg-[#49382C] border-[1.5px] border-[#D2B77F] shadow-[0_0_12px_rgba(210,183,127,0.28)] items-center justify-center text-2xl text-[#D2B77F] animate-float-gentle-alt"
+        className="hidden xl:flex absolute -bottom-5 -right-6 z-20 w-12 h-12 bg-[#713448] border-[1.5px] border-[#D2B77F] shadow-[0_0_12px_rgba(210,183,127,0.28)] items-center justify-center text-2xl text-[#D2B77F] animate-float-gentle-alt"
       >
         ♘
       </div>
 
-      <GoldCornerFrame dark cornerSize={14} className="relative bg-[#363129] p-5 sm:p-7">
+      <GoldCornerFrame dark cornerSize={14} className="relative bg-[#713448] p-5 sm:p-7">
       <div className="flex items-center justify-between text-xs uppercase tracking-[0.24em] text-[#D2B77F] pb-4 mb-4 border-b border-[#D2B77F]/75">
         <span>64 Squares · Foresight</span>
         <span>State-Level Competitor</span>
       </div>
 
-      <div className="relative aspect-square w-full max-w-[400px] mx-auto border-[1.5px] border-[#C6AC7E]/55 p-2 bg-[#292722]">
+      <div className="relative aspect-square w-full max-w-[400px] mx-auto border-[1.5px] border-[#C6AC7E]/55 p-2 bg-[#541F32]">
         <div className="grid grid-cols-6 grid-rows-6 w-full h-full border-[1.5px] border-[#D2B77F]/85">
           {ranks.map((rank, rIdx) =>
             files.map((file, fIdx) => {
@@ -74,14 +74,14 @@ function EditorialChessComposition() {
                   transition={{ duration: 0.25 }}
                   className={`relative flex items-center justify-center select-none transition-colors ${
                     isLight
-                      ? 'bg-[#E9DFD0]/90 text-[#171511]'
-                      : 'bg-[#312820] text-[#D2B77F]'
+                      ? 'bg-[#E9DFD0]/90 text-[#24151A]'
+                      : 'bg-[#3F1828] text-[#D2B77F]'
                   }`}
                 >
                   {rIdx === 5 && (
                     <span
                       className={`absolute bottom-0.5 right-1 text-[8px] font-sans opacity-45 ${
-                        isLight ? 'text-[#39342C]' : 'text-[#D2B77F]'
+                        isLight ? 'text-[#393036]' : 'text-[#D2B77F]'
                       }`}
                     >
                       {file}
@@ -90,7 +90,7 @@ function EditorialChessComposition() {
                   {fIdx === 0 && (
                     <span
                       className={`absolute top-0.5 left-1 text-[8px] font-sans opacity-45 ${
-                        isLight ? 'text-[#39342C]' : 'text-[#D2B77F]'
+                        isLight ? 'text-[#393036]' : 'text-[#D2B77F]'
                       }`}
                     >
                       {rank}
@@ -103,7 +103,7 @@ function EditorialChessComposition() {
                       viewport={{ once: true, amount: 0.3 }}
                       transition={{ duration: 0.65, delay: 0.12 + rIdx * 0.08, ease: EASE }}
                       className={`text-2xl sm:text-3xl leading-none ${
-                        isLight ? 'text-[#171511]' : 'text-[#D2B77F]'
+                        isLight ? 'text-[#24151A]' : 'text-[#D2B77F]'
                       }`}
                       title={piece.name}
                     >
@@ -117,7 +117,7 @@ function EditorialChessComposition() {
         </div>
       </div>
 
-      <div className="mt-4 pt-3.5 border-t border-[#D2B77F]/70 flex items-center justify-between text-xs uppercase tracking-[0.2em] text-[#E8DFD1]">
+      <div className="mt-4 pt-3.5 border-t border-[#D2B77F]/70 flex items-center justify-between text-xs uppercase tracking-[0.2em] text-[#E9DFD0]">
         <span>Analytical Reasoning</span>
         <DiamondSparkle className="w-2.5 h-2.5 text-[#D2B77F]" />
         <span>Measured Precision</span>
@@ -173,7 +173,7 @@ function SpeakersClubMedia({ images = [], videos = [], onOpenLightbox }) {
       <GoldCornerFrame
         dark
         cornerSize={12}
-        className="bg-[#292722] p-8 sm:p-10 text-center flex flex-col items-center justify-center min-h-[280px]"
+        className="bg-[#541F32] p-8 sm:p-10 text-center flex flex-col items-center justify-center min-h-[280px]"
       >
         <div className="w-14 h-14 rounded-full border-[1.5px] border-[#D2B77F]/80 flex items-center justify-center mb-5">
           <Mic className="w-5 h-5 text-[#D2B77F] stroke-[1.4]" />
@@ -181,7 +181,7 @@ function SpeakersClubMedia({ images = [], videos = [], onOpenLightbox }) {
         <p className="font-editorial text-2xl sm:text-3xl font-light text-[#F5EFE5]">
           Stage &amp; Media Archive
         </p>
-        <p className="mt-2.5 text-xs sm:text-sm text-[#E8DFD1] max-w-md leading-relaxed">
+        <p className="mt-2.5 text-xs sm:text-sm text-[#E9DFD0] max-w-md leading-relaxed">
           Event photographs and speech recordings will appear automatically here once added to{' '}
           <code className="text-[#D2B77F]">public/assets/beyond-academics/speakers-club/</code>.
         </p>
@@ -204,8 +204,8 @@ function SpeakersClubMedia({ images = [], videos = [], onOpenLightbox }) {
       {/* Functional Video Player (rendered ONLY when real video files are provided) */}
       {hasVideos && currentVideo && (
         <div className="space-y-3">
-          <GoldCornerFrame dark cornerSize={12} className="bg-[#292722] overflow-hidden">
-            <div className="relative aspect-video bg-[#292722]">
+          <GoldCornerFrame dark cornerSize={12} className="bg-[#541F32] overflow-hidden">
+            <div className="relative aspect-video bg-[#541F32]">
               <video
                 ref={videoRef}
                 key={currentVideo.src}
@@ -219,13 +219,13 @@ function SpeakersClubMedia({ images = [], videos = [], onOpenLightbox }) {
               />
             </div>
 
-            <div className="px-5 py-3.5 bg-[#363129] border-t border-[#D2B77F]/75 flex flex-wrap items-center justify-between gap-3">
+            <div className="px-5 py-3.5 bg-[#713448] border-t border-[#D2B77F]/75 flex flex-wrap items-center justify-between gap-3">
               <div>
                 <p className="font-editorial text-xl text-[#F5EFE5] leading-tight">
                   {currentVideo.title}
                 </p>
                 {currentVideo.caption && (
-                  <p className="text-xs text-[#E8DFD1] mt-0.5">{currentVideo.caption}</p>
+                  <p className="text-xs text-[#E9DFD0] mt-0.5">{currentVideo.caption}</p>
                 )}
               </div>
               <div className="flex items-center gap-2">
@@ -269,8 +269,8 @@ function SpeakersClubMedia({ images = [], videos = [], onOpenLightbox }) {
                   }}
                   className={`px-3.5 py-2 text-xs uppercase tracking-[0.18em] border-[1.5px] transition-colors cursor-pointer ${
                     i === selectedVideoIdx
-                      ? 'bg-[#E9DFD0] text-[#171511] border-[#E9DFD0]'
-                      : 'bg-transparent text-[#E8DFD1] border-[#D2B77F]/85 hover:border-[#C6AC7E]'
+                      ? 'bg-[#E9DFD0] text-[#24151A] border-[#E9DFD0]'
+                      : 'bg-transparent text-[#E9DFD0] border-[#D2B77F]/85 hover:border-[#C6AC7E]'
                   }`}
                 >
                   {String(i + 1).padStart(2, '0')} · {v.title}
@@ -301,7 +301,7 @@ function SpeakersClubMedia({ images = [], videos = [], onOpenLightbox }) {
                   startIndex: i,
                 })
               }
-              className="group relative block w-full overflow-hidden bg-[#292722] p-2 gold-border-dark cursor-pointer"
+              className="group relative block w-full overflow-hidden bg-[#541F32] p-2 gold-border-dark cursor-pointer"
             >
               <div className="aspect-[16/10] w-full overflow-hidden">
                 <img
@@ -312,7 +312,7 @@ function SpeakersClubMedia({ images = [], videos = [], onOpenLightbox }) {
                 />
               </div>
               {img.caption && (
-                <p className="mt-2 px-1 text-left text-xs text-[#E8DFD1]">{img.caption}</p>
+                <p className="mt-2 px-1 text-left text-xs text-[#E9DFD0]">{img.caption}</p>
               )}
             </button>
           ))}
@@ -340,12 +340,12 @@ export default function BeyondAcademicsSection({ onOpenLightbox }) {
   return (
     <section
       id="beyond-academics"
-      className="relative bg-[#E9DFD0] text-[#171511] overflow-x-clip border-t border-[#D2B77F]/85"
+      className="relative bg-[#E9DFD0] text-[#24151A] overflow-x-clip border-t border-[#D2B77F]/85"
     >
       {/* ===================================================================
           CHAPTER I — CHESS: BEYOND CODE — THE STRATEGIC MIND (ESPRESSO BAND)
          =================================================================== */}
-      <div className="relative bg-[#312820] text-[#F5EFE5] py-24 sm:py-32 border-b-[1.5px] border-[#D2B77F]/80 overflow-hidden">
+      <div className="relative bg-[#3F1828] text-[#F5EFE5] py-24 sm:py-32 border-b-[1.5px] border-[#D2B77F]/80 overflow-hidden">
         <div
           aria-hidden="true"
           className="pointer-events-none absolute inset-0 editorial-geo-dark opacity-65"
@@ -390,7 +390,7 @@ export default function BeyondAcademicsSection({ onOpenLightbox }) {
 
               <div className="w-20 h-[1.5px] bg-[#B69A68]" />
 
-              <p className="text-base sm:text-[17px] text-[#E8DFD1] leading-[1.85] max-w-xl">
+              <p className="text-base sm:text-[17px] text-[#E9DFD0] leading-[1.85] max-w-xl">
                 {chess.description}
               </p>
 
@@ -398,7 +398,7 @@ export default function BeyondAcademicsSection({ onOpenLightbox }) {
                 {chess.traits.map((trait) => (
                   <span
                     key={trait}
-                    className="px-3.5 py-1.5 text-xs uppercase tracking-[0.18em] bg-[#363129] border-[1.5px] border-[#D2B77F]/85 text-[#F5EFE5]"
+                    className="px-3.5 py-1.5 text-xs uppercase tracking-[0.18em] bg-[#713448] border-[1.5px] border-[#D2B77F]/85 text-[#F5EFE5]"
                   >
                     {trait}
                   </span>
@@ -412,7 +412,7 @@ export default function BeyondAcademicsSection({ onOpenLightbox }) {
                   <button
                     type="button"
                     onClick={() => openGallery(chess.heading, chess.roleLabel, chess.images, 0)}
-                    className="group relative block w-full bg-[#363129] p-2.5 gold-border-dark cursor-pointer"
+                    className="group relative block w-full bg-[#713448] p-2.5 gold-border-dark cursor-pointer"
                   >
                     <div className="aspect-[16/11] w-full overflow-hidden">
                       <img
@@ -455,7 +455,7 @@ export default function BeyondAcademicsSection({ onOpenLightbox }) {
       {/* ===================================================================
           CHAPTER II — ART & CREATIVE EXPRESSION (WARM BEIGE EXHIBITION)
          =================================================================== */}
-      <div className="relative bg-[#E9DFD0] text-[#171511] py-24 sm:py-32 border-b-[1.5px] border-[#9E8050] overflow-hidden">
+      <div className="relative bg-[#E9DFD0] text-[#24151A] py-24 sm:py-32 border-b-[1.5px] border-[#9E8050] overflow-hidden">
         <div
           aria-hidden="true"
           className="pointer-events-none absolute inset-0 editorial-geo-light opacity-55"
@@ -469,17 +469,17 @@ export default function BeyondAcademicsSection({ onOpenLightbox }) {
                 </span>
                 <div className="gold-hairline-left flex-1" />
               </div>
-              <span className="label-micro text-[#39342C]">{art.roleLabel}</span>
+              <span className="label-micro text-[#393036]">{art.roleLabel}</span>
             </div>
 
             <div className="grid grid-cols-1 lg:grid-cols-12 gap-6 lg:gap-10 items-end mb-14">
               <div className="lg:col-span-7">
-                <h2 className="font-monument uppercase text-4xl sm:text-5xl lg:text-6xl font-normal tracking-[-0.015em] leading-[1.02] text-[#171511]">
+                <h2 className="font-monument uppercase text-4xl sm:text-5xl lg:text-6xl font-normal tracking-[-0.015em] leading-[1.02] text-[#24151A]">
                   {art.heading}
                 </h2>
               </div>
               <div className="lg:col-span-5">
-                <p className="text-sm sm:text-[15.5px] text-[#39342C] leading-[1.82] border-l-2 border-[#C6AC7E]/75 pl-5">
+                <p className="text-sm sm:text-[15.5px] text-[#393036] leading-[1.82] border-l-2 border-[#C6AC7E]/75 pl-5">
                   {art.description}
                 </p>
               </div>
@@ -497,9 +497,9 @@ export default function BeyondAcademicsSection({ onOpenLightbox }) {
                     whileHover={{ y: -4 }}
                     transition={{ duration: 0.4, ease: EASE }}
                     onClick={() => openGallery(art.heading, art.roleLabel, art.images, 0)}
-                    className="group block w-full text-left bg-[#363129] p-3 sm:p-4 gold-border-dark shadow-[0_28px_70px_-30px_rgba(16,16,16,0.45)] cursor-pointer"
+                    className="group block w-full text-left bg-[#713448] p-3 sm:p-4 gold-border-dark shadow-[0_28px_70px_-30px_rgba(16,16,16,0.45)] cursor-pointer"
                   >
-                    <div className="aspect-[4/5] w-full overflow-hidden bg-[#292722]">
+                    <div className="aspect-[4/5] w-full overflow-hidden bg-[#541F32]">
                       <img
                         src={primaryArt[0].src}
                         alt={primaryArt[0].alt}
@@ -526,9 +526,9 @@ export default function BeyondAcademicsSection({ onOpenLightbox }) {
                       whileHover={{ y: -4 }}
                       transition={{ duration: 0.4, ease: EASE }}
                       onClick={() => openGallery(art.heading, art.roleLabel, art.images, 1)}
-                      className="group block w-full text-left bg-[#363129] p-3 sm:p-4 gold-border-dark shadow-[0_24px_65px_-28px_rgba(16,16,16,0.42)] cursor-pointer"
+                      className="group block w-full text-left bg-[#713448] p-3 sm:p-4 gold-border-dark shadow-[0_24px_65px_-28px_rgba(16,16,16,0.42)] cursor-pointer"
                     >
-                      <div className="aspect-[16/9] w-full overflow-hidden bg-[#292722]">
+                      <div className="aspect-[16/9] w-full overflow-hidden bg-[#541F32]">
                         <img
                           src={primaryArt[1].src}
                           alt={primaryArt[1].alt}
@@ -555,7 +555,7 @@ export default function BeyondAcademicsSection({ onOpenLightbox }) {
                       onClick={() => openGallery(art.heading, art.roleLabel, art.images, 2)}
                       className="group block w-full text-left bg-[#E3D6C4] p-3 sm:p-4 gold-border-fine shadow-[0_22px_55px_-28px_rgba(16,16,16,0.28)] cursor-pointer"
                     >
-                      <div className="aspect-[16/10] w-full overflow-hidden bg-[#363129]">
+                      <div className="aspect-[16/10] w-full overflow-hidden bg-[#713448]">
                         <img
                           src={primaryArt[2].src}
                           alt={primaryArt[2].alt}
@@ -563,7 +563,7 @@ export default function BeyondAcademicsSection({ onOpenLightbox }) {
                           className="w-full h-full object-cover transition-transform duration-700 ease-out group-hover:scale-[1.035]"
                         />
                       </div>
-                      <div className="pt-3.5 px-1 flex items-center justify-between gap-2 text-[#39342C]">
+                      <div className="pt-3.5 px-1 flex items-center justify-between gap-2 text-[#393036]">
                         <span className="label-micro text-[#B69A68]">
                           {primaryArt[2].caption || 'Plate 03'}
                         </span>
@@ -584,9 +584,9 @@ export default function BeyondAcademicsSection({ onOpenLightbox }) {
                   key={`${item.src}-${idx}`}
                   type="button"
                   onClick={() => openGallery(art.heading, art.roleLabel, art.images, idx + 3)}
-                  className="group block w-full text-left bg-[#363129] p-3 gold-border-dark cursor-pointer"
+                  className="group block w-full text-left bg-[#713448] p-3 gold-border-dark cursor-pointer"
                 >
-                  <div className="aspect-[4/3] w-full overflow-hidden bg-[#292722]">
+                  <div className="aspect-[4/3] w-full overflow-hidden bg-[#541F32]">
                     <img
                       src={item.src}
                       alt={item.alt || `Artwork ${idx + 4}`}
@@ -610,7 +610,7 @@ export default function BeyondAcademicsSection({ onOpenLightbox }) {
       {/* ===================================================================
           CHAPTER III — STUDENT MENTORING (SOFT BEIGE EDITORIAL SPREAD)
          =================================================================== */}
-      <div className="bg-[#E3D6C4] text-[#171511] py-24 sm:py-32 border-b border-[#D2B77F]/85">
+      <div className="bg-[#E3D6C4] text-[#24151A] py-24 sm:py-32 border-b border-[#D2B77F]/85">
         <div className="max-w-7xl mx-auto px-5 sm:px-8 lg:px-12">
           <EditorialReveal>
             <div className="flex flex-wrap items-center justify-between gap-4 mb-6">
@@ -620,17 +620,17 @@ export default function BeyondAcademicsSection({ onOpenLightbox }) {
                 </span>
                 <div className="gold-hairline-left flex-1" />
               </div>
-              <span className="label-micro text-[#39342C]">{mentoring.roleLabel}</span>
+              <span className="label-micro text-[#393036]">{mentoring.roleLabel}</span>
             </div>
 
             <div className="grid grid-cols-1 lg:grid-cols-12 gap-8 lg:gap-12 items-end mb-12">
               <div className="lg:col-span-7">
-                <h2 className="font-monument uppercase text-4xl sm:text-5xl lg:text-[54px] font-normal tracking-[-0.015em] leading-[1.04] text-[#171511]">
+                <h2 className="font-monument uppercase text-4xl sm:text-5xl lg:text-[54px] font-normal tracking-[-0.015em] leading-[1.04] text-[#24151A]">
                   {mentoring.heading}
                 </h2>
               </div>
               <div className="lg:col-span-5">
-                <p className="text-sm sm:text-[15.5px] text-[#39342C] leading-[1.82] border-l-2 border-[#C6AC7E]/75 pl-5">
+                <p className="text-sm sm:text-[15.5px] text-[#393036] leading-[1.82] border-l-2 border-[#C6AC7E]/75 pl-5">
                   {mentoring.description}
                 </p>
               </div>
@@ -655,7 +655,7 @@ export default function BeyondAcademicsSection({ onOpenLightbox }) {
                     }
                     className="relative z-10 group block w-full text-left bg-[#E9DFD0] p-2.5 sm:p-3.5 gold-border-fine cursor-pointer"
                   >
-                    <div className="aspect-[16/10] w-full overflow-hidden bg-[#363129]">
+                    <div className="aspect-[16/10] w-full overflow-hidden bg-[#713448]">
                       <img
                         src={mentoring.images[0].src}
                         alt={mentoring.images[0].alt}
@@ -663,9 +663,9 @@ export default function BeyondAcademicsSection({ onOpenLightbox }) {
                         className="w-full h-full object-cover transition-transform duration-700 group-hover:scale-[1.03]"
                       />
                     </div>
-                    <div className="pt-3 px-1 flex items-center justify-between text-xs text-[#39342C]">
-                      <span className="label-micro text-[#806B43]">Mentoring Session · 01</span>
-                      <Expand className="w-3.5 h-3.5 text-[#806B43]" />
+                    <div className="pt-3 px-1 flex items-center justify-between text-xs text-[#393036]">
+                      <span className="label-micro text-[#713448]">Mentoring Session · 01</span>
+                      <Expand className="w-3.5 h-3.5 text-[#713448]" />
                     </div>
                   </motion.button>
                 </EditorialReveal>
@@ -679,9 +679,9 @@ export default function BeyondAcademicsSection({ onOpenLightbox }) {
                       onClick={() =>
                         openGallery(mentoring.heading, mentoring.roleLabel, mentoring.images, 1)
                       }
-                      className="group block w-full text-left bg-[#312820] text-[#F5EFE5] p-2.5 sm:p-3 border-2 border-[#D2B77F] shadow-[0_24px_58px_-18px_rgba(16,16,16,0.6),0_0_12px_rgba(210,183,127,0.24)] cursor-pointer"
+                      className="group block w-full text-left bg-[#3F1828] text-[#F5EFE5] p-2.5 sm:p-3 border-2 border-[#D2B77F] shadow-[0_24px_58px_-18px_rgba(16,16,16,0.6),0_0_12px_rgba(210,183,127,0.24)] cursor-pointer"
                     >
-                      <div className="aspect-[16/10] w-full overflow-hidden bg-[#292722]">
+                      <div className="aspect-[16/10] w-full overflow-hidden bg-[#541F32]">
                         <img
                           src={mentoring.images[1].src}
                           alt={mentoring.images[1].alt}
@@ -689,7 +689,7 @@ export default function BeyondAcademicsSection({ onOpenLightbox }) {
                           className="w-full h-full object-cover transition-transform duration-700 group-hover:scale-[1.04]"
                         />
                       </div>
-                      <div className="pt-3 px-1 flex items-center justify-between text-xs text-[#E8DFD1]">
+                      <div className="pt-3 px-1 flex items-center justify-between text-xs text-[#E9DFD0]">
                         <span className="label-micro text-[#D2B77F]">
                           Mentoring Session · 02 · Hands-On Lab
                         </span>
@@ -714,7 +714,7 @@ export default function BeyondAcademicsSection({ onOpenLightbox }) {
                   }
                   className="group bg-[#E9DFD0] p-2 gold-border-fine cursor-pointer"
                 >
-                  <div className="aspect-[16/10] overflow-hidden bg-[#363129]">
+                  <div className="aspect-[16/10] overflow-hidden bg-[#713448]">
                     <img
                       src={img.src}
                       alt={img.alt || `Mentoring ${idx + 3}`}
@@ -732,7 +732,7 @@ export default function BeyondAcademicsSection({ onOpenLightbox }) {
       {/* ===================================================================
           CHAPTER IV — SPEAKERS CLUB (WARM CHARCOAL MEDIA SPREAD)
          =================================================================== */}
-      <div className="relative bg-[#292722] text-[#F5EFE5] py-24 sm:py-32 overflow-hidden">
+      <div className="relative bg-[#541F32] text-[#F5EFE5] py-24 sm:py-32 overflow-hidden">
         <div
           aria-hidden="true"
           className="pointer-events-none absolute inset-0 editorial-geo-dark opacity-60"
@@ -757,7 +757,7 @@ export default function BeyondAcademicsSection({ onOpenLightbox }) {
 
               <div className="w-20 h-[1.5px] bg-[#B69A68]" />
 
-              <p className="text-base text-[#E8DFD1] leading-[1.85]">
+              <p className="text-base text-[#E9DFD0] leading-[1.85]">
                 {speakersClub.description}
               </p>
 

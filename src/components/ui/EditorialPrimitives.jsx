@@ -69,7 +69,7 @@ export function EditorialWatermark({ text = 'SD', dark = false, className = '' }
     <span
       aria-hidden="true"
       className={`pointer-events-none select-none font-monument leading-none tracking-[0.06em] ${
-        dark ? 'text-[#D2B77F]/[0.055]' : 'text-[#49382C]/[0.055]'
+        dark ? 'text-[#D2B77F]/[0.06]' : 'text-[#541F32]/[0.055]'
       } ${className}`}
     >
       {text}
@@ -85,8 +85,8 @@ export function FolioTag({ index = '01', total = '10', dark = false }) {
     <span
       className={`inline-flex items-center gap-2 px-3 py-1 text-[11px] font-semibold uppercase tracking-[0.22em] border ${
         dark
-          ? 'border-[#D2B77F]/60 bg-[#363129]/80 text-[#D2B77F]'
-          : 'border-[#9E8050]/70 bg-[#E9DFD0]/90 text-[#806B43]'
+          ? 'border-[#C6AC7E]/65 bg-[#3F1828]/85 text-[#D2B77F]'
+          : 'border-[#B69A68]/80 bg-[#F5EFE5]/90 text-[#713448]'
       }`}
     >
       <span>Folio {index}</span>
@@ -106,12 +106,12 @@ export function GoldCornerFrame({
   const borderClass = dark
     ? hoverGlow
       ? 'gold-border-dark'
-      : 'border-[1.5px] border-[#D2B77F]/75'
+      : 'border-[1.5px] border-[#C6AC7E]/75'
     : hoverGlow
       ? 'gold-border-fine'
-      : 'border-[1.5px] border-[#9E8050]';
+      : 'border-[1.5px] border-[#B69A68]';
 
-  const tickColor = dark ? 'border-[#D2B77F]' : 'border-[#806B43]';
+  const tickColor = dark ? 'border-[#D2B77F]' : 'border-[#9E8050]';
 
   return (
     <div className={`relative ${borderClass} ${className}`}>
@@ -163,7 +163,7 @@ export function SectionHeader({
         <div className="max-w-3xl">
           <h2
             className={`font-editorial text-4xl sm:text-5xl md:text-6xl font-light tracking-[-0.015em] leading-[1.04] ${
-              dark ? 'text-[#F5EFE5]' : 'text-[#101010]'
+              dark ? 'text-[#F5EFE5]' : 'text-[#24151A]'
             }`}
           >
             {title}
@@ -171,7 +171,7 @@ export function SectionHeader({
           {subtitle && (
             <p
               className={`mt-4 text-sm sm:text-base leading-relaxed max-w-2xl ${
-                dark ? 'text-[#F5EFE5]/70' : 'text-[#4B4035]'
+                dark ? 'text-[#F5EFE5]/70' : 'text-[#51434A]'
               }`}
             >
               {subtitle}
@@ -195,7 +195,7 @@ export function CircularSeal({ monogram = 'SD', ringText = 'AI ENGINEER • FULL
           />
         </defs>
         <text
-          fill="#39342C"
+          fill="#541F32"
           fontSize="7.6"
           fontWeight="600"
           letterSpacing="2.3"
@@ -207,7 +207,7 @@ export function CircularSeal({ monogram = 'SD', ringText = 'AI ENGINEER • FULL
         </text>
       </svg>
       <div className="absolute inset-0 flex items-center justify-center">
-        <span className="font-editorial text-3xl sm:text-4xl font-semibold tracking-wider text-[#806B43]">
+        <span className="font-editorial text-3xl sm:text-4xl font-semibold tracking-wider text-[#541F32]">
           {monogram}
         </span>
       </div>
@@ -253,7 +253,7 @@ export function MediaGalleryFrame({
         <GoldCornerFrame dark={dark} className="overflow-hidden group">
           <div
             className={`relative ${aspectClass} w-full overflow-hidden cursor-pointer ${
-              dark ? 'bg-[#191817]' : 'bg-[#E3D6C4]'
+              dark ? 'bg-[#3F1828]' : 'bg-[#E3D6C4]'
             }`}
             onClick={() => onOpenLightbox?.(images, activeIdx)}
           >
@@ -264,7 +264,7 @@ export function MediaGalleryFrame({
               className="w-full h-full object-cover transition-transform duration-700 ease-out group-hover:scale-[1.03]"
             />
             {current.caption && (
-              <div className="absolute inset-x-0 bottom-0 bg-gradient-to-t from-[#101010]/85 via-[#101010]/40 to-transparent px-4 py-3">
+              <div className="absolute inset-x-0 bottom-0 bg-gradient-to-t from-[#24151A]/85 via-[#24151A]/40 to-transparent px-4 py-3">
                 <p className="text-xs tracking-wide text-[#F5EFE5]/90">{current.caption}</p>
               </div>
             )}
@@ -307,7 +307,7 @@ export function MediaGalleryFrame({
     <GoldCornerFrame
       dark={dark}
       className={`relative ${aspectClass} w-full overflow-hidden flex flex-col items-center justify-center p-6 text-center ${
-        dark ? 'bg-[#191817]' : 'bg-[#E3D6C4]/75'
+        dark ? 'bg-[#3F1828]' : 'bg-[#E3D6C4]/75'
       }`}
     >
       <div
@@ -317,7 +317,7 @@ export function MediaGalleryFrame({
       <span
         aria-hidden="true"
         className={`pointer-events-none font-editorial text-7xl sm:text-8xl font-light select-none leading-none ${
-          dark ? 'text-[#B69A68]/10' : 'text-[#4B4035]/10'
+          dark ? 'text-[#B69A68]/10' : 'text-[#51434A]/10'
         }`}
       >
         {monogram}
@@ -326,21 +326,21 @@ export function MediaGalleryFrame({
         <ImageIcon className="w-4 h-4 text-[#B69A68] mb-2.5 stroke-[1.4]" />
         <p
           className={`font-editorial text-xl tracking-wide ${
-            dark ? 'text-[#F5EFE5]' : 'text-[#101010]'
+            dark ? 'text-[#F5EFE5]' : 'text-[#24151A]'
           }`}
         >
           {emptyTitle}
         </p>
         <p
           className={`mt-1 text-xs max-w-xs leading-relaxed ${
-            dark ? 'text-[#F5EFE5]/55' : 'text-[#4B4035]/80'
+            dark ? 'text-[#F5EFE5]/55' : 'text-[#51434A]/80'
           }`}
         >
           {emptySubtitle}
         </p>
         <code
           className={`mt-3 px-2.5 py-1 text-[10px] tracking-wider border-[0.5px] border-[#B69A68]/35 ${
-            dark ? 'bg-[#101010]/70 text-[#C6AC7E]' : 'bg-[#E9DFD0]/90 text-[#4B4035]'
+            dark ? 'bg-[#24151A]/70 text-[#C6AC7E]' : 'bg-[#E9DFD0]/90 text-[#51434A]'
           }`}
         >
           {folderHint}
@@ -388,7 +388,7 @@ export function AssetViewerModal({ modalState, onClose }) {
           animate={{ opacity: 1 }}
           exit={{ opacity: 0 }}
           transition={{ duration: 0.25 }}
-          className="fixed inset-0 z-[60] bg-[#292722]/94 backdrop-blur-md flex items-center justify-center p-4 sm:p-8"
+          className="fixed inset-0 z-[60] bg-[#24151A]/92 backdrop-blur-md flex items-center justify-center p-4 sm:p-8"
           onClick={onClose}
           role="dialog"
           aria-modal="true"
@@ -398,7 +398,7 @@ export function AssetViewerModal({ modalState, onClose }) {
             animate={{ opacity: 1, scale: 1, y: 0 }}
             exit={{ opacity: 0, scale: 0.96, y: 12 }}
             transition={{ duration: 0.3, ease: [0.22, 1, 0.36, 1] }}
-            className="relative w-full max-w-5xl bg-[#312820] border-2 border-[#D2B77F] shadow-[0_0_24px_rgba(210,183,127,0.28)] p-5 sm:p-7 max-h-[90vh] flex flex-col"
+            className="relative w-full max-w-5xl bg-[#3F1828] border-2 border-[#C6AC7E] shadow-[0_0_24px_rgba(198,172,126,0.28)] p-5 sm:p-7 max-h-[90vh] flex flex-col"
             onClick={(e) => e.stopPropagation()}
           >
             {/* Header */}
@@ -480,7 +480,7 @@ export function AssetViewerModal({ modalState, onClose }) {
                   <iframe
                     src={modalState.file}
                     title={modalState.title}
-                    className="w-full h-[68vh] border-[0.5px] border-[#B69A68]/30 bg-[#101010]"
+                    className="w-full h-[68vh] border-[0.5px] border-[#B69A68]/30 bg-[#24151A]"
                   />
                 ) : (
                   <img

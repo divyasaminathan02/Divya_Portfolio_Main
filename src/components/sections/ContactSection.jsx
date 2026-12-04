@@ -158,7 +158,7 @@ export default function ContactSection() {
       {/* ===================================================================
           PART 1 — DEEP BLACK CONTACT SECTION ("THE NEXT CHAPTER STARTS HERE")
          =================================================================== */}
-      <section className="relative bg-[#292722] text-[#F5EFE5] py-24 sm:py-32 overflow-x-clip border-t-[1.5px] border-[#D2B77F]/85">
+      <section className="relative bg-[#541F32] text-[#F5EFE5] py-24 sm:py-32 overflow-x-clip border-t-[1.5px] border-[#C6AC7E]/85">
         {/* Subtle geometric architectural grid, luminous gold aura & orbital motif */}
         <div
           aria-hidden="true"
@@ -166,7 +166,7 @@ export default function ContactSection() {
         />
         <div
           aria-hidden="true"
-          className="pointer-events-none absolute top-0 left-1/2 -translate-x-1/2 w-[880px] h-[400px] bg-[radial-gradient(ellipse_at_center,rgba(210,183,127,0.12)_0%,rgba(41,39,34,0)_72%)]"
+          className="pointer-events-none absolute top-0 left-1/2 -translate-x-1/2 w-[880px] h-[400px] bg-[radial-gradient(ellipse_at_center,rgba(210,183,127,0.14)_0%,rgba(84,31,50,0)_72%)]"
         />
         <OrbitalMotif
           dark
@@ -188,7 +188,7 @@ export default function ContactSection() {
               transition={{ duration: 0.25 }}
               role="status"
               aria-live="polite"
-              className="fixed bottom-6 left-1/2 -translate-x-1/2 z-50 px-5 py-2.5 bg-[#363129] border-[1.5px] border-[#C6AC7E] text-[#F5EFE5] text-xs uppercase tracking-[0.2em] flex items-center gap-2.5 shadow-[0_18px_45px_-12px_rgba(0,0,0,0.85)]"
+              className="fixed bottom-6 left-1/2 -translate-x-1/2 z-50 px-5 py-2.5 bg-[#713448] border-[1.5px] border-[#C6AC7E] text-[#F5EFE5] text-xs uppercase tracking-[0.2em] flex items-center gap-2.5 shadow-[0_18px_45px_-12px_rgba(0,0,0,0.85)]"
             >
               <Check className="w-3.5 h-3.5 text-[#D2B77F]" />
               <span>
@@ -230,7 +230,7 @@ export default function ContactSection() {
                   Real.
                 </span>
               </h2>
-              <p className="mt-5 text-base sm:text-lg text-[#E8DFD1] leading-[1.82] max-w-2xl">
+              <p className="mt-5 text-base sm:text-lg text-[#E9DFD0] leading-[1.82] max-w-2xl">
                 Have an interesting idea, an exciting opportunity or a problem worth solving? I&apos;d
                 love to connect, exchange ideas and explore what we can build together.
               </p>
@@ -244,9 +244,9 @@ export default function ContactSection() {
           <div className="grid grid-cols-1 lg:grid-cols-12 gap-10 lg:gap-12 items-start">
             {/* LEFT 5 COLS — DIRECT CONTACT, SOCIALS & RESUME ACTIONS */}
             <EditorialReveal className="lg:col-span-5 space-y-7">
-              <GoldCornerFrame dark cornerSize={12} className="bg-[#312820] p-6 sm:p-8 space-y-6">
+              <GoldCornerFrame dark cornerSize={12} className="bg-[#3F1828] p-6 sm:p-8 space-y-6">
                 <div className="pb-4 border-b border-[#D2B77F]/75 flex items-center gap-4">
-                  <div className="w-14 h-14 shrink-0 overflow-hidden border-[1.5px] border-[#D2B77F] bg-[#292722] p-0.5">
+                  <div className="w-14 h-14 shrink-0 overflow-hidden border-[1.5px] border-[#D2B77F] bg-[#541F32] p-0.5">
                     <img
                       src={PERSONAL_INFO.portraitImages?.[0]?.src || '/assets/profile/divya-portrait.jpg'}
                       alt={PERSONAL_INFO.fullName}
@@ -264,7 +264,7 @@ export default function ContactSection() {
 
                 {/* Email with mailto + Copy */}
                 <div className="space-y-1.5">
-                  <span className="text-xs uppercase tracking-[0.22em] text-[#E8DFD1] block">
+                  <span className="text-xs uppercase tracking-[0.22em] text-[#E9DFD0] block">
                     Email
                   </span>
                   <div className="flex items-start justify-between gap-2.5">
@@ -293,7 +293,7 @@ export default function ContactSection() {
 
                 {/* Phone with click-to-call + Copy */}
                 <div className="space-y-1.5 pt-4 border-t border-[#D2B77F]/70">
-                  <span className="text-xs uppercase tracking-[0.22em] text-[#E8DFD1] block">
+                  <span className="text-xs uppercase tracking-[0.22em] text-[#E9DFD0] block">
                     Phone
                   </span>
                   <div className="flex items-center justify-between gap-2.5">
@@ -322,7 +322,7 @@ export default function ContactSection() {
 
                 {/* Verified Social Profiles (LinkedIn, GitHub, LeetCode only) */}
                 <div className="pt-5 border-t border-[#D2B77F]/70">
-                  <span className="text-xs uppercase tracking-[0.22em] text-[#E8DFD1] block mb-3.5">
+                  <span className="text-xs uppercase tracking-[0.22em] text-[#E9DFD0] block mb-3.5">
                     Online Profiles
                   </span>
                   <div className="space-y-2.5">
@@ -336,7 +336,7 @@ export default function ContactSection() {
                         href={href}
                         target="_blank"
                         rel="noreferrer"
-                        className="group flex items-center justify-between px-4 py-2.5 bg-[#292722] border-[1.5px] border-[#D2B77F]/80 hover:border-[#C6AC7E] transition-all"
+                        className="group flex items-center justify-between px-4 py-2.5 bg-[#541F32] border-[1.5px] border-[#D2B77F]/80 hover:border-[#C6AC7E] transition-all"
                       >
                         <span className="inline-flex items-center gap-3 text-xs uppercase tracking-[0.2em] text-[#F5EFE5] group-hover:text-[#D2B77F] transition-colors">
                           <Icon className="w-3.5 h-3.5 text-[#D2B77F]" />
@@ -350,9 +350,9 @@ export default function ContactSection() {
               </GoldCornerFrame>
 
               {/* Prominent Resume Download & Open Box */}
-              <GoldCornerFrame dark cornerSize={10} className="bg-[#49382C] p-6 sm:p-7">
+              <GoldCornerFrame dark cornerSize={10} className="bg-[#713448] p-6 sm:p-7">
                 <span className="label-micro text-[#D2B77F]">Curriculum Vitae</span>
-                <p className="mt-2 text-xs sm:text-sm text-[#E8DFD1] leading-relaxed">
+                <p className="mt-2 text-xs sm:text-sm text-[#E9DFD0] leading-relaxed">
                   Download or preview my latest resume PDF directly.
                 </p>
                 <div className="mt-5 flex flex-wrap gap-3">
@@ -379,7 +379,7 @@ export default function ContactSection() {
 
             {/* RIGHT 7 COLS — INTERACTIVE VALIDATED CONTACT FORM */}
             <EditorialReveal className="lg:col-span-7" delay={0.08}>
-              <GoldCornerFrame dark cornerSize={14} className="bg-[#312820] p-7 sm:p-10">
+              <GoldCornerFrame dark cornerSize={14} className="bg-[#3F1828] p-7 sm:p-10">
                 <div className="flex flex-wrap items-center justify-between gap-2 pb-5 border-b border-[#D2B77F]/75 mb-7">
                   <div>
                     <span className="label-micro text-[#D2B77F]">Send a Message</span>
@@ -387,7 +387,7 @@ export default function ContactSection() {
                       Start a Conversation
                     </h3>
                   </div>
-                  <span className="text-xs uppercase tracking-[0.2em] text-[#E8DFD1]">
+                  <span className="text-xs uppercase tracking-[0.2em] text-[#E9DFD0]">
                     Direct Email Composer
                   </span>
                 </div>
@@ -410,10 +410,10 @@ export default function ContactSection() {
                         onChange={handleChange}
                         aria-invalid={Boolean(errors.name)}
                         placeholder="Your full name"
-                        className={`w-full px-4 py-3 bg-[#292722] text-sm text-[#F5EFE5] placeholder:text-[#D2C5AF]/55 border-[1.5px] transition-colors focus:outline-none ${
+                        className={`w-full px-4 py-3 bg-[#F5EFE5] text-sm text-[#24151A] placeholder:text-[#51434A]/70 border-[1.5px] transition-colors focus:outline-none ${
                           errors.name
-                            ? 'border-[#C6AC7E]'
-                            : 'border-[#D2B77F]/85 focus:border-[#C6AC7E]'
+                            ? 'border-[#D2B77F]'
+                            : 'border-[#C6AC7E] focus:border-[#D2B77F]'
                         }`}
                       />
                       {errors.name && (
@@ -440,10 +440,10 @@ export default function ContactSection() {
                         onChange={handleChange}
                         aria-invalid={Boolean(errors.email)}
                         placeholder="you@example.com"
-                        className={`w-full px-4 py-3 bg-[#292722] text-sm text-[#F5EFE5] placeholder:text-[#D2C5AF]/55 border-[1.5px] transition-colors focus:outline-none ${
+                        className={`w-full px-4 py-3 bg-[#F5EFE5] text-sm text-[#24151A] placeholder:text-[#51434A]/70 border-[1.5px] transition-colors focus:outline-none ${
                           errors.email
-                            ? 'border-[#C6AC7E]'
-                            : 'border-[#D2B77F]/85 focus:border-[#C6AC7E]'
+                            ? 'border-[#D2B77F]'
+                            : 'border-[#C6AC7E] focus:border-[#D2B77F]'
                         }`}
                       />
                       {errors.email && (
@@ -471,10 +471,10 @@ export default function ContactSection() {
                       onChange={handleChange}
                       aria-invalid={Boolean(errors.subject)}
                       placeholder="Internship opportunity, project collaboration, or inquiry"
-                      className={`w-full px-4 py-3 bg-[#292722] text-sm text-[#F5EFE5] placeholder:text-[#D2C5AF]/55 border-[1.5px] transition-colors focus:outline-none ${
+                      className={`w-full px-4 py-3 bg-[#F5EFE5] text-sm text-[#24151A] placeholder:text-[#51434A]/70 border-[1.5px] transition-colors focus:outline-none ${
                         errors.subject
-                          ? 'border-[#C6AC7E]'
-                          : 'border-[#D2B77F]/85 focus:border-[#C6AC7E]'
+                          ? 'border-[#D2B77F]'
+                          : 'border-[#C6AC7E] focus:border-[#D2B77F]'
                       }`}
                     />
                     {errors.subject && (
@@ -501,10 +501,10 @@ export default function ContactSection() {
                       onChange={handleChange}
                       aria-invalid={Boolean(errors.message)}
                       placeholder="Share your idea, opportunity, or question..."
-                      className={`w-full px-4 py-3 bg-[#292722] text-sm text-[#F5EFE5] placeholder:text-[#D2C5AF]/55 border-[1.5px] transition-colors focus:outline-none resize-y ${
+                      className={`w-full px-4 py-3 bg-[#F5EFE5] text-sm text-[#24151A] placeholder:text-[#51434A]/70 border-[1.5px] transition-colors focus:outline-none resize-y ${
                         errors.message
-                          ? 'border-[#C6AC7E]'
-                          : 'border-[#D2B77F]/85 focus:border-[#C6AC7E]'
+                          ? 'border-[#D2B77F]'
+                          : 'border-[#C6AC7E] focus:border-[#D2B77F]'
                       }`}
                     />
                     {errors.message && (
@@ -522,8 +522,8 @@ export default function ContactSection() {
                       aria-live="polite"
                       className={`p-4 border-[1.5px] text-xs sm:text-sm flex flex-col gap-2 ${
                         status === 'success'
-                          ? 'bg-[#292722] border-[#D2B77F]/85 text-[#F5EFE5]'
-                          : 'bg-[#292722] border-[#C6AC7E]/60 text-[#D2B77F]'
+                          ? 'bg-[#541F32] border-[#D2B77F]/85 text-[#F5EFE5]'
+                          : 'bg-[#541F32] border-[#C6AC7E]/60 text-[#D2B77F]'
                       }`}
                     >
                       <div className="flex items-start gap-2.5">
@@ -549,7 +549,7 @@ export default function ContactSection() {
                     <button
                       type="submit"
                       disabled={status === 'submitting'}
-                      className="inline-flex items-center gap-2.5 px-7 py-3.5 bg-[#E9DFD0] text-[#171511] text-xs uppercase tracking-[0.24em] font-medium hover:bg-[#C6AC7E] disabled:opacity-60 transition-colors cursor-pointer"
+                      className="inline-flex items-center gap-2.5 px-7 py-3.5 bg-[#E9DFD0] text-[#24151A] text-xs uppercase tracking-[0.24em] font-medium hover:bg-[#C6AC7E] disabled:opacity-60 transition-colors cursor-pointer"
                     >
                       {status === 'submitting' ? (
                         <>
@@ -564,7 +564,7 @@ export default function ContactSection() {
                       )}
                     </button>
 
-                    <p className="text-xs text-[#E8DFD1]">
+                    <p className="text-xs text-[#E9DFD0]">
                       Opens your mail client pre-addressed to{' '}
                       <span className="text-[#D2B77F]/80">{PERSONAL_INFO.contact.email}</span>
                     </p>
@@ -577,40 +577,40 @@ export default function ContactSection() {
       </section>
 
       {/* ===================================================================
-          PART 2 — PREMIUM MINIMAL WARM-BEIGE FOOTER
+          PART 2 — LUXURY DEEP BURGUNDY FOOTER WITH WARM IVORY & CHAMPAGNE GOLD
          =================================================================== */}
-      <footer className="relative bg-[#E9DFD0] text-[#171511] pt-16 pb-12 border-t-2 border-[#9E8050] overflow-hidden">
+      <footer className="relative bg-[#3F1828] text-[#F5EFE5] pt-16 pb-12 border-t-2 border-[#C6AC7E] overflow-hidden">
         {/* Subtle Editorial Monogram Watermark */}
         <span
           aria-hidden="true"
-          className="pointer-events-none select-none font-monument text-[clamp(6rem,16vw,13rem)] leading-none text-[#39342C]/[0.05] absolute -bottom-6 right-6 tracking-widest"
+          className="pointer-events-none select-none font-monument text-[clamp(6rem,16vw,13rem)] leading-none text-[#D2B77F]/[0.06] absolute -bottom-6 right-6 tracking-widest"
         >
           {PERSONAL_INFO.monogram}
         </span>
 
         <div className="relative z-10 max-w-7xl mx-auto px-5 sm:px-8 lg:px-12">
-          <div className="grid grid-cols-1 lg:grid-cols-12 gap-8 pb-10 border-b border-[#D2B77F]/85 items-end">
+          <div className="grid grid-cols-1 lg:grid-cols-12 gap-8 pb-10 border-b border-[#C6AC7E]/55 items-end">
             {/* Identity Block */}
             <div className="lg:col-span-7">
-              <p className="font-monument uppercase text-2xl sm:text-3xl tracking-[0.04em] text-[#171511]">
+              <p className="font-monument uppercase text-2xl sm:text-3xl tracking-[0.04em] text-[#F5EFE5]">
                 SRI DIVYA DHARSHINI V S
               </p>
-              <p className="mt-2 text-xs sm:text-xs uppercase tracking-[0.22em] text-[#39342C]">
-                AI/ML ENGINEER <span className="text-[#B69A68] mx-1.5">|</span> GENERATIVE AI{' '}
-                <span className="text-[#B69A68] mx-1.5">|</span> FULL-STACK DEVELOPER
+              <p className="mt-2 text-xs uppercase tracking-[0.22em] text-[#E9DFD0]">
+                AI/ML ENGINEER <span className="text-[#D2B77F] mx-1.5">|</span> GENERATIVE AI{' '}
+                <span className="text-[#D2B77F] mx-1.5">|</span> FULL-STACK DEVELOPER
               </p>
-              <p className="mt-3 font-editorial italic text-xl text-[#39342C]">
+              <p className="mt-3 font-editorial italic text-xl text-[#D2B77F]">
                 &ldquo;Building with curiosity. Engineering with purpose.&rdquo;
               </p>
             </div>
 
             {/* Minimal Quick Links */}
-            <div className="lg:col-span-5 flex flex-wrap lg:justify-end items-center gap-x-6 gap-y-3 text-xs uppercase tracking-[0.2em] text-[#39342C]">
+            <div className="lg:col-span-5 flex flex-wrap lg:justify-end items-center gap-x-6 gap-y-3 text-xs font-semibold uppercase tracking-[0.2em] text-[#E9DFD0]">
               <a
                 href={PERSONAL_INFO.contact.linkedin}
                 target="_blank"
                 rel="noreferrer"
-                className="hover:text-[#171511] transition-colors"
+                className="hover:text-[#D2B77F] transition-colors"
               >
                 LinkedIn
               </a>
@@ -618,7 +618,7 @@ export default function ContactSection() {
                 href={PERSONAL_INFO.contact.github}
                 target="_blank"
                 rel="noreferrer"
-                className="hover:text-[#171511] transition-colors"
+                className="hover:text-[#D2B77F] transition-colors"
               >
                 GitHub
               </a>
@@ -626,20 +626,20 @@ export default function ContactSection() {
                 href={PERSONAL_INFO.contact.leetcode}
                 target="_blank"
                 rel="noreferrer"
-                className="hover:text-[#171511] transition-colors"
+                className="hover:text-[#D2B77F] transition-colors"
               >
                 LeetCode
               </a>
               <a
                 href={`mailto:${PERSONAL_INFO.contact.email}`}
-                className="hover:text-[#171511] transition-colors"
+                className="hover:text-[#D2B77F] transition-colors"
               >
                 Email
               </a>
               <button
                 type="button"
                 onClick={() => window.scrollTo({ top: 0, behavior: 'smooth' })}
-                className="inline-flex items-center gap-1.5 text-[#171511] border-b border-[#C6AC7E] pb-0.5 hover:text-[#B69A68] transition-colors cursor-pointer"
+                className="inline-flex items-center gap-1.5 text-[#D2B77F] border-b border-[#D2B77F] pb-0.5 hover:text-[#F5EFE5] transition-colors cursor-pointer"
               >
                 <span>Back to Top</span>
                 <ArrowUp className="w-3 h-3" />
@@ -648,10 +648,10 @@ export default function ContactSection() {
           </div>
 
           {/* Bottom Copyright & Closing Statement */}
-          <div className="pt-7 flex flex-col sm:flex-row items-center justify-between gap-3 text-xs uppercase tracking-[0.2em] text-[#39342C]">
+          <div className="pt-7 flex flex-col sm:flex-row items-center justify-between gap-3 text-xs uppercase tracking-[0.2em] text-[#E3D6C4]">
             <span>&copy; 2026 Sri Divya Dharshini V S. All rights reserved.</span>
-            <span className="inline-flex items-center gap-2 text-[#39342C]">
-              <DiamondSparkle className="w-2.5 h-2.5 text-[#B69A68]" />
+            <span className="inline-flex items-center gap-2 text-[#E3D6C4]">
+              <DiamondSparkle className="w-2.5 h-2.5 text-[#D2B77F]" />
               <span>DESIGNED WITH PURPOSE. BUILT WITH CURIOSITY.</span>
             </span>
           </div>

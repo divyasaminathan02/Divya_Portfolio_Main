@@ -5,7 +5,13 @@ import { NAV_SECTIONS } from '../../data/navigation';
 import { PERSONAL_INFO } from '../../data/personal';
 import { DiamondSparkle } from '../ui/EditorialPrimitives';
 
-const DARK_SECTION_IDS = new Set(['projects', 'internships', 'certifications', 'contact']);
+const DARK_SECTION_IDS = new Set([
+  'projects',
+  'hackathons',
+  'expertise',
+  'coding-profiles',
+  'contact',
+]);
 
 export default function Navbar({ activeSection }) {
   const [scrolled, setScrolled] = useState(false);
@@ -48,9 +54,9 @@ export default function Navbar({ activeSection }) {
         className={`fixed top-0 inset-x-0 z-40 transition-all duration-350 ${
           scrolled
             ? isDarkZone
-              ? 'bg-[#292722]/96 backdrop-blur-md border-b-[1.5px] border-[#D2B77F]/80 shadow-[0_8px_28px_-12px_rgba(16,16,16,0.65)]'
-              : 'bg-[#E9DFD0]/96 backdrop-blur-md border-b-[1.5px] border-[#9E8050] shadow-[0_8px_24px_-14px_rgba(49,40,32,0.22)]'
-            : 'bg-[#E9DFD0]/86 backdrop-blur-sm border-b border-[#9E8050]/55'
+              ? 'bg-[#3F1828]/96 backdrop-blur-md border-b-[1.5px] border-[#C6AC7E]/80 shadow-[0_8px_28px_-12px_rgba(36,21,26,0.65)]'
+              : 'bg-[#E9DFD0]/96 backdrop-blur-md border-b-[1.5px] border-[#B69A68] shadow-[0_8px_24px_-14px_rgba(84,31,50,0.2)]'
+            : 'bg-[#E9DFD0]/90 backdrop-blur-sm border-b border-[#B69A68]/65'
         }`}
       >
         {/* Crisp luminous champagne-gold scroll progress line */}
@@ -69,8 +75,8 @@ export default function Navbar({ activeSection }) {
             <span
               className={`w-9 h-9 flex items-center justify-center border-[1.5px] font-editorial text-base font-semibold tracking-widest transition-all duration-300 group-hover:scale-105 ${
                 scrolled && isDarkZone
-                  ? 'border-[#D2B77F] text-[#F5EFE5] bg-[#363129] shadow-[0_0_10px_rgba(210,183,127,0.24)]'
-                  : 'border-[#9E8050] text-[#171511] bg-[#E3D6C4] group-hover:border-[#312820]'
+                  ? 'border-[#D2B77F] text-[#F5EFE5] bg-[#541F32] shadow-[0_0_10px_rgba(198,172,126,0.24)]'
+                  : 'border-[#B69A68] text-[#541F32] bg-[#F5EFE5] group-hover:border-[#541F32]'
               }`}
             >
               {PERSONAL_INFO.monogram}
@@ -78,14 +84,14 @@ export default function Navbar({ activeSection }) {
             <div className="hidden sm:block leading-none">
               <span
                 className={`block text-[12.5px] font-semibold uppercase tracking-[0.18em] transition-colors ${
-                  scrolled && isDarkZone ? 'text-[#F5EFE5]' : 'text-[#171511]'
+                  scrolled && isDarkZone ? 'text-[#F5EFE5]' : 'text-[#541F32]'
                 }`}
               >
                 {PERSONAL_INFO.shortName}
               </span>
               <span
                 className={`block text-[10.5px] font-semibold tracking-[0.18em] uppercase mt-1 ${
-                  scrolled && isDarkZone ? 'text-[#D2B77F]' : 'text-[#806B43]'
+                  scrolled && isDarkZone ? 'text-[#D2B77F]' : 'text-[#713448]'
                 }`}
               >
                 AI &amp; Full-Stack
@@ -104,14 +110,14 @@ export default function Navbar({ activeSection }) {
                   key={item.id}
                   href={`#${item.id}`}
                   onClick={(e) => handleNavClick(e, item.id)}
-                  className={`relative py-2 text-[12px] font-semibold uppercase tracking-[0.14em] whitespace-nowrap transition-all duration-250 group ${
+                  className={`relative py-2 text-[12px] font-semibold uppercase tracking-[0.14em] whitespace-nowrap transition-all duration-300 group ${
                     active
                       ? scrolled && isDarkZone
                         ? 'text-[#D2B77F]'
-                        : 'text-[#171511]'
+                        : 'text-[#541F32]'
                       : scrolled && isDarkZone
-                        ? 'text-[#E8DFD1] hover:text-[#F5EFE5]'
-                        : 'text-[#39342C] hover:text-[#171511]'
+                        ? 'text-[#E9DFD0] hover:text-[#F5EFE5]'
+                        : 'text-[#393036] hover:text-[#541F32]'
                   }`}
                 >
                   {item.label}
@@ -119,10 +125,14 @@ export default function Navbar({ activeSection }) {
                     <motion.span
                       layoutId="activeNavGoldLine"
                       transition={{ type: 'spring', stiffness: 320, damping: 30 }}
-                      className="absolute left-0 right-0 -bottom-0.5 h-[2px] bg-[#D2B77F] shadow-[0_0_10px_rgba(210,183,127,0.65)]"
+                      className="absolute left-0 right-0 -bottom-0.5 h-[2px] bg-[#C6AC7E] shadow-[0_0_10px_rgba(198,172,126,0.55)]"
                     />
                   ) : (
-                    <span className="absolute left-0 right-0 -bottom-0.5 h-[1.5px] bg-[#C6AC7E] scale-x-0 group-hover:scale-x-100 origin-left transition-transform duration-300" />
+                    <span
+                      className={`absolute left-0 right-0 -bottom-0.5 h-[1.5px] scale-x-0 group-hover:scale-x-100 origin-left transition-transform duration-300 ${
+                        scrolled && isDarkZone ? 'bg-[#D2B77F]' : 'bg-[#713448]'
+                      }`}
+                    />
                   )}
                 </a>
               );
@@ -180,7 +190,7 @@ export default function Navbar({ activeSection }) {
             animate={{ opacity: 1 }}
             exit={{ opacity: 0 }}
             transition={{ duration: 0.3 }}
-            className="fixed inset-0 z-50 bg-[#292722] text-[#F5EFE5] flex flex-col"
+            className="fixed inset-0 z-50 bg-[#3F1828] text-[#F5EFE5] flex flex-col"
           >
             <div className="px-6 sm:px-10 h-16 sm:h-[74px] flex items-center justify-between border-b-[1.5px] border-[#D2B77F]/55">
               <div className="flex items-center gap-3">

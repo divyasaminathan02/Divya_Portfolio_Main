@@ -1,280 +1,252 @@
 /**
- * Certifications, Badges & Workshops Data
+ * Unified Certifications, Achievement Badges & Workshops Data
  * -------------------------------------------------------------------------
+ * Displayed together in ONE SINGLE CONTINUOUS EDITORIAL GALLERY — no separate
+ * category pages, no accordions, no filter walls.
+ *
  * Asset folders:
  *   public/assets/certifications/
- *     nvidia/ | google/ | hackerrank/ | oracle/ | nptel/ | iit-bombay/ | cambridge/ | other/
+ *     nvidia/ | google/ | google-ml-crash-course/ | hackerrank/ |
+ *     oracle/ | nptel/ | iit-bombay/ | cambridge/ | other/
  *
- * Each credential supports multiple images or PDFs via its `files` array:
- *   { src: '/assets/certifications/...', type: 'image' | 'pdf', caption: '...' }
- *
- * Entries with `files: []` cleanly show title, issuer, and year without
- * rendering a fake preview or nonfunctional button.
+ * To add a new credential later, simply append a new object to UNIFIED_CREDENTIALS.
+ * Entries with `files: []` render cleanly as text-based credential cards without
+ * any fake preview or broken button.
  */
 
 export const CERTIFICATIONS_SECTION_META = {
-  eyebrow: 'CREDENTIALS & ACCREDITATION',
-  heading: 'CERTIFICATIONS & CONTINUOUS LEARNING',
+  eyebrow: 'MY LEARNING JOURNEY',
+  heading: 'CERTIFICATIONS & ACHIEVEMENTS',
   introduction:
-    'Learning never stops. Each certification represents another step in strengthening my technical foundations, exploring emerging technologies and expanding my understanding of the industry.',
+    'Every credential represents a step in my journey of learning, experimenting and growing across technology and engineering.',
 };
 
-export const CERTIFICATION_GROUPS = [
+export const UNIFIED_CREDENTIALS = [
   {
-    id: 'ai-ml',
-    index: '01',
-    title: 'AI & Machine Learning',
-    subtitle: 'Deep Learning, Generative AI & Large Language Models',
-    items: [
+    id: 'nvidia-deep-learning',
+    title: 'Fundamentals of Deep Learning',
+    issuer: 'NVIDIA',
+    year: '2026',
+    typeLabel: 'CERTIFICATE',
+    ctaLabel: 'View Certificate',
+    note: 'NVIDIA Deep Learning Institute — Certificate of Competency.',
+    files: [
       {
-        id: 'nvidia-deep-learning',
-        title: 'Fundamentals of Deep Learning',
-        issuer: 'NVIDIA',
-        year: '2026',
-        kind: 'certification',
-        ctaLabel: 'View Certificate',
-        files: [
-          {
-            src: '/assets/certifications/nvidia/fundamentals-of-deep-learning.png',
-            type: 'image',
-            caption: 'NVIDIA Certificate of Competency — Fundamentals of Deep Learning (August 11, 2026).',
-          },
-        ],
-      },
-      {
-        id: 'google-genai-llm',
-        title: 'Generative AI and LLM',
-        issuer: 'Google Skills',
-        year: '2026',
-        kind: 'certification',
-        ctaLabel: 'View Certificate',
-        files: [
-          {
-            src: '/assets/certifications/google/google-genai-badge.jpg',
-            type: 'image',
-            caption: 'Google Cloud Completion Badge — Introduction to Generative AI.',
-          },
-        ],
+        src: '/assets/certifications/nvidia/fundamentals-of-deep-learning.png',
+        type: 'image',
+        caption: 'NVIDIA Certificate of Competency — Fundamentals of Deep Learning (August 11, 2026).',
       },
     ],
   },
   {
-    id: 'programming',
-    index: '02',
-    title: 'Programming',
-    subtitle: 'Python, Java, C, C++ & Verified Developer Credentials',
-    items: [
+    id: 'google-genai-llm',
+    title: 'Generative AI and LLM',
+    issuer: 'Google Skills',
+    year: '2026',
+    typeLabel: 'CERTIFICATE',
+    ctaLabel: 'View Certificate',
+    note: 'Google Cloud — Introduction to Generative AI & Large Language Models.',
+    files: [
       {
-        id: 'hackerrank-python-basics',
-        title: 'Python – Basics',
-        issuer: 'HackerRank',
-        year: '2026',
-        kind: 'certification',
-        ctaLabel: 'View Certificate',
-        files: [],
-      },
-      {
-        id: 'oracle-java-programming',
-        title: 'Java Programming',
-        issuer: 'Oracle',
-        year: '2024',
-        kind: 'certification',
-        ctaLabel: 'View Certificate',
-        files: [],
-      },
-      {
-        id: 'oracle-java-badge',
-        title: 'Oracle Java Badge',
-        issuer: 'Oracle',
-        year: 'Oracle Learning Explorer',
-        kind: 'badge',
-        ctaLabel: 'View Badge',
-        files: [
-          {
-            src: '/assets/certifications/oracle/oracle-java-badge.jpg',
-            type: 'image',
-            caption: 'Oracle Learning Explorer — Oracle Java Badge.',
-          },
-          {
-            src: '/assets/certifications/oracle/oracle-java-badge-score.png',
-            type: 'image',
-            caption: 'Oracle Java Badge assessment confirmation (Scored 90%).',
-          },
-        ],
-      },
-      {
-        id: 'nptel-problem-solving-c',
-        title: 'Problem Solving Using C',
-        issuer: 'NPTEL',
-        year: '2024',
-        kind: 'certification',
-        ctaLabel: 'View Certificate',
-        files: [
-          {
-            src: '/assets/certifications/nptel/problem-solving-c.jpg',
-            type: 'image',
-            caption: 'NPTEL Online Certification — Problem Solving Through Programming In C (IIT Kharagpur).',
-          },
-        ],
-      },
-      {
-        id: 'iitb-spoken-tutorial-c-cpp',
-        title: 'Spoken Tutorial C & C++',
-        issuer: 'IIT Bombay',
-        year: '2024',
-        kind: 'certification',
-        ctaLabel: 'View Certificates',
-        files: [
-          {
-            src: '/assets/certifications/iit-bombay/spoken-tutorial-c.jpg',
-            type: 'image',
-            caption: 'Spoken Tutorial Project, IIT Bombay — Certificate for Completion of C Training (December 20, 2024).',
-          },
-          {
-            src: '/assets/certifications/iit-bombay/spoken-tutorial-cpp.png',
-            type: 'image',
-            caption: 'Spoken Tutorial Project, IIT Bombay — Certificate for Completion of Cpp Training (December 20, 2024).',
-          },
-        ],
+        src: '/assets/certifications/google/google-genai-badge.jpg',
+        type: 'image',
+        caption: 'Google Cloud Completion Badge — Introduction to Generative AI.',
       },
     ],
   },
   {
-    id: 'database-sql',
-    index: '03',
-    title: 'Database & SQL',
-    subtitle: 'Relational Querying & Structured Data Problem Solving',
-    items: [
+    id: 'mlcc-classification',
+    title: 'Machine Learning Crash Course: Classification',
+    issuer: 'Google for Developers',
+    year: 'Earned Dec 3, 2026',
+    typeLabel: 'BADGE',
+    ctaLabel: 'View Badge',
+    isBadgeArtwork: true,
+    note: 'Completed the Machine Learning Crash Course classification module.',
+    files: [
       {
-        id: 'hackerrank-sql',
-        title: 'SQL – Beginner & Intermediate',
-        issuer: 'HackerRank',
-        year: '2025',
-        kind: 'certification',
-        ctaLabel: 'View Certificates',
-        files: [
-          {
-            src: '/assets/certifications/hackerrank/sql-basic.jpg',
-            type: 'image',
-            caption: 'HackerRank Certificate of Accomplishment — SQL (Basic) (14 Nov, 2025).',
-          },
-          {
-            src: '/assets/certifications/hackerrank/sql-intermediate.jpg',
-            type: 'image',
-            caption: 'HackerRank Certificate of Accomplishment — SQL (Intermediate) (14 Nov, 2025).',
-          },
-        ],
+        src: '/assets/certifications/google-ml-crash-course/classification-badge.png',
+        type: 'image',
+        caption: 'Google for Developers — Machine Learning Crash Course: Classification (Earned Dec 3, 2026).',
       },
     ],
   },
   {
-    id: 'professional-development',
-    index: '04',
-    title: 'Professional Development & Emerging Technologies',
-    subtitle: 'Business Communication, Design Thinking & Industry 4.0 / 5.0',
-    items: [
+    id: 'mlcc-logistic-regression',
+    title: 'Machine Learning Crash Course: Logistic regression',
+    issuer: 'Google for Developers',
+    year: 'Earned Dec 3, 2026',
+    typeLabel: 'BADGE',
+    ctaLabel: 'View Badge',
+    isBadgeArtwork: true,
+    note: 'Completed the Machine Learning Crash Course logistic regression module.',
+    files: [
       {
-        id: 'cambridge-linguaskills',
-        title: 'Linguaskills Business',
-        issuer: 'Cambridge University',
-        year: '2026',
-        kind: 'certification',
-        ctaLabel: 'View Certificate',
-        files: [
-          {
-            src: '/assets/certifications/cambridge/linguaskill-business.jpg',
-            type: 'image',
-            caption: 'Cambridge English — Linguaskill Business Certificate (06 May 2026).',
-          },
-        ],
-      },
-      {
-        id: 'nptel-design-thinking',
-        title: 'Design Thinking – Primer',
-        issuer: 'NPTEL',
-        year: '2026',
-        kind: 'certification',
-        ctaLabel: 'View Certificate',
-        files: [
-          {
-            src: '/assets/certifications/nptel/design-thinking-primer.jpg',
-            type: 'image',
-            caption: 'NPTEL Online Certification (Elite) — Design Thinking - A Primer (IIT Madras, Jan–Feb 2026).',
-          },
-        ],
-      },
-      {
-        id: 'nptel-industry-4-5',
-        title: 'Industry 4.0 and 5.0',
-        issuer: 'NPTEL',
-        year: '2026',
-        kind: 'certification',
-        ctaLabel: 'View Certificate',
-        files: [],
+        src: '/assets/certifications/google-ml-crash-course/logistic-regression-badge.png',
+        type: 'image',
+        caption: 'Google for Developers — Machine Learning Crash Course: Logistic regression (Earned Dec 3, 2026).',
       },
     ],
   },
-];
-
-/**
- * Dedicated Learning Credentials — Google Machine Learning Crash Course
- * Add unlimited future module badges by placing images inside
- * `public/assets/certifications/google-ml-crash-course/` and appending to `badges`.
- */
-export const GOOGLE_ML_CRASH_COURSE = {
-  platform: 'Google for Developers',
-  course: 'Machine Learning Crash Course',
-  category: 'Machine Learning & AI',
-  heading: 'GOOGLE MACHINE LEARNING CRASH COURSE',
-  supportingHeading: 'LEARNING MACHINE LEARNING, ONE CONCEPT AT A TIME.',
-  recognition: 'Individual course achievement badges earned through completing course modules',
-  folderHint: 'public/assets/certifications/google-ml-crash-course/',
-  badges: [
-    {
-      id: 'mlcc-classification',
-      title: 'Machine Learning Crash Course: Classification',
-      moduleName: 'Classification Module',
-      earnedDate: 'Earned Dec 3, 2026',
-      description: 'Completed the Machine Learning Crash Course classification module.',
-      image: '/assets/certifications/google-ml-crash-course/classification-badge.png',
-      // Add actual Google Developer verification link if available
-      verificationUrl: null,
-    },
-    {
-      id: 'mlcc-logistic-regression',
-      title: 'Machine Learning Crash Course: Logistic regression',
-      moduleName: 'Logistic Regression Module',
-      earnedDate: 'Earned Dec 3, 2026',
-      description: 'Completed the Machine Learning Crash Course logistic regression module.',
-      image: '/assets/certifications/google-ml-crash-course/logistic-regression-badge.png',
-      verificationUrl: null,
-    },
-    {
-      id: 'mlcc-linear-regression',
-      title: 'Machine Learning Crash Course: Linear regression',
-      moduleName: 'Linear Regression Module',
-      earnedDate: 'Earned Dec 3, 2026',
-      description: 'Completed the Machine Learning Crash Course linear regression module.',
-      image: '/assets/certifications/google-ml-crash-course/linear-regression-badge.png',
-      verificationUrl: null,
-    },
-  ],
-};
-
-/**
- * Separate subsection: Workshops & Technical Learning
- * Kept visually and structurally distinct from professional certifications.
- */
-export const WORKSHOPS = [
+  {
+    id: 'mlcc-linear-regression',
+    title: 'Machine Learning Crash Course: Linear regression',
+    issuer: 'Google for Developers',
+    year: 'Earned Dec 3, 2026',
+    typeLabel: 'BADGE',
+    ctaLabel: 'View Badge',
+    isBadgeArtwork: true,
+    note: 'Completed the Machine Learning Crash Course linear regression module.',
+    files: [
+      {
+        src: '/assets/certifications/google-ml-crash-course/linear-regression-badge.png',
+        type: 'image',
+        caption: 'Google for Developers — Machine Learning Crash Course: Linear regression (Earned Dec 3, 2026).',
+      },
+    ],
+  },
+  {
+    id: 'oracle-java-badge',
+    title: 'Oracle Java Badge',
+    issuer: 'Oracle',
+    year: 'Oracle Learning Explorer',
+    typeLabel: 'BADGE',
+    ctaLabel: 'View Badge',
+    isBadgeArtwork: true,
+    note: 'Oracle Learning Explorer — Java Badge & 90% Assessment Verification.',
+    files: [
+      {
+        src: '/assets/certifications/oracle/oracle-java-badge.jpg',
+        type: 'image',
+        caption: 'Oracle Learning Explorer — Oracle Java Badge.',
+      },
+      {
+        src: '/assets/certifications/oracle/oracle-java-badge-score.png',
+        type: 'image',
+        caption: 'Oracle Java Badge assessment confirmation (Scored 90%).',
+      },
+    ],
+  },
+  {
+    id: 'hackerrank-sql-beginner',
+    title: 'SQL – Beginner (Basic)',
+    issuer: 'HackerRank',
+    year: '2025',
+    typeLabel: 'CERTIFICATE',
+    ctaLabel: 'View Certificate',
+    note: 'HackerRank Certificate of Accomplishment — SQL (Basic).',
+    files: [
+      {
+        src: '/assets/certifications/hackerrank/sql-basic.jpg',
+        type: 'image',
+        caption: 'HackerRank Certificate of Accomplishment — SQL (Basic) (14 Nov, 2025).',
+      },
+    ],
+  },
+  {
+    id: 'hackerrank-sql-intermediate',
+    title: 'SQL – Intermediate',
+    issuer: 'HackerRank',
+    year: '2025',
+    typeLabel: 'CERTIFICATE',
+    ctaLabel: 'View Certificate',
+    note: 'HackerRank Certificate of Accomplishment — SQL (Intermediate).',
+    files: [
+      {
+        src: '/assets/certifications/hackerrank/sql-intermediate.jpg',
+        type: 'image',
+        caption: 'HackerRank Certificate of Accomplishment — SQL (Intermediate) (14 Nov, 2025).',
+      },
+    ],
+  },
+  {
+    id: 'nptel-problem-solving-c',
+    title: 'Problem Solving Using C',
+    issuer: 'NPTEL',
+    year: '2024',
+    typeLabel: 'CERTIFICATE',
+    ctaLabel: 'View Certificate',
+    note: 'NPTEL Online Certification — IIT Kharagpur.',
+    files: [
+      {
+        src: '/assets/certifications/nptel/problem-solving-c.jpg',
+        type: 'image',
+        caption: 'NPTEL Online Certification — Problem Solving Through Programming In C (IIT Kharagpur).',
+      },
+    ],
+  },
+  {
+    id: 'iitb-spoken-tutorial-c',
+    title: 'Spoken Tutorial — C Training',
+    issuer: 'IIT Bombay',
+    year: '2024',
+    typeLabel: 'CERTIFICATE',
+    ctaLabel: 'View Certificate',
+    note: 'Spoken Tutorial Project, IIT Bombay — Completion of C Training.',
+    files: [
+      {
+        src: '/assets/certifications/iit-bombay/spoken-tutorial-c.jpg',
+        type: 'image',
+        caption: 'Spoken Tutorial Project, IIT Bombay — Certificate for Completion of C Training (December 20, 2024).',
+      },
+    ],
+  },
+  {
+    id: 'iitb-spoken-tutorial-cpp',
+    title: 'Spoken Tutorial — C++ Training',
+    issuer: 'IIT Bombay',
+    year: '2024',
+    typeLabel: 'CERTIFICATE',
+    ctaLabel: 'View Certificate',
+    note: 'Spoken Tutorial Project, IIT Bombay — Completion of C++ Training.',
+    files: [
+      {
+        src: '/assets/certifications/iit-bombay/spoken-tutorial-cpp.png',
+        type: 'image',
+        caption: 'Spoken Tutorial Project, IIT Bombay — Certificate for Completion of Cpp Training (December 20, 2024).',
+      },
+    ],
+  },
+  {
+    id: 'cambridge-linguaskills',
+    title: 'Linguaskills Business',
+    issuer: 'Cambridge University',
+    year: '2026',
+    typeLabel: 'CERTIFICATE',
+    ctaLabel: 'View Certificate',
+    note: 'Cambridge English — Linguaskill Business Communication Assessment.',
+    files: [
+      {
+        src: '/assets/certifications/cambridge/linguaskill-business.jpg',
+        type: 'image',
+        caption: 'Cambridge English — Linguaskill Business Certificate (06 May 2026).',
+      },
+    ],
+  },
+  {
+    id: 'nptel-design-thinking',
+    title: 'Design Thinking – Primer',
+    issuer: 'NPTEL',
+    year: '2026',
+    typeLabel: 'CERTIFICATE',
+    ctaLabel: 'View Certificate',
+    note: 'NPTEL Online Certification (Elite) — IIT Madras.',
+    files: [
+      {
+        src: '/assets/certifications/nptel/design-thinking-primer.jpg',
+        type: 'image',
+        caption: 'NPTEL Online Certification (Elite) — Design Thinking - A Primer (IIT Madras, Jan–Feb 2026).',
+      },
+    ],
+  },
   {
     id: 'chatgpt-codex-workshop-2026',
     title: 'ChatGPT Codex Technical Workshop',
-    organizedUnder: 'ChatGPT Codex Hackathon 2026',
-    organization: 'BlockseBlock',
-    recognition: 'Certificate of Participation',
+    issuer: 'BlockseBlock',
     year: '2026',
-    description:
-      'Active participation in the ChatGPT Codex Technical Workshop, organized under the ChatGPT Codex Hackathon 2026 by BlockseBlock.',
+    typeLabel: 'WORKSHOP',
+    ctaLabel: 'View Certificate',
+    note: 'Certificate of Participation — Organized under ChatGPT Codex Hackathon 2026.',
     files: [
       {
         src: '/assets/certifications/other/chatgpt-codex-workshop.jpg',
@@ -283,5 +255,35 @@ export const WORKSHOPS = [
           'Certificate of Participation — ChatGPT Codex Technical Workshop, organized under the ChatGPT Codex Hackathon 2026 (BlockseBlock).',
       },
     ],
+  },
+  {
+    id: 'hackerrank-python-basics',
+    title: 'Python – Basics',
+    issuer: 'HackerRank',
+    year: '2026',
+    typeLabel: 'CERTIFICATE',
+    ctaLabel: 'View Certificate',
+    note: 'Verified HackerRank credential recorded on resume.',
+    files: [],
+  },
+  {
+    id: 'oracle-java-programming',
+    title: 'Java Programming',
+    issuer: 'Oracle',
+    year: '2024',
+    typeLabel: 'CERTIFICATE',
+    ctaLabel: 'View Certificate',
+    note: 'Oracle Java Programming certification (separate from Oracle Java Badge).',
+    files: [],
+  },
+  {
+    id: 'nptel-industry-4-5',
+    title: 'Industry 4.0 and 5.0',
+    issuer: 'NPTEL',
+    year: '2026',
+    typeLabel: 'CERTIFICATE',
+    ctaLabel: 'View Certificate',
+    note: 'NPTEL Online Certification — Introduction to Industry 4.0 and Industrial IoT / 5.0.',
+    files: [],
   },
 ];

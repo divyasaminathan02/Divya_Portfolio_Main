@@ -1,35 +1,31 @@
 @import "tailwindcss";
 
 @theme {
-  /* Warm Beige Shades */
+  /* Warm Beige & Ivory Surfaces */
   --color-sand: #E9DFD0;
   --color-sand-soft: #E3D6C4;
   --color-ivory: #F5EFE5;
 
-  /* Dark Brown Shades */
-  --color-espresso: #312820;
-  --color-walnut: #49382C;
-  --color-mocha: #604936;
+  /* Deep Wine Maroon & Burgundy Surfaces */
+  --color-maroon: #541F32;
+  --color-burgundy: #713448;
+  --color-burgundy-deep: #3F1828;
 
-  /* Warm Charcoal Shades */
-  --color-charcoal: #292722;
-  --color-charcoal-sec: #312E28;
-  --color-card-dark: #363129;
-  --color-obsidian: #101010;
-
-  /* Champagne Gold Shades */
+  /* Champagne Gold Accents */
   --color-gold: #B69A68;
   --color-gold-antique: #C6AC7E;
   --color-gold-luminous: #D2B77F;
   --color-gold-deep: #9E8050;
 
   /* Accessible Editorial Text Shades */
-  --color-ink-heading: #171511;
-  --color-ink-body: #39342C;
-  --color-ink-secondary: #51493D;
-  --color-ink-label: #806B43;
-  --color-dark-body: #E8DFD1;
-  --color-dark-secondary: #D2C5AF;
+  --color-ink-heading: #24151A;
+  --color-ink-body: #393036;
+  --color-ink-secondary: #51434A;
+  --color-ink-label: #713448;
+  --color-maroon-heading: #F5EFE5;
+  --color-maroon-body: #E9DFD0;
+  --color-maroon-secondary: #E3D6C4;
+  --color-maroon-meta: #D2B77F;
 
   --font-serif: "Cormorant Garamond", "Bodoni Moda", Georgia, serif;
   --font-display: "Bodoni Moda", "Cormorant Garamond", Georgia, serif;
@@ -37,36 +33,34 @@
 }
 
 :root {
-  --bg-sand: #E9DFD0;
-  --bg-sand-soft: #E3D6C4;
-  --text-ivory: #F5EFE5;
-  --text-dark-body: #E8DFD1;
-  --text-dark-secondary: #D2C5AF;
+  --bg-beige: #E9DFD0;
+  --bg-beige-soft: #E3D6C4;
+  --bg-ivory: #F5EFE5;
 
-  --bg-espresso: #312820;
-  --bg-walnut: #49382C;
-  --bg-mocha: #604936;
-
-  --bg-charcoal: #292722;
-  --bg-charcoal-sec: #312E28;
-  --bg-card-dark: #363129;
-  --bg-accent-deep: #101010;
+  --bg-maroon: #541F32;
+  --bg-burgundy: #713448;
+  --bg-burgundy-deep: #3F1828;
 
   --gold-primary: #B69A68;
   --gold-antique: #C6AC7E;
   --gold-luminous: #D2B77F;
   --gold-deep: #9E8050;
 
-  --ink-heading: #171511;
-  --ink-body: #39342C;
-  --ink-secondary: #51493D;
-  --ink-label: #806B43;
+  --text-beige-heading: #24151A;
+  --text-beige-body: #393036;
+  --text-beige-secondary: #51434A;
+  --text-beige-label: #713448;
+
+  --text-maroon-heading: #F5EFE5;
+  --text-maroon-body: #E9DFD0;
+  --text-maroon-secondary: #E3D6C4;
+  --text-maroon-meta: #D2B77F;
 }
 
 @layer base {
   html {
     background-color: #E9DFD0;
-    color: #171511;
+    color: #24151A;
     font-family: var(--font-sans);
     scroll-behavior: smooth;
     scroll-padding-top: 4.75rem;
@@ -74,15 +68,15 @@
 
   body {
     background-color: #E9DFD0;
-    color: #171511;
+    color: #24151A;
     font-size: 16px;
-    line-height: 1.68;
+    line-height: 1.7;
     overflow-x: hidden;
   }
 
   ::selection {
-    background-color: rgba(210, 183, 127, 0.36);
-    color: #171511;
+    background-color: rgba(113, 52, 72, 0.28);
+    color: #24151A;
   }
 
   :focus-visible {
@@ -109,23 +103,23 @@
   font-weight: 600;
 }
 
-/* Clearly Visible, Restrained Luminous Champagne-Gold Borders (1.5px–2px) */
+/* Restrained Luminous Champagne-Gold Borders (1.5px–2px) */
 .gold-border-fine {
-  border: 1.5px solid #9E8050;
-  box-shadow: 0 10px 26px -18px rgba(49, 40, 32, 0.22);
+  border: 1.5px solid #B69A68;
+  box-shadow: 0 10px 26px -18px rgba(63, 24, 40, 0.2);
   transition: border-color 300ms cubic-bezier(0.22, 1, 0.36, 1),
     box-shadow 300ms cubic-bezier(0.22, 1, 0.36, 1),
     transform 300ms cubic-bezier(0.22, 1, 0.36, 1);
 }
 
 .gold-border-fine:hover {
-  border-color: #806B43;
-  box-shadow: 0 0 12px rgba(210, 183, 127, 0.32), 0 14px 30px -18px rgba(49, 40, 32, 0.25);
+  border-color: #9E8050;
+  box-shadow: 0 0 10px rgba(198, 172, 126, 0.28), 0 14px 30px -18px rgba(63, 24, 40, 0.24);
 }
 
 .gold-border-dark {
-  border: 1.5px solid rgba(210, 183, 127, 0.72);
-  box-shadow: 0 0 10px rgba(210, 183, 127, 0.18);
+  border: 1.5px solid rgba(198, 172, 126, 0.72);
+  box-shadow: 0 0 10px rgba(198, 172, 126, 0.18);
   transition: border-color 300ms cubic-bezier(0.22, 1, 0.36, 1),
     box-shadow 300ms cubic-bezier(0.22, 1, 0.36, 1),
     transform 300ms cubic-bezier(0.22, 1, 0.36, 1);
@@ -133,18 +127,19 @@
 
 .gold-border-dark:hover {
   border-color: #D2B77F;
-  box-shadow: 0 0 16px rgba(210, 183, 127, 0.34), inset 0 0 12px rgba(210, 183, 127, 0.08);
+  box-shadow: 0 0 12px rgba(198, 172, 126, 0.3), inset 0 0 10px rgba(210, 183, 127, 0.08);
 }
 
-/* Selective Restrained Luminous Frame Class */
+/* Selective Luminous Champagne-Gold Frame */
 .gold-glow-frame {
-  border: 2px solid #D2B77F;
-  box-shadow: 0 0 10px rgba(210, 183, 127, 0.24);
+  border: 2px solid #C6AC7E;
+  box-shadow: 0 0 10px rgba(198, 172, 126, 0.24);
   transition: border-color 300ms ease, box-shadow 300ms ease, transform 300ms ease;
 }
 
 .gold-glow-frame:hover {
-  box-shadow: 0 0 16px rgba(210, 183, 127, 0.38);
+  border-color: #D2B77F;
+  box-shadow: 0 0 14px rgba(198, 172, 126, 0.36);
 }
 
 /* Clearly Visible Champagne-Gold Section Separators */
@@ -152,11 +147,11 @@
   height: 1.5px;
   background: linear-gradient(
     90deg,
-    rgba(158, 128, 80, 0.26) 0%,
-    #D2B77F 50%,
-    rgba(158, 128, 80, 0.26) 100%
+    rgba(182, 154, 104, 0.24) 0%,
+    #C6AC7E 50%,
+    rgba(182, 154, 104, 0.24) 100%
   );
-  box-shadow: 0 0 10px rgba(210, 183, 127, 0.24);
+  box-shadow: 0 0 10px rgba(198, 172, 126, 0.24);
 }
 
 .gold-hairline-left {
@@ -165,58 +160,60 @@
     90deg,
     #B69A68 0%,
     #D2B77F 55%,
-    rgba(182, 154, 104, 0.16) 100%
+    rgba(182, 154, 104, 0.18) 100%
   );
-  box-shadow: 0 0 10px rgba(210, 183, 127, 0.24);
+  box-shadow: 0 0 10px rgba(198, 172, 126, 0.22);
 }
 
 .gold-hairline-v {
   width: 1.5px;
   background: linear-gradient(
     180deg,
-    rgba(182, 154, 104, 0.22) 0%,
-    #D2B77F 50%,
-    rgba(182, 154, 104, 0.22) 100%
+    rgba(182, 154, 104, 0.24) 0%,
+    #C6AC7E 50%,
+    rgba(182, 154, 104, 0.24) 100%
   );
 }
 
-/* High-Visibility Luxury Button Primitives */
+/* High-Visibility Luxury Button Primitives (Maroon, Ivory & Champagne Gold) */
 .btn-gold-primary {
   background-color: #D2B77F;
-  color: #171511;
+  color: #24151A;
   border: 1.5px solid #D2B77F;
   font-weight: 600;
-  box-shadow: 0 0 10px rgba(210, 183, 127, 0.24);
+  box-shadow: 0 0 10px rgba(198, 172, 126, 0.24);
   transition: background-color 280ms ease, border-color 280ms ease,
     box-shadow 280ms ease, transform 280ms ease;
 }
 
 .btn-gold-primary:hover {
-  background-color: #E9DFD0;
-  border-color: #E9DFD0;
-  box-shadow: 0 0 16px rgba(210, 183, 127, 0.38);
+  background-color: #F5EFE5;
+  border-color: #F5EFE5;
+  box-shadow: 0 0 14px rgba(198, 172, 126, 0.36);
   transform: translateY(-2px);
 }
 
+.btn-maroon-primary,
 .btn-obsidian-primary {
-  background-color: #312820;
+  background-color: #541F32;
   color: #F5EFE5;
   border: 1.5px solid #C6AC7E;
   font-weight: 600;
-  box-shadow: 0 6px 18px -10px rgba(49, 40, 32, 0.45);
+  box-shadow: 0 6px 18px -10px rgba(63, 24, 40, 0.48);
   transition: background-color 280ms ease, border-color 280ms ease,
     box-shadow 280ms ease, transform 280ms ease;
 }
 
+.btn-maroon-primary:hover,
 .btn-obsidian-primary:hover {
-  background-color: #49382C;
+  background-color: #713448;
   border-color: #D2B77F;
-  box-shadow: 0 0 14px rgba(210, 183, 127, 0.34);
+  box-shadow: 0 0 12px rgba(198, 172, 126, 0.32);
   transform: translateY(-2px);
 }
 
 .btn-outline-dark {
-  background-color: rgba(54, 49, 41, 0.9);
+  background-color: rgba(63, 24, 40, 0.88);
   color: #F5EFE5;
   border: 1.5px solid #C6AC7E;
   font-weight: 600;
@@ -225,69 +222,69 @@
 }
 
 .btn-outline-dark:hover {
-  background-color: #604936;
+  background-color: #713448;
   border-color: #D2B77F;
   color: #F5EFE5;
-  box-shadow: 0 0 14px rgba(210, 183, 127, 0.32);
+  box-shadow: 0 0 12px rgba(198, 172, 126, 0.3);
   transform: translateY(-2px);
 }
 
 .btn-outline-light {
-  background-color: rgba(233, 223, 208, 0.94);
-  color: #171511;
-  border: 1.5px solid #9E8050;
+  background-color: rgba(245, 239, 229, 0.92);
+  color: #541F32;
+  border: 1.5px solid #B69A68;
   font-weight: 600;
   transition: background-color 280ms ease, border-color 280ms ease,
     color 280ms ease, box-shadow 280ms ease, transform 280ms ease;
 }
 
 .btn-outline-light:hover {
-  background-color: #312820;
+  background-color: #541F32;
   color: #F5EFE5;
-  border-color: #312820;
-  box-shadow: 0 0 12px rgba(210, 183, 127, 0.30);
+  border-color: #C6AC7E;
+  box-shadow: 0 0 10px rgba(198, 172, 126, 0.28);
   transform: translateY(-2px);
 }
 
-/* Soft Editorial Botanical Sunlight Wash */
+/* Soft Editorial Warm Beige Sunlight Wash with Whisper of Burgundy */
 .hero-sunlight-wash {
   background-color: #E9DFD0;
   background-image:
-    radial-gradient(ellipse 68% 58% at 78% 24%, rgba(245, 239, 229, 0.62) 0%, rgba(233, 223, 208, 0) 68%),
-    linear-gradient(122deg, rgba(73, 56, 44, 0.05) 0%, rgba(233, 223, 208, 0) 34%, rgba(73, 56, 44, 0.04) 52%, rgba(245, 239, 229, 0.25) 72%, rgba(73, 56, 44, 0.03) 100%);
+    radial-gradient(ellipse 68% 58% at 78% 24%, rgba(245, 239, 229, 0.68) 0%, rgba(233, 223, 208, 0) 68%),
+    linear-gradient(122deg, rgba(84, 31, 50, 0.045) 0%, rgba(233, 223, 208, 0) 34%, rgba(113, 52, 72, 0.035) 54%, rgba(245, 239, 229, 0.28) 74%, rgba(84, 31, 50, 0.03) 100%);
 }
 
 /* Subtle Architectural Paper Grain & Luxury Geometric Textures */
 .editorial-grain {
-  background-image: radial-gradient(rgba(73, 56, 44, 0.05) 0.6px, transparent 0.6px);
+  background-image: radial-gradient(rgba(84, 31, 50, 0.048) 0.6px, transparent 0.6px);
   background-size: 18px 18px;
 }
 
 .editorial-geo-light {
   background-image:
-    linear-gradient(to right, rgba(158, 128, 80, 0.085) 1px, transparent 1px),
-    linear-gradient(to bottom, rgba(158, 128, 80, 0.085) 1px, transparent 1px);
+    linear-gradient(to right, rgba(182, 154, 104, 0.1) 1px, transparent 1px),
+    linear-gradient(to bottom, rgba(182, 154, 104, 0.1) 1px, transparent 1px);
   background-size: 64px 64px;
 }
 
 .editorial-geo-dark {
   background-image:
-    linear-gradient(to right, rgba(210, 183, 127, 0.055) 1px, transparent 1px),
-    linear-gradient(to bottom, rgba(210, 183, 127, 0.055) 1px, transparent 1px);
+    linear-gradient(to right, rgba(210, 183, 127, 0.065) 1px, transparent 1px),
+    linear-gradient(to bottom, rgba(210, 183, 127, 0.065) 1px, transparent 1px);
   background-size: 64px 64px;
 }
 
 .editorial-diagonal-weave {
   background-image: repeating-linear-gradient(
     -45deg,
-    rgba(210, 183, 127, 0.045) 0px,
-    rgba(210, 183, 127, 0.045) 1px,
+    rgba(210, 183, 127, 0.055) 0px,
+    rgba(210, 183, 127, 0.055) 1px,
     transparent 1px,
     transparent 16px
   );
 }
 
-/* Animated Gold Underline for Links & Labels */
+/* Animated Maroon & Gold Underline for Editorial Links */
 .gold-underline-link {
   position: relative;
   display: inline-block;
@@ -300,7 +297,7 @@
   bottom: -2px;
   width: 100%;
   height: 1.5px;
-  background: linear-gradient(90deg, #B69A68, #D2B77F);
+  background: linear-gradient(90deg, #713448, #C6AC7E);
   transform: scaleX(0);
   transform-origin: left center;
   transition: transform 300ms cubic-bezier(0.22, 1, 0.36, 1);
@@ -310,14 +307,14 @@
   transform: scaleX(1);
 }
 
-/* Custom Understated Scrollbar */
+/* Custom Understated Burgundy & Gold Scrollbar */
 ::-webkit-scrollbar {
   width: 8px;
   height: 8px;
 }
 
 ::-webkit-scrollbar-track {
-  background: #292722;
+  background: #3F1828;
 }
 
 ::-webkit-scrollbar-thumb {

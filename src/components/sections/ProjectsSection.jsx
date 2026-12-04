@@ -33,7 +33,7 @@ function ProjectCoverVisual({ project, compact = false }) {
 
   if (project.images?.length > 0) {
     return (
-      <div className="relative w-full h-full overflow-hidden bg-[#312820]">
+      <div className="relative w-full h-full overflow-hidden bg-[#3F1828]">
         <img
           src={project.images[0].src}
           alt={project.images[0].alt || project.title}
@@ -42,10 +42,10 @@ function ProjectCoverVisual({ project, compact = false }) {
         />
         <div
           aria-hidden="true"
-          className="pointer-events-none absolute inset-x-0 bottom-0 h-16 bg-gradient-to-t from-[#292722]/75 via-[#292722]/25 to-transparent"
+          className="pointer-events-none absolute inset-x-0 bottom-0 h-16 bg-gradient-to-t from-[#3F1828]/80 via-[#3F1828]/25 to-transparent"
         />
         {!compact && project.images.length > 1 && (
-          <span className="absolute bottom-3 right-3 inline-flex items-center gap-1.5 px-2.5 py-1 bg-[#312820]/90 backdrop-blur-xs border-[0.5px] border-[#B69A68]/50 text-[10px] uppercase tracking-[0.18em] text-[#F5EFE5]">
+          <span className="absolute bottom-3 right-3 inline-flex items-center gap-1.5 px-2.5 py-1 bg-[#3F1828]/92 backdrop-blur-xs border-[1px] border-[#C6AC7E]/75 text-[10px] uppercase tracking-[0.18em] text-[#F5EFE5]">
             <Images className="w-3 h-3 text-[#D2B77F]" />
             {project.images.length} Screens
           </span>
@@ -58,10 +58,10 @@ function ProjectCoverVisual({ project, compact = false }) {
   if (project.visualMotif === 'commerce-workflow') {
     const stages = ['QUOTATION', 'NEGOTIATION', 'APPROVAL', 'FULFILMENT'];
     return (
-      <div className="relative w-full h-full bg-[#363129] text-[#F5EFE5] p-6 sm:p-8 flex flex-col justify-between overflow-hidden">
+      <div className="relative w-full h-full bg-[#3F1828] text-[#F5EFE5] p-6 sm:p-8 flex flex-col justify-between overflow-hidden">
         <div
           aria-hidden="true"
-          className="pointer-events-none absolute inset-3.5 border-[0.5px] border-[#B69A68]/28"
+          className="pointer-events-none absolute inset-3.5 border-[0.75px] border-[#C6AC7E]/35"
         />
         <div className="relative z-10 flex items-center justify-between text-[9.5px] uppercase tracking-[0.24em] text-[#D2B77F]">
           <span>B2B Commerce Engine</span>
@@ -73,7 +73,7 @@ function ProjectCoverVisual({ project, compact = false }) {
             {stages.map((stage, i) => (
               <div
                 key={stage}
-                className="border-[0.75px] border-[#D2B77F]/65 bg-[#312820]/92 px-2.5 py-3 text-center"
+                className="border-[1px] border-[#C6AC7E]/70 bg-[#541F32]/92 px-2.5 py-3 text-center"
               >
                 <span className="block font-editorial text-lg text-[#D2B77F] leading-none">
                   0{i + 1}
@@ -110,10 +110,10 @@ function ProjectCoverVisual({ project, compact = false }) {
       'Liquidity',
     ];
     return (
-      <div className="relative w-full h-full bg-[#292722] text-[#F5EFE5] p-6 sm:p-8 flex flex-col justify-between overflow-hidden">
+      <div className="relative w-full h-full bg-[#3F1828] text-[#F5EFE5] p-6 sm:p-8 flex flex-col justify-between overflow-hidden">
         <div
           aria-hidden="true"
-          className="pointer-events-none absolute inset-3.5 border-[0.5px] border-[#B69A68]/30"
+          className="pointer-events-none absolute inset-3.5 border-[0.75px] border-[#C6AC7E]/35"
         />
         <div className="relative z-10 flex items-center justify-between text-[9.5px] uppercase tracking-[0.24em] text-[#D2B77F]">
           <span>Multi-Agent AI Network</span>
@@ -125,7 +125,7 @@ function ProjectCoverVisual({ project, compact = false }) {
             {agents.map((agent) => (
               <div
                 key={agent}
-                className="border-[0.5px] border-[#B69A68]/40 bg-[#363129] px-2 py-2.5 text-center"
+                className="border-[0.75px] border-[#C6AC7E]/55 bg-[#541F32] px-2 py-2.5 text-center"
               >
                 <span className="block w-1.5 h-1.5 rotate-45 bg-[#C6AC7E] mx-auto mb-1.5" />
                 <span className="block text-[9px] uppercase tracking-[0.14em] text-[#F5EFE5]/85">
@@ -147,7 +147,7 @@ function ProjectCoverVisual({ project, compact = false }) {
   return (
     <div
       className={`w-full h-full flex items-center justify-center p-6 ${
-        isLightCard ? 'bg-[#363129] text-[#F5EFE5]' : 'bg-[#312820] text-[#F5EFE5]'
+        isLightCard ? 'bg-[#713448] text-[#F5EFE5]' : 'bg-[#3F1828] text-[#F5EFE5]'
       }`}
     >
       <span className="font-editorial text-4xl font-light text-[#D2B77F]">{project.title}</span>
@@ -217,7 +217,7 @@ export default function ProjectsSection({ onSelectProject, isDetailOpen = false 
   return (
     <section
       id="projects"
-      className="relative bg-[#292722] text-[#F5EFE5] py-24 sm:py-32 overflow-x-clip border-y-[1.5px] border-[#D2B77F]/85"
+      className="relative bg-[#541F32] text-[#F5EFE5] py-24 sm:py-32 overflow-x-clip border-y-[1.5px] border-[#C6AC7E]/85"
     >
       {/* Subtle geometric architectural grid, luminous gold aura & SD motif */}
       <div
@@ -226,7 +226,7 @@ export default function ProjectsSection({ onSelectProject, isDetailOpen = false 
       />
       <div
         aria-hidden="true"
-        className="pointer-events-none absolute top-16 left-1/2 -translate-x-1/2 w-[960px] h-[460px] bg-[radial-gradient(ellipse_at_center,rgba(210,183,127,0.12)_0%,rgba(41,39,34,0)_72%)]"
+        className="pointer-events-none absolute top-16 left-1/2 -translate-x-1/2 w-[960px] h-[460px] bg-[radial-gradient(ellipse_at_center,rgba(210,183,127,0.14)_0%,rgba(84,31,50,0)_72%)]"
       />
       <OrbitalMotif
         dark
@@ -320,7 +320,7 @@ export default function ProjectsSection({ onSelectProject, isDetailOpen = false 
               whileHover={{ opacity: 0.98, y: 10, scale: 0.96 }}
               transition={{ duration: 0.45, ease: EASE_EDITORIAL }}
               aria-label={`Activate previous project: ${prevProject.title}`}
-              className="hidden lg:flex lg:col-span-3 flex-col text-left bg-[#363129] gold-border-dark shadow-[0_24px_55px_-22px_rgba(0,0,0,0.85)] overflow-hidden group cursor-pointer"
+              className="hidden lg:flex lg:col-span-3 flex-col text-left bg-[#3F1828] gold-border-dark shadow-[0_24px_55px_-22px_rgba(36,21,26,0.85)] overflow-hidden group cursor-pointer"
             >
               <div className="aspect-[16/10] w-full overflow-hidden border-b-[1.5px] border-[#D2B77F]/65">
                 <ProjectCoverVisual project={prevProject} compact />
@@ -375,18 +375,18 @@ export default function ProjectsSection({ onSelectProject, isDetailOpen = false 
                     <GoldCornerFrame
                       dark={!isActiveLight}
                       cornerSize={18}
-                      className={`relative overflow-hidden shadow-[0_34px_95px_-28px_rgba(16,16,16,0.75)] ${
+                      className={`relative overflow-hidden shadow-[0_34px_95px_-28px_rgba(36,21,26,0.75)] ${
                         isActiveWarm
-                          ? 'bg-[#E9DFD0] text-[#171511] ring-1 ring-[#D2B77F]/60'
+                          ? 'bg-[#E9DFD0] text-[#24151A] ring-1 ring-[#C6AC7E]/70'
                           : isActiveBeige
-                            ? 'bg-[#E9DFD0] text-[#171511]'
-                            : 'bg-[#312820] text-[#F5EFE5] shadow-[0_0_18px_rgba(210,183,127,0.26),0_34px_95px_-28px_rgba(16,16,16,0.8)]'
+                            ? 'bg-[#E9DFD0] text-[#24151A]'
+                            : 'bg-[#713448] text-[#F5EFE5] shadow-[0_0_16px_rgba(198,172,126,0.28),0_34px_95px_-28px_rgba(36,21,26,0.8)]'
                       }`}
                     >
                       {/* Visual Showcase Stage */}
                       <div
                         onClick={() => onSelectProject(activeProject)}
-                        className="relative aspect-[16/10] w-full overflow-hidden border-b-[1.5px] border-[#D2B77F]/55 cursor-pointer"
+                        className="relative aspect-[16/10] w-full overflow-hidden border-b-[1.5px] border-[#C6AC7E]/65 cursor-pointer"
                       >
                         <ProjectCoverVisual project={activeProject} />
 
@@ -394,9 +394,9 @@ export default function ProjectsSection({ onSelectProject, isDetailOpen = false 
                         {activeProject.images?.length > 1 && (
                           <div
                             aria-hidden="true"
-                            className="hidden sm:block absolute bottom-3.5 left-3.5 w-36 bg-[#312820]/96 p-1 border-[1.5px] border-[#D2B77F] shadow-[0_14px_34px_-10px_rgba(0,0,0,0.85),0_0_10px_rgba(210,183,127,0.28)] transition-transform duration-500 group-hover:-translate-y-1"
+                            className="hidden sm:block absolute bottom-3.5 left-3.5 w-36 bg-[#3F1828]/96 p-1 border-[1.5px] border-[#D2B77F] shadow-[0_14px_34px_-10px_rgba(36,21,26,0.85),0_0_10px_rgba(198,172,126,0.28)] transition-transform duration-500 group-hover:-translate-y-1"
                           >
-                            <div className="aspect-[16/10] w-full overflow-hidden bg-[#292722]">
+                            <div className="aspect-[16/10] w-full overflow-hidden bg-[#541F32]">
                               <img
                                 src={activeProject.images[1].src}
                                 alt=""
@@ -409,19 +409,19 @@ export default function ProjectsSection({ onSelectProject, isDetailOpen = false 
 
                       {/* Top Overlay Index & Special Badges */}
                       <div className="absolute top-3.5 left-3.5 right-3.5 flex items-center justify-between gap-2 pointer-events-none">
-                        <span className="px-3 py-1 bg-[#312820]/94 backdrop-blur-xs border-[0.75px] border-[#D2B77F]/75 text-[10px] uppercase tracking-[0.22em] text-[#D2B77F]">
+                        <span className="px-3 py-1 bg-[#3F1828]/94 backdrop-blur-xs border-[1px] border-[#D2B77F]/80 text-[10px] uppercase tracking-[0.22em] text-[#D2B77F]">
                           {activeProject.index} · {activeProject.year}
                         </span>
 
                         {activeProject.specialLabel && (
                           <span
-                            className={`inline-flex items-center gap-1.5 px-3 py-1 backdrop-blur-xs border-[0.75px] text-[10px] uppercase tracking-[0.18em] ${
+                            className={`inline-flex items-center gap-1.5 px-3 py-1 backdrop-blur-xs border-[1px] text-[10px] uppercase tracking-[0.18em] ${
                               isActiveWarm
-                                ? 'bg-[#E9DFD0]/92 border-[#B69A68] text-[#101010] font-medium'
-                                : 'bg-[#312820]/92 border-[#D2B77F]/85 text-[#D2B77F]'
+                                ? 'bg-[#F5EFE5]/94 border-[#B69A68] text-[#541F32] font-semibold'
+                                : 'bg-[#3F1828]/94 border-[#D2B77F]/85 text-[#D2B77F]'
                             }`}
                           >
-                            {isActiveWarm && <Heart className="w-3 h-3 text-[#B69A68]" />}
+                            {isActiveWarm && <Heart className="w-3 h-3 text-[#713448]" />}
                             {activeProject.specialLabel}
                           </span>
                         )}
@@ -432,7 +432,7 @@ export default function ProjectsSection({ onSelectProject, isDetailOpen = false 
                     <div className="p-6 sm:p-8">
                       <p
                         className={`label-micro ${
-                          isActiveLight ? 'text-[#806B43]' : 'text-[#D2B77F]'
+                          isActiveLight ? 'text-[#713448]' : 'text-[#D2B77F]'
                         }`}
                       >
                         {activeProject.category}
@@ -442,7 +442,7 @@ export default function ProjectsSection({ onSelectProject, isDetailOpen = false 
                         <h3
                           className={`font-monument text-3xl sm:text-4xl font-normal tracking-[0.01em] transition-colors ${
                             isActiveLight
-                              ? 'text-[#101010]'
+                              ? 'text-[#541F32]'
                               : 'text-[#F5EFE5] group-hover:text-[#D2B77F]'
                           }`}
                         >
@@ -450,18 +450,18 @@ export default function ProjectsSection({ onSelectProject, isDetailOpen = false 
                         </h3>
                         <span
                           className={`font-editorial italic text-lg font-medium ${
-                            isActiveLight ? 'text-[#39342C]' : 'text-[#D2B77F]'
+                            isActiveLight ? 'text-[#51434A]' : 'text-[#D2B77F]'
                           }`}
                         >
                           No. {activeProject.index}
                         </span>
                       </div>
 
-                      <div className="w-20 h-[2px] bg-[#B69A68] my-4 shadow-[0_0_8px_rgba(198,172,126,0.28)]" />
+                      <div className="w-20 h-[2px] bg-[#C6AC7E] my-4 shadow-[0_0_8px_rgba(198,172,126,0.28)]" />
 
                       <p
                         className={`text-[15.5px] sm:text-base leading-[1.75] ${
-                          isActiveLight ? 'text-[#39342C]' : 'text-[#E8DFD1]'
+                          isActiveLight ? 'text-[#393036]' : 'text-[#E9DFD0]'
                         }`}
                       >
                         {activeProject.oneLiner}
@@ -469,7 +469,7 @@ export default function ProjectsSection({ onSelectProject, isDetailOpen = false 
 
                       {/* Special warm personal touch for Pawtopia */}
                       {isActiveWarm && activeProject.personalReflection && (
-                        <p className="mt-4 pl-4 border-l-2 border-[#9E8050] font-editorial italic text-lg text-[#39342C] font-medium leading-relaxed line-clamp-2">
+                        <p className="mt-4 pl-4 border-l-2 border-[#713448] font-editorial italic text-lg text-[#393036] font-medium leading-relaxed line-clamp-2">
                           &ldquo;{activeProject.personalReflection}&rdquo;
                         </p>
                       )}
@@ -482,14 +482,14 @@ export default function ProjectsSection({ onSelectProject, isDetailOpen = false 
                               key={tech}
                               className={`inline-flex items-center gap-1.5 px-3 py-1.5 text-xs font-semibold uppercase tracking-[0.12em] border-[1.5px] ${
                                 isActiveLight
-                                  ? 'border-[#9E8050] bg-[#E3D6C4] text-[#171511]'
-                                  : 'border-[#D2B77F]/80 bg-[#49382C] text-[#F5EFE5]'
+                                  ? 'border-[#B69A68] bg-[#F5EFE5] text-[#541F32]'
+                                  : 'border-[#C6AC7E]/80 bg-[#3F1828] text-[#F5EFE5]'
                               }`}
                             >
                               <TechIcon
                                 name={tech}
                                 className={`w-3.5 h-3.5 ${
-                                  isActiveLight ? 'text-[#806B43]' : 'text-[#D2B77F]'
+                                  isActiveLight ? 'text-[#713448]' : 'text-[#D2B77F]'
                                 }`}
                               />
                               <span>{tech}</span>
@@ -498,7 +498,7 @@ export default function ProjectsSection({ onSelectProject, isDetailOpen = false 
                           {activeProject.techStack.length > 5 && (
                             <span
                               className={`px-2 py-1.5 text-xs font-semibold uppercase tracking-[0.14em] ${
-                                isActiveLight ? 'text-[#806B43]' : 'text-[#D2B77F]'
+                                isActiveLight ? 'text-[#713448]' : 'text-[#D2B77F]'
                               }`}
                             >
                               +{activeProject.techStack.length - 5}
@@ -570,7 +570,7 @@ export default function ProjectsSection({ onSelectProject, isDetailOpen = false 
               whileHover={{ opacity: 0.98, y: -24, scale: 0.96 }}
               transition={{ duration: 0.45, ease: EASE_EDITORIAL }}
               aria-label={`Activate next project: ${nextProject.title}`}
-              className="hidden lg:flex lg:col-span-3 flex-col text-left bg-[#363129] gold-border-dark shadow-[0_24px_55px_-22px_rgba(0,0,0,0.85)] overflow-hidden group cursor-pointer"
+              className="hidden lg:flex lg:col-span-3 flex-col text-left bg-[#3F1828] gold-border-dark shadow-[0_24px_55px_-22px_rgba(36,21,26,0.85)] overflow-hidden group cursor-pointer"
             >
               <div className="aspect-[16/10] w-full overflow-hidden border-b-[1.5px] border-[#D2B77F]/65">
                 <ProjectCoverVisual project={nextProject} compact />
@@ -626,8 +626,8 @@ export default function ProjectsSection({ onSelectProject, isDetailOpen = false 
                   onClick={() => goTo(idx)}
                   className={`group text-left px-4 py-3.5 border-[1.5px] transition-all duration-300 cursor-pointer ${
                     isActive
-                      ? 'border-[#C6AC7E] bg-[#363129] shadow-[0_0_14px_rgba(198,172,126,0.28)]'
-                      : 'border-[#D2B77F]/65 hover:border-[#C6AC7E] bg-[#363129]/75'
+                      ? 'border-[#D2B77F] bg-[#713448] shadow-[0_0_12px_rgba(198,172,126,0.3)]'
+                      : 'border-[#C6AC7E]/65 hover:border-[#D2B77F] bg-[#3F1828]/85'
                   }`}
                 >
                   <div className="flex items-center justify-between gap-1">

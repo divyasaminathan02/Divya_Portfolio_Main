@@ -35,7 +35,7 @@ export default function CertificatePreviewCard({
       dark={dark}
       cornerSize={10}
       className={`overflow-hidden ${
-        dark ? 'bg-[#292722] text-[#F5EFE5]' : 'bg-[#E9DFD0] text-[#171511]'
+        dark ? 'bg-[#3F1828] text-[#F5EFE5]' : 'bg-[#F5EFE5] text-[#24151A]'
       } ${compact ? 'p-4' : 'p-5 sm:p-6'}`}
     >
       <div className="grid grid-cols-1 sm:grid-cols-12 gap-5 items-center">
@@ -44,7 +44,7 @@ export default function CertificatePreviewCard({
           type="button"
           onClick={handlePreview}
           className={`sm:col-span-5 group relative block w-full overflow-hidden border-[1.5px] ${
-            dark ? 'border-[#D2B77F]/85 bg-[#363129]' : 'border-[#9E8050] bg-[#E3D6C4]'
+            dark ? 'border-[#C6AC7E]/85 bg-[#541F32]' : 'border-[#B69A68] bg-[#E9DFD0]'
           } cursor-pointer`}
           aria-label={`Preview ${certificate.title}`}
         >
@@ -54,7 +54,7 @@ export default function CertificatePreviewCard({
               <span className="label-micro text-[#D2B77F]">Original PDF</span>
             </div>
           ) : (
-            <div className="aspect-[16/11] overflow-hidden bg-[#363129]">
+            <div className="aspect-[16/11] overflow-hidden bg-[#541F32]">
               <img
                 src={certificate.src}
                 alt={certificate.title || `${organization} certificate`}
@@ -68,7 +68,7 @@ export default function CertificatePreviewCard({
         {/* Organization, Role & Actions */}
         <div className="sm:col-span-7 flex flex-col justify-between gap-3">
           <div>
-            <p className={`label-micro ${dark ? 'text-[#D2B77F]' : 'text-[#806B43]'}`}>
+            <p className={`label-micro ${dark ? 'text-[#D2B77F]' : 'text-[#713448]'}`}>
               Verified Internship Certificate
             </p>
             <h4 className="mt-1.5 font-editorial text-2xl sm:text-3xl font-medium leading-snug">
@@ -76,7 +76,7 @@ export default function CertificatePreviewCard({
             </h4>
             <p
               className={`mt-1 text-xs uppercase tracking-[0.18em] font-medium ${
-                dark ? 'text-[#E8DFD1]' : 'text-[#39342C]'
+                dark ? 'text-[#E9DFD0]' : 'text-[#393036]'
               }`}
             >
               {role || certificate.role}
