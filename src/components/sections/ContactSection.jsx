@@ -158,25 +158,7 @@ export default function ContactSection() {
       {/* ===================================================================
           PART 1 — DEEP BLACK CONTACT SECTION ("THE NEXT CHAPTER STARTS HERE")
          =================================================================== */}
-      <section className="relative bg-[#541F32] text-[#F5EFE5] py-24 sm:py-32 overflow-x-clip border-t-[1.5px] border-[#C6AC7E]/85">
-        {/* Subtle geometric architectural grid, luminous gold aura & orbital motif */}
-        <div
-          aria-hidden="true"
-          className="pointer-events-none absolute inset-0 editorial-geo-dark opacity-70"
-        />
-        <div
-          aria-hidden="true"
-          className="pointer-events-none absolute top-0 left-1/2 -translate-x-1/2 w-[880px] h-[400px] bg-[radial-gradient(ellipse_at_center,rgba(210,183,127,0.14)_0%,rgba(84,31,50,0)_72%)]"
-        />
-        <OrbitalMotif
-          dark
-          className="hidden lg:block absolute -right-24 top-10 w-[400px] h-[400px] opacity-35 animate-orbit-slow"
-        />
-        <EditorialWatermark
-          text="SD"
-          dark
-          className="hidden lg:block absolute bottom-6 left-8 text-[clamp(9rem,16vw,15rem)]"
-        />
+      <section className="relative bg-[#542638] text-[#F5EFE5] py-24 sm:py-28 overflow-x-clip border-t border-[#C6AC7E]/75">
 
         {/* Subtle Copy Toast Notification */}
         <AnimatePresence>
@@ -188,7 +170,7 @@ export default function ContactSection() {
               transition={{ duration: 0.25 }}
               role="status"
               aria-live="polite"
-              className="fixed bottom-6 left-1/2 -translate-x-1/2 z-50 px-5 py-2.5 bg-[#713448] border-[1.5px] border-[#C6AC7E] text-[#F5EFE5] text-xs uppercase tracking-[0.2em] flex items-center gap-2.5 shadow-[0_18px_45px_-12px_rgba(0,0,0,0.85)]"
+              className="fixed bottom-6 left-1/2 -translate-x-1/2 z-50 px-5 py-2.5 bg-[#663448] border-[1.5px] border-[#C6AC7E] text-[#F5EFE5] text-xs uppercase tracking-[0.2em] flex items-center gap-2.5 shadow-[0_18px_45px_-12px_rgba(0,0,0,0.85)]"
             >
               <Check className="w-3.5 h-3.5 text-[#D2B77F]" />
               <span>
@@ -217,10 +199,7 @@ export default function ContactSection() {
                   className="gold-hairline-left flex-1"
                 />
               </div>
-              <div className="flex items-center gap-3 shrink-0">
-                <DiamondSparkle className="w-2.5 h-2.5 text-[#D2B77F]" />
-                <FolioTag index="10" total="10" dark />
-              </div>
+              <DiamondSparkle className="w-2.5 h-2.5 text-[#D2B77F] shrink-0" />
             </div>
 
             <div className="max-w-4xl mb-14 sm:mb-16">
@@ -244,9 +223,9 @@ export default function ContactSection() {
           <div className="grid grid-cols-1 lg:grid-cols-12 gap-10 lg:gap-12 items-start">
             {/* LEFT 5 COLS — DIRECT CONTACT, SOCIALS & RESUME ACTIONS */}
             <EditorialReveal className="lg:col-span-5 space-y-7">
-              <GoldCornerFrame dark cornerSize={12} className="bg-[#3F1828] p-6 sm:p-8 space-y-6">
+              <GoldCornerFrame dark cornerSize={12} className="bg-[#40202E] p-6 sm:p-8 space-y-6">
                 <div className="pb-4 border-b border-[#D2B77F]/75 flex items-center gap-4">
-                  <div className="w-14 h-14 shrink-0 overflow-hidden border-[1.5px] border-[#D2B77F] bg-[#541F32] p-0.5">
+                  <div className="w-14 h-14 shrink-0 overflow-hidden border-[1.5px] border-[#D2B77F] bg-[#542638] p-0.5">
                     <img
                       src={PERSONAL_INFO.portraitImages?.[0]?.src || '/assets/profile/divya-portrait.jpg'}
                       alt={PERSONAL_INFO.fullName}
@@ -280,7 +259,7 @@ export default function ContactSection() {
                       onClick={() => handleCopy(PERSONAL_INFO.contact.email, 'email')}
                       aria-label="Copy email address"
                       title="Copy email"
-                      className="p-2 border-[1.5px] border-[#D2B77F]/90 text-[#D2B77F] hover:border-[#C6AC7E] hover:bg-[#B69A68]/12 transition-colors shrink-0 cursor-pointer"
+                      className="p-2 border-[1.5px] border-[#D2B77F]/90 text-[#D2B77F] hover:border-[#C6AC7E] hover:bg-[#C6AC7E]/12 transition-colors shrink-0 cursor-pointer"
                     >
                       {copiedField === 'email' ? (
                         <Check className="w-3.5 h-3.5" />
@@ -309,7 +288,7 @@ export default function ContactSection() {
                       onClick={() => handleCopy(PERSONAL_INFO.contact.phone, 'phone')}
                       aria-label="Copy phone number"
                       title="Copy phone number"
-                      className="p-2 border-[1.5px] border-[#D2B77F]/90 text-[#D2B77F] hover:border-[#C6AC7E] hover:bg-[#B69A68]/12 transition-colors shrink-0 cursor-pointer"
+                      className="p-2 border-[1.5px] border-[#D2B77F]/90 text-[#D2B77F] hover:border-[#C6AC7E] hover:bg-[#C6AC7E]/12 transition-colors shrink-0 cursor-pointer"
                     >
                       {copiedField === 'phone' ? (
                         <Check className="w-3.5 h-3.5" />
@@ -336,13 +315,13 @@ export default function ContactSection() {
                         href={href}
                         target="_blank"
                         rel="noreferrer"
-                        className="group flex items-center justify-between px-4 py-2.5 bg-[#541F32] border-[1.5px] border-[#D2B77F]/80 hover:border-[#C6AC7E] transition-all"
+                        className="group flex items-center justify-between px-4 py-2.5 bg-[#542638] border-[1.5px] border-[#D2B77F]/80 hover:border-[#C6AC7E] transition-all"
                       >
                         <span className="inline-flex items-center gap-3 text-xs uppercase tracking-[0.2em] text-[#F5EFE5] group-hover:text-[#D2B77F] transition-colors">
                           <Icon className="w-3.5 h-3.5 text-[#D2B77F]" />
                           {label}
                         </span>
-                        <ArrowUpRight className="w-3.5 h-3.5 text-[#B69A68] group-hover:translate-x-0.5 group-hover:-translate-y-0.5 transition-transform" />
+                        <ArrowUpRight className="w-3.5 h-3.5 text-[#C6AC7E] group-hover:translate-x-0.5 group-hover:-translate-y-0.5 transition-transform" />
                       </a>
                     ))}
                   </div>
@@ -350,7 +329,7 @@ export default function ContactSection() {
               </GoldCornerFrame>
 
               {/* Prominent Resume Download & Open Box */}
-              <GoldCornerFrame dark cornerSize={10} className="bg-[#713448] p-6 sm:p-7">
+              <GoldCornerFrame dark cornerSize={10} className="bg-[#663448] p-6 sm:p-7">
                 <span className="label-micro text-[#D2B77F]">Curriculum Vitae</span>
                 <p className="mt-2 text-xs sm:text-sm text-[#E9DFD0] leading-relaxed">
                   Download or preview my latest resume PDF directly.
@@ -368,7 +347,7 @@ export default function ContactSection() {
                     href={PERSONAL_INFO.resumeFile}
                     target="_blank"
                     rel="noreferrer"
-                    className="inline-flex items-center justify-center gap-2 px-4 py-3 text-xs uppercase tracking-[0.2em] text-[#F5EFE5] border-[1.5px] border-[#C6AC7E]/55 hover:border-[#C6AC7E] hover:bg-[#B69A68]/12 transition-colors"
+                    className="inline-flex items-center justify-center gap-2 px-4 py-3 text-xs uppercase tracking-[0.2em] text-[#F5EFE5] border-[1.5px] border-[#C6AC7E]/55 hover:border-[#C6AC7E] hover:bg-[#C6AC7E]/12 transition-colors"
                   >
                     <span>Open Resume</span>
                     <ExternalLink className="w-3.5 h-3.5 text-[#D2B77F]" />
@@ -379,7 +358,7 @@ export default function ContactSection() {
 
             {/* RIGHT 7 COLS — INTERACTIVE VALIDATED CONTACT FORM */}
             <EditorialReveal className="lg:col-span-7" delay={0.08}>
-              <GoldCornerFrame dark cornerSize={14} className="bg-[#3F1828] p-7 sm:p-10">
+              <GoldCornerFrame dark cornerSize={14} className="bg-[#40202E] p-7 sm:p-10">
                 <div className="flex flex-wrap items-center justify-between gap-2 pb-5 border-b border-[#D2B77F]/75 mb-7">
                   <div>
                     <span className="label-micro text-[#D2B77F]">Send a Message</span>
@@ -410,7 +389,7 @@ export default function ContactSection() {
                         onChange={handleChange}
                         aria-invalid={Boolean(errors.name)}
                         placeholder="Your full name"
-                        className={`w-full px-4 py-3 bg-[#F5EFE5] text-sm text-[#24151A] placeholder:text-[#51434A]/70 border-[1.5px] transition-colors focus:outline-none ${
+                        className={`w-full px-4 py-3 bg-[#F5EFE5] text-sm text-[#382B29] placeholder:text-[#5A4A47]/70 border-[1.5px] transition-colors focus:outline-none ${
                           errors.name
                             ? 'border-[#D2B77F]'
                             : 'border-[#C6AC7E] focus:border-[#D2B77F]'
@@ -440,7 +419,7 @@ export default function ContactSection() {
                         onChange={handleChange}
                         aria-invalid={Boolean(errors.email)}
                         placeholder="you@example.com"
-                        className={`w-full px-4 py-3 bg-[#F5EFE5] text-sm text-[#24151A] placeholder:text-[#51434A]/70 border-[1.5px] transition-colors focus:outline-none ${
+                        className={`w-full px-4 py-3 bg-[#F5EFE5] text-sm text-[#382B29] placeholder:text-[#5A4A47]/70 border-[1.5px] transition-colors focus:outline-none ${
                           errors.email
                             ? 'border-[#D2B77F]'
                             : 'border-[#C6AC7E] focus:border-[#D2B77F]'
@@ -471,7 +450,7 @@ export default function ContactSection() {
                       onChange={handleChange}
                       aria-invalid={Boolean(errors.subject)}
                       placeholder="Internship opportunity, project collaboration, or inquiry"
-                      className={`w-full px-4 py-3 bg-[#F5EFE5] text-sm text-[#24151A] placeholder:text-[#51434A]/70 border-[1.5px] transition-colors focus:outline-none ${
+                      className={`w-full px-4 py-3 bg-[#F5EFE5] text-sm text-[#382B29] placeholder:text-[#5A4A47]/70 border-[1.5px] transition-colors focus:outline-none ${
                         errors.subject
                           ? 'border-[#D2B77F]'
                           : 'border-[#C6AC7E] focus:border-[#D2B77F]'
@@ -501,7 +480,7 @@ export default function ContactSection() {
                       onChange={handleChange}
                       aria-invalid={Boolean(errors.message)}
                       placeholder="Share your idea, opportunity, or question..."
-                      className={`w-full px-4 py-3 bg-[#F5EFE5] text-sm text-[#24151A] placeholder:text-[#51434A]/70 border-[1.5px] transition-colors focus:outline-none resize-y ${
+                      className={`w-full px-4 py-3 bg-[#F5EFE5] text-sm text-[#382B29] placeholder:text-[#5A4A47]/70 border-[1.5px] transition-colors focus:outline-none resize-y ${
                         errors.message
                           ? 'border-[#D2B77F]'
                           : 'border-[#C6AC7E] focus:border-[#D2B77F]'
@@ -522,8 +501,8 @@ export default function ContactSection() {
                       aria-live="polite"
                       className={`p-4 border-[1.5px] text-xs sm:text-sm flex flex-col gap-2 ${
                         status === 'success'
-                          ? 'bg-[#541F32] border-[#D2B77F]/85 text-[#F5EFE5]'
-                          : 'bg-[#541F32] border-[#C6AC7E]/60 text-[#D2B77F]'
+                          ? 'bg-[#542638] border-[#D2B77F]/85 text-[#F5EFE5]'
+                          : 'bg-[#542638] border-[#C6AC7E]/60 text-[#D2B77F]'
                       }`}
                     >
                       <div className="flex items-start gap-2.5">
@@ -549,7 +528,7 @@ export default function ContactSection() {
                     <button
                       type="submit"
                       disabled={status === 'submitting'}
-                      className="inline-flex items-center gap-2.5 px-7 py-3.5 bg-[#E9DFD0] text-[#24151A] text-xs uppercase tracking-[0.24em] font-medium hover:bg-[#C6AC7E] disabled:opacity-60 transition-colors cursor-pointer"
+                      className="inline-flex items-center gap-2.5 px-7 py-3.5 bg-[#E9DFD0] text-[#382B29] text-xs uppercase tracking-[0.24em] font-medium hover:bg-[#C6AC7E] disabled:opacity-60 transition-colors cursor-pointer"
                     >
                       {status === 'submitting' ? (
                         <>
@@ -579,7 +558,7 @@ export default function ContactSection() {
       {/* ===================================================================
           PART 2 — LUXURY DEEP BURGUNDY FOOTER WITH WARM IVORY & CHAMPAGNE GOLD
          =================================================================== */}
-      <footer className="relative bg-[#3F1828] text-[#F5EFE5] pt-16 pb-12 border-t-2 border-[#C6AC7E] overflow-hidden">
+      <footer className="relative bg-[#40202E] text-[#F5EFE5] pt-16 pb-12 border-t-2 border-[#C6AC7E] overflow-hidden">
         {/* Subtle Editorial Monogram Watermark */}
         <span
           aria-hidden="true"

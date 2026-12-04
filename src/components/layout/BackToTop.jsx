@@ -23,7 +23,7 @@ export default function BackToTop() {
           transition={{ duration: 0.3 }}
           onClick={() => window.scrollTo({ top: 0, behavior: 'smooth' })}
           aria-label="Back to top"
-          className="fixed bottom-6 right-5 sm:right-7 z-30 w-12 h-12 bg-[#541F32] text-[#F5EFE5] border-2 border-[#C6AC7E] shadow-[0_0_10px_rgba(198,172,126,0.28)] hover:bg-[#D2B77F] hover:text-[#24151A] hover:-translate-y-0.5 flex items-center justify-center transition-all duration-300 cursor-pointer"
+          className="fixed bottom-6 right-5 sm:right-7 z-30 w-11 h-11 rounded-[4px] bg-[#542638] text-[#F5EFE5] border-[1.5px] border-[#C6AC7E] shadow-[0_10px_24px_-12px_rgba(64,32,46,0.5)] hover:bg-[#663448] hover:border-[#D2B77F] hover:-translate-y-0.5 flex items-center justify-center transition-all duration-300 cursor-pointer"
         >
           <ArrowUp className="w-4 h-4 stroke-[2.2]" />
         </motion.button>

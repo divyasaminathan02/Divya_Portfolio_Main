@@ -15,7 +15,7 @@ export default function ProjectArchitectureDiagram({ project, dark = true }) {
     return (
       <div className="space-y-6">
         <div className="flex flex-wrap items-center justify-between gap-3">
-          <span className="inline-flex items-center gap-2 px-3 py-1 border-[1.5px] border-[#D2B77F]/75 text-xs uppercase tracking-[0.22em] text-[#D2B77F] bg-[#713448]">
+          <span className="inline-flex items-center gap-2 px-3 py-1 border-[1.5px] border-[#D2B77F]/75 text-xs uppercase tracking-[0.22em] text-[#D2B77F] bg-[#663448]">
             <ShieldCheck className="w-3.5 h-3.5" />
             Conceptual System Workflow · Local-First
           </span>
@@ -37,7 +37,7 @@ export default function ProjectArchitectureDiagram({ project, dark = true }) {
               <GoldCornerFrame
                 dark
                 cornerSize={9}
-                className="flex-1 bg-[#713448] p-5 sm:p-6 flex flex-col justify-between"
+                className="flex-1 bg-[#663448] p-5 sm:p-6 flex flex-col justify-between"
               >
                 <div>
                   <div className="flex items-center justify-between gap-2 mb-3">
@@ -45,7 +45,7 @@ export default function ProjectArchitectureDiagram({ project, dark = true }) {
                       {step.stage}
                     </span>
                     {idx < steps.length - 1 && (
-                      <ArrowRight className="w-3.5 h-3.5 text-[#B69A68] hidden md:block" />
+                      <ArrowRight className="w-3.5 h-3.5 text-[#C6AC7E] hidden md:block" />
                     )}
                   </div>
                   <h3 className="font-editorial text-xl sm:text-2xl text-[#F5EFE5] leading-snug">
@@ -58,7 +58,7 @@ export default function ProjectArchitectureDiagram({ project, dark = true }) {
               </GoldCornerFrame>
 
               {idx < steps.length - 1 && (
-                <div className="flex md:hidden justify-center py-2 text-[#B69A68]">
+                <div className="flex md:hidden justify-center py-2 text-[#C6AC7E]">
                   <ArrowDown className="w-4 h-4" />
                 </div>
               )}
@@ -92,7 +92,7 @@ export default function ProjectArchitectureDiagram({ project, dark = true }) {
     return (
       <div className="space-y-8">
         {/* Core Implemented Commercial Engine */}
-        <GoldCornerFrame dark cornerSize={12} className="bg-[#713448] p-6 sm:p-8">
+        <GoldCornerFrame dark cornerSize={12} className="bg-[#663448] p-6 sm:p-8">
           <div className="flex flex-wrap items-center justify-between gap-2 pb-5 border-b border-[#D2B77F]/75">
             <span className="label-micro text-[#D2B77F]">
               Core Commercial Pipeline · React ⇄ FastAPI + WebSockets ⇄ PostgreSQL
@@ -110,12 +110,12 @@ export default function ProjectArchitectureDiagram({ project, dark = true }) {
                 whileInView={{ opacity: 1, y: 0 }}
                 viewport={{ once: true, amount: 0.2 }}
                 transition={{ duration: 0.5, delay: i * 0.07, ease: EASE }}
-                className="p-4 bg-[#541F32] border-[1.5px] border-[#D2B77F]/90 flex flex-col justify-between"
+                className="p-4 bg-[#542638] border-[1.5px] border-[#D2B77F]/90 flex flex-col justify-between"
               >
                 <div className="flex items-center justify-between">
                   <span className="font-editorial text-2xl text-[#D2B77F]">{node.code}</span>
                   {i < coreFlow.length - 1 && (
-                    <ArrowRight className="w-3.5 h-3.5 text-[#B69A68]/70 hidden lg:block" />
+                    <ArrowRight className="w-3.5 h-3.5 text-[#C6AC7E]/70 hidden lg:block" />
                   )}
                 </div>
                 <div className="mt-3">
@@ -128,9 +128,9 @@ export default function ProjectArchitectureDiagram({ project, dark = true }) {
         </GoldCornerFrame>
 
         {/* Planned Downstream MSME Modules */}
-        <div className="p-6 sm:p-8 bg-[#3F1828] border-[1.5px] border-dashed border-[#D2B77F]/90">
+        <div className="p-6 sm:p-8 bg-[#40202E] border-[1.5px] border-dashed border-[#D2B77F]/90">
           <div className="flex flex-wrap items-center justify-between gap-2 pb-5 border-b border-[#D2B77F]/70">
-            <span className="label-micro text-[#B69A68]">
+            <span className="label-micro text-[#C6AC7E]">
               Downstream Lifecycle Extensions
             </span>
             <span className="text-xs uppercase tracking-[0.2em] text-[#E9DFD0]">
@@ -146,9 +146,9 @@ export default function ProjectArchitectureDiagram({ project, dark = true }) {
                 whileInView={{ opacity: 1, y: 0 }}
                 viewport={{ once: true, amount: 0.2 }}
                 transition={{ duration: 0.5, delay: i * 0.07, ease: EASE }}
-                className="p-4 bg-[#713448] border-[1.5px] border-[#D2B77F]/80"
+                className="p-4 bg-[#663448] border-[1.5px] border-[#D2B77F]/80"
               >
-                <span className="font-editorial text-2xl text-[#B69A68]/80">{node.code}</span>
+                <span className="font-editorial text-2xl text-[#C6AC7E]/80">{node.code}</span>
                 <p className="mt-2 font-editorial text-xl text-[#F5EFE5]">{node.name}</p>
                 <p className="mt-1 text-xs text-[#E9DFD0]">{node.sub}</p>
               </motion.div>
@@ -165,7 +165,7 @@ export default function ProjectArchitectureDiagram({ project, dark = true }) {
   if (kind === 'ascendra-verified') {
     return (
       <div className="space-y-6">
-        <GoldCornerFrame dark cornerSize={14} className="bg-[#713448] p-6 sm:p-9">
+        <GoldCornerFrame dark cornerSize={14} className="bg-[#663448] p-6 sm:p-9">
           <div className="flex flex-wrap items-center justify-between gap-2 pb-5 border-b border-[#D2B77F]/75 mb-7">
             <span className="label-micro text-[#D2B77F]">
               Verified Repository Architecture · Frontend ⇄ Backend ⇄ Database &amp; AI
@@ -182,24 +182,24 @@ export default function ProjectArchitectureDiagram({ project, dark = true }) {
               whileInView={{ opacity: 1, y: 0 }}
               viewport={{ once: true, amount: 0.2 }}
               transition={{ duration: 0.55, ease: EASE }}
-              className="lg:col-span-3 bg-[#E9DFD0] text-[#24151A] p-5 border-[1.5px] border-[#B69A68]/65 flex flex-col justify-between"
+              className="lg:col-span-3 bg-[#E9DFD0] text-[#382B29] p-5 border-[1.5px] border-[#C6AC7E]/65 flex flex-col justify-between"
             >
               <div>
                 <div className="flex items-center justify-between mb-3">
-                  <Globe className="w-4 h-4 text-[#B69A68]" />
-                  <span className="text-xs uppercase tracking-[0.2em] text-[#393036]">
+                  <Globe className="w-4 h-4 text-[#C6AC7E]" />
+                  <span className="text-xs uppercase tracking-[0.2em] text-[#382B29]">
                     Client
                   </span>
                 </div>
                 <h3 className="font-editorial text-2xl font-medium">React 18 + Vite</h3>
-                <ul className="mt-3 space-y-1.5 text-xs text-[#393036]">
+                <ul className="mt-3 space-y-1.5 text-xs text-[#382B29]">
                   <li>• Tailwind CSS &amp; Recharts</li>
                   <li>• 6-Stage Kanban Drive Tracker</li>
                   <li>• Web Speech Dictation</li>
                   <li>• Local MediaPipe Camera Framing</li>
                 </ul>
               </div>
-              <p className="mt-4 pt-3 border-t border-[#D2B77F]/85 text-xs uppercase tracking-[0.18em] text-[#393036]">
+              <p className="mt-4 pt-3 border-t border-[#D2B77F]/85 text-xs uppercase tracking-[0.18em] text-[#382B29]">
                 Browser Layer
               </p>
             </motion.div>
@@ -222,7 +222,7 @@ export default function ProjectArchitectureDiagram({ project, dark = true }) {
               whileInView={{ opacity: 1, y: 0 }}
               viewport={{ once: true, amount: 0.2 }}
               transition={{ duration: 0.55, delay: 0.08, ease: EASE }}
-              className="lg:col-span-3 bg-[#541F32] text-[#F5EFE5] p-5 border-[1.5px] border-[#D2B77F]/80 flex flex-col justify-between"
+              className="lg:col-span-3 bg-[#542638] text-[#F5EFE5] p-5 border-[1.5px] border-[#D2B77F]/80 flex flex-col justify-between"
             >
               <div>
                 <div className="flex items-center justify-between mb-3">
@@ -239,7 +239,7 @@ export default function ProjectArchitectureDiagram({ project, dark = true }) {
                   <li>• Centralized AI &amp; RAG Services</li>
                 </ul>
               </div>
-              <p className="mt-4 pt-3 border-t border-[#D2B77F]/75 text-xs uppercase tracking-[0.18em] text-[#B69A68]">
+              <p className="mt-4 pt-3 border-t border-[#D2B77F]/75 text-xs uppercase tracking-[0.18em] text-[#C6AC7E]">
                 Orchestration Layer
               </p>
             </motion.div>
@@ -264,7 +264,7 @@ export default function ProjectArchitectureDiagram({ project, dark = true }) {
               transition={{ duration: 0.55, delay: 0.16, ease: EASE }}
               className="lg:col-span-3 flex flex-col gap-4"
             >
-              <div className="flex-1 bg-[#541F32] p-4 border-[1.5px] border-[#D2B77F]/90">
+              <div className="flex-1 bg-[#542638] p-4 border-[1.5px] border-[#D2B77F]/90">
                 <div className="flex items-center gap-2 mb-2">
                   <Database className="w-3.5 h-3.5 text-[#D2B77F]" />
                   <span className="text-xs uppercase tracking-[0.2em] text-[#D2B77F]">
@@ -276,7 +276,7 @@ export default function ProjectArchitectureDiagram({ project, dark = true }) {
                 </p>
               </div>
 
-              <div className="flex-1 bg-[#541F32] p-4 border-[1.5px] border-[#D2B77F]/90">
+              <div className="flex-1 bg-[#542638] p-4 border-[1.5px] border-[#D2B77F]/90">
                 <div className="flex items-center gap-2 mb-2">
                   <Cpu className="w-3.5 h-3.5 text-[#D2B77F]" />
                   <span className="text-xs uppercase tracking-[0.2em] text-[#D2B77F]">
@@ -305,7 +305,7 @@ export default function ProjectArchitectureDiagram({ project, dark = true }) {
     const modules = project.agentModules || [];
     return (
       <div className="space-y-6">
-        <GoldCornerFrame dark cornerSize={14} className="bg-[#713448] p-6 sm:p-9">
+        <GoldCornerFrame dark cornerSize={14} className="bg-[#663448] p-6 sm:p-9">
           <div className="flex flex-wrap items-center justify-between gap-2 pb-5 border-b border-[#D2B77F]/75 mb-7">
             <span className="label-micro text-[#D2B77F]">
               Multi-Agent Financial Intelligence Concept · 6 Connected Modules
@@ -328,8 +328,8 @@ export default function ProjectArchitectureDiagram({ project, dark = true }) {
                   transition={{ duration: 0.5, delay: idx * 0.06, ease: EASE }}
                   className={`p-5 border-[1.5px] flex flex-col justify-between ${
                     isCore
-                      ? 'bg-[#541F32] border-[#D2B77F]/85'
-                      : 'bg-[#3F1828] border-dashed border-[#D2B77F]/85'
+                      ? 'bg-[#542638] border-[#D2B77F]/85'
+                      : 'bg-[#40202E] border-dashed border-[#D2B77F]/85'
                   }`}
                 >
                   <div>
@@ -357,17 +357,17 @@ export default function ProjectArchitectureDiagram({ project, dark = true }) {
 
           {/* Converging Hairline Connector into Unified Decision Support */}
           <div className="my-5 flex flex-col items-center">
-            <div className="w-[0.75px] h-7 bg-[#B69A68]/60" />
+            <div className="w-[0.75px] h-7 bg-[#C6AC7E]/60" />
             <DiamondSparkle className="w-3 h-3 text-[#D2B77F] my-1" />
-            <div className="w-[0.75px] h-5 bg-[#B69A68]/60" />
+            <div className="w-[0.75px] h-5 bg-[#C6AC7E]/60" />
           </div>
 
-          <div className="bg-[#E9DFD0] text-[#24151A] p-6 border-[1.5px] border-[#B69A68] text-center max-w-2xl mx-auto">
-            <p className="label-micro text-[#B69A68]">Decision-Support Layer</p>
+          <div className="bg-[#E9DFD0] text-[#382B29] p-6 border-[1.5px] border-[#C6AC7E] text-center max-w-2xl mx-auto">
+            <p className="label-micro text-[#C6AC7E]">Decision-Support Layer</p>
             <h3 className="mt-1.5 font-editorial text-2xl sm:text-3xl font-normal">
               Unified NBFC Risk &amp; Financial Intelligence Brief
             </h3>
-            <p className="mt-2 text-xs sm:text-sm text-[#393036] leading-relaxed">
+            <p className="mt-2 text-xs sm:text-sm text-[#382B29] leading-relaxed">
               Synthesizes multi-agent signals into structured decision support for human NBFC analysts and credit teams.
             </p>
           </div>
@@ -402,17 +402,17 @@ export default function ProjectArchitectureDiagram({ project, dark = true }) {
                 cornerSize={10}
                 className={`flex-1 p-6 sm:p-7 flex flex-col justify-between ${
                   idx === 1
-                    ? 'bg-[#541F32] text-[#F5EFE5]'
-                    : 'bg-[#E3D6C4]/85 text-[#24151A]'
+                    ? 'bg-[#542638] text-[#F5EFE5]'
+                    : 'bg-[#E3D6C4]/85 text-[#382B29]'
                 }`}
               >
                 <div>
                   <div className="flex items-center justify-between mb-3">
-                    <span className="font-editorial text-4xl font-light text-[#B69A68]">
+                    <span className="font-editorial text-4xl font-light text-[#C6AC7E]">
                       {step.stage}
                     </span>
                     {idx < steps.length - 1 && (
-                      <ArrowRight className="w-4 h-4 text-[#B69A68] hidden md:block" />
+                      <ArrowRight className="w-4 h-4 text-[#C6AC7E] hidden md:block" />
                     )}
                   </div>
                   <h3 className="font-editorial text-2xl font-normal leading-snug">
@@ -420,7 +420,7 @@ export default function ProjectArchitectureDiagram({ project, dark = true }) {
                   </h3>
                   <p
                     className={`mt-2.5 text-sm leading-relaxed ${
-                      idx === 1 ? 'text-[#E9DFD0]' : 'text-[#393036]'
+                      idx === 1 ? 'text-[#E9DFD0]' : 'text-[#382B29]'
                     }`}
                   >
                     {step.detail}
@@ -431,7 +431,7 @@ export default function ProjectArchitectureDiagram({ project, dark = true }) {
           ))}
         </div>
         {project.architectureCaption && (
-          <p className="text-xs text-[#393036] italic">{project.architectureCaption}</p>
+          <p className="text-xs text-[#382B29] italic">{project.architectureCaption}</p>
         )}
       </div>
     );
@@ -448,11 +448,11 @@ export default function ProjectArchitectureDiagram({ project, dark = true }) {
             key={step.stage}
             dark={dark}
             cornerSize={10}
-            className={`p-6 ${dark ? 'bg-[#713448] text-[#F5EFE5]' : 'bg-[#E3D6C4] text-[#24151A]'}`}
+            className={`p-6 ${dark ? 'bg-[#663448] text-[#F5EFE5]' : 'bg-[#E3D6C4] text-[#382B29]'}`}
           >
             <span className="font-editorial text-3xl text-[#D2B77F]">{step.stage}</span>
             <h3 className="mt-2 font-editorial text-2xl">{step.title}</h3>
-            <p className={`mt-2 text-sm leading-relaxed ${dark ? 'text-[#E9DFD0]' : 'text-[#393036]'}`}>
+            <p className={`mt-2 text-sm leading-relaxed ${dark ? 'text-[#E9DFD0]' : 'text-[#382B29]'}`}>
               {step.detail}
             </p>
           </GoldCornerFrame>
@@ -462,7 +462,7 @@ export default function ProjectArchitectureDiagram({ project, dark = true }) {
   }
 
   return (
-    <div className="p-7 border-[1.5px] border-dashed border-[#D2B77F]/90 bg-[#713448] text-center">
+    <div className="p-7 border-[1.5px] border-dashed border-[#D2B77F]/90 bg-[#663448] text-center">
       <p className="label-micro text-[#D2B77F]">Configurable Architecture Diagram</p>
       <p className="mt-2 text-xs sm:text-sm text-[#E9DFD0] max-w-lg mx-auto leading-relaxed">
         Add verified <code className="text-[#D2B77F]">architectureSteps</code> for {project.title} inside{' '}

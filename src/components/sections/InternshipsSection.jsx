@@ -33,19 +33,8 @@ export default function InternshipsSection({
   return (
     <section
       id="internships"
-      className="relative bg-[#E9DFD0] text-[#24151A] py-24 sm:py-32 border-b-[1.5px] border-[#B69A68] overflow-x-clip"
+      className="relative bg-[#E3D6C4] text-[#382B29] py-24 sm:py-28 border-b border-[#C6AC7E]/70 overflow-x-clip"
     >
-      <div
-        aria-hidden="true"
-        className="pointer-events-none absolute inset-0 editorial-geo-light opacity-60"
-      />
-      <OrbitalMotif
-        className="hidden lg:block absolute -left-24 top-16 w-[380px] h-[380px] opacity-45 animate-orbit-slow"
-      />
-      <EditorialWatermark
-        text="05"
-        className="hidden lg:block absolute top-10 right-10 text-[clamp(9rem,16vw,15rem)]"
-      />
       <div className="relative z-10 max-w-7xl mx-auto px-5 sm:px-8 lg:px-12">
         {/* =================================================================
             SECTION INTRODUCTION — EXPERIENCE THAT BUILDS
@@ -53,7 +42,7 @@ export default function InternshipsSection({
         <EditorialReveal>
           <div className="flex flex-wrap items-center justify-between gap-4 mb-6">
             <div className="flex items-center gap-4 flex-1 min-w-[200px]">
-              <span className="label-micro text-[#713448] shrink-0">
+              <span className="label-micro text-[#663448] shrink-0">
                 05 — {INTERNSHIPS_SECTION_META.eyebrow}
               </span>
               <motion.div
@@ -65,20 +54,17 @@ export default function InternshipsSection({
                 className="gold-hairline-left flex-1"
               />
             </div>
-            <div className="flex items-center gap-3 shrink-0">
-              <DiamondSparkle className="w-2.5 h-2.5 text-[#713448]" />
-              <FolioTag index="05" total="10" />
-            </div>
+            <DiamondSparkle className="w-2.5 h-2.5 text-[#C6AC7E] shrink-0" />
           </div>
 
           <div className="grid grid-cols-1 lg:grid-cols-12 gap-6 lg:gap-10 items-end mb-14">
             <div className="lg:col-span-7">
-              <h2 className="font-monument uppercase text-4xl sm:text-5xl lg:text-6xl font-normal tracking-[-0.015em] leading-[1.02] text-[#541F32]">
+              <h2 className="font-monument uppercase text-4xl sm:text-5xl lg:text-6xl font-normal tracking-[-0.015em] leading-[1.02] text-[#542638]">
                 {INTERNSHIPS_SECTION_META.heading}
               </h2>
             </div>
             <div className="lg:col-span-5">
-              <p className="text-base sm:text-[17px] text-[#393036] leading-[1.82] border-l-2 border-[#713448] pl-5">
+              <p className="text-base sm:text-[17px] text-[#382B29] leading-[1.82] border-l-2 border-[#663448] pl-5">
                 {INTERNSHIPS_SECTION_META.introduction}
               </p>
             </div>
@@ -89,10 +75,10 @@ export default function InternshipsSection({
             INTERACTIVE EXPERIENCE TIMELINE (2025 BYTS → 2026 CODEBOOSTERS)
            ================================================================= */}
         <EditorialReveal delay={0.05} className="mb-14 sm:mb-20">
-          <div className="relative bg-[#F5EFE5] border-[1.5px] border-[#B69A68] p-6 sm:p-8 shadow-[0_12px_30px_-18px_rgba(84,31,50,0.22)]">
+          <div className="relative bg-[#F5EFE5] border-[1.5px] border-[#C6AC7E] p-6 sm:p-8 shadow-[0_12px_30px_-18px_rgba(84,31,50,0.22)]">
             <div className="flex items-center justify-between gap-3 mb-6">
-              <span className="label-micro text-[#713448]">Experience Timeline</span>
-              <span className="text-xs font-semibold uppercase tracking-[0.2em] text-[#51434A]">
+              <span className="label-micro text-[#663448]">Experience Timeline</span>
+              <span className="text-xs font-semibold uppercase tracking-[0.2em] text-[#5A4A47]">
                 2025 — 2026
               </span>
             </div>
@@ -107,7 +93,7 @@ export default function InternshipsSection({
                 viewport={{ once: true, amount: 0.4 }}
                 transition={{ duration: 0.9, ease: EASE }}
                 style={{ transformOrigin: '0% 50%' }}
-                className="hidden md:block absolute top-[18px] left-[22%] right-[22%] h-[2px] bg-gradient-to-r from-[#B69A68] via-[#C6AC7E] to-[#541F32]"
+                className="hidden md:block absolute top-[18px] left-[22%] right-[22%] h-[2px] bg-gradient-to-r from-[#C6AC7E] via-[#C6AC7E] to-[#542638]"
               />
 
               {EXPERIENCE_TIMELINE.map((node) => (
@@ -117,19 +103,19 @@ export default function InternshipsSection({
                   onClick={() => scrollToDossier(node.id)}
                   className="group relative text-left flex items-start md:flex-col md:items-center md:text-center gap-4 md:gap-3 cursor-pointer"
                 >
-                  <span className="relative z-10 w-9 h-9 shrink-0 bg-[#541F32] border-[1.5px] border-[#C6AC7E] group-hover:bg-[#713448] flex items-center justify-center transition-colors duration-300">
+                  <span className="relative z-10 w-9 h-9 shrink-0 bg-[#542638] border-[1.5px] border-[#C6AC7E] group-hover:bg-[#663448] flex items-center justify-center transition-colors duration-300">
                     <span className="w-2 h-2 rotate-45 bg-[#D2B77F] transition-colors" />
                   </span>
 
                   <div>
-                    <span className="font-editorial text-2xl sm:text-3xl font-semibold text-[#541F32] leading-none">
+                    <span className="font-editorial text-2xl sm:text-3xl font-semibold text-[#542638] leading-none">
                       {node.year}
                     </span>
-                    <p className="mt-1 text-sm sm:text-base font-semibold tracking-wide text-[#24151A] group-hover:text-[#541F32] transition-colors">
+                    <p className="mt-1 text-sm sm:text-base font-semibold tracking-wide text-[#382B29] group-hover:text-[#542638] transition-colors">
                       {node.organization}{' '}
-                      <span className="text-[#B69A68] mx-1">|</span> {node.role}
+                      <span className="text-[#C6AC7E] mx-1">|</span> {node.role}
                     </p>
-                    <p className="mt-1 text-xs uppercase tracking-[0.18em] text-[#51434A]">
+                    <p className="mt-1 text-xs uppercase tracking-[0.18em] text-[#5A4A47]">
                       Project: {node.projectTitle}
                     </p>
                   </div>
@@ -149,7 +135,7 @@ export default function InternshipsSection({
                 <GoldCornerFrame
                   dark
                   cornerSize={16}
-                  className="bg-[#541F32] text-[#F5EFE5] p-6 sm:p-10 lg:p-14 shadow-[0_32px_90px_-34px_rgba(0,0,0,0.85)]"
+                  className="bg-[#542638] text-[#F5EFE5] p-6 sm:p-10 lg:p-14 shadow-[0_32px_90px_-34px_rgba(0,0,0,0.85)]"
                 >
                   {/* Top Featured Meta Bar */}
                   <div className="flex flex-wrap items-center justify-between gap-3 pb-6 border-b border-[#D2B77F]/80 mb-8 lg:mb-10">
@@ -168,14 +154,14 @@ export default function InternshipsSection({
                   <div className="grid grid-cols-1 lg:grid-cols-12 gap-9 lg:gap-12 items-center">
                     <div className="lg:col-span-6 space-y-6">
                       <div>
-                        <p className="label-micro text-[#B69A68]">{codeboosters.role}</p>
+                        <p className="label-micro text-[#C6AC7E]">{codeboosters.role}</p>
                         <h3 className="mt-2 font-monument uppercase text-4xl sm:text-5xl font-normal text-[#F5EFE5] leading-[1.03]">
                           {codeboosters.organization}
                         </h3>
                       </div>
 
                       {/* Associated Project Spotlight */}
-                      <div className="p-5 bg-[#713448] border-l-2 border-[#D2B77F]">
+                      <div className="p-5 bg-[#663448] border-l-2 border-[#D2B77F]">
                         <span className="text-xs uppercase tracking-[0.22em] text-[#D2B77F] block">
                           Associated Project
                         </span>
@@ -220,9 +206,9 @@ export default function InternshipsSection({
                                 startIndex: 0,
                               })
                             }
-                            className="relative z-10 group bg-[#3F1828] p-2.5 gold-border-dark cursor-pointer"
+                            className="relative z-10 group bg-[#40202E] p-2.5 gold-border-dark cursor-pointer"
                           >
-                            <div className="aspect-[16/10] w-full overflow-hidden bg-[#541F32]">
+                            <div className="aspect-[16/10] w-full overflow-hidden bg-[#542638]">
                               <img
                                 src={codeboosters.images[0].src}
                                 alt={codeboosters.images[0].alt}
@@ -252,7 +238,7 @@ export default function InternshipsSection({
                       {codeboosters.techStack.map((tech) => (
                         <span
                           key={tech}
-                          className="inline-flex items-center gap-2 px-3.5 py-1.5 text-xs font-semibold uppercase tracking-[0.14em] text-[#F5EFE5] border-[1.5px] border-[#D2B77F]/75 bg-[#713448] hover:bg-[#713448] hover:border-[#D2B77F] transition-colors"
+                          className="inline-flex items-center gap-2 px-3.5 py-1.5 text-xs font-semibold uppercase tracking-[0.14em] text-[#F5EFE5] border-[1.5px] border-[#D2B77F]/75 bg-[#663448] hover:bg-[#663448] hover:border-[#D2B77F] transition-colors"
                         >
                           <TechIcon name={tech} className="w-3.5 h-3.5 text-[#D2B77F]" />
                           <span>{tech}</span>
@@ -287,17 +273,17 @@ export default function InternshipsSection({
                 <GoldCornerFrame
                   dark={false}
                   cornerSize={16}
-                  className="bg-[#E9DFD0] text-[#24151A] p-6 sm:p-10 lg:p-14"
+                  className="bg-[#E9DFD0] text-[#382B29] p-6 sm:p-10 lg:p-14"
                 >
                   {/* Top Header Row */}
                   <div className="flex flex-wrap items-center justify-between gap-3 pb-6 border-b border-[#D2B77F]/85 mb-8 lg:mb-10">
                     <div className="flex items-center gap-2.5">
-                      <Briefcase className="w-4 h-4 text-[#B69A68] stroke-[1.5]" />
-                      <span className="label-micro text-[#B69A68]">
+                      <Briefcase className="w-4 h-4 text-[#C6AC7E] stroke-[1.5]" />
+                      <span className="label-micro text-[#C6AC7E]">
                         {byts.index} · Full-Stack MERN Internship
                       </span>
                     </div>
-                    <span className="font-editorial text-2xl sm:text-3xl font-normal text-[#393036] leading-none">
+                    <span className="font-editorial text-2xl sm:text-3xl font-normal text-[#382B29] leading-none">
                       {byts.year}
                     </span>
                   </div>
@@ -320,7 +306,7 @@ export default function InternshipsSection({
                         }
                         className="group bg-[#E3D6C4] p-2.5 gold-border-fine cursor-pointer"
                       >
-                        <div className="aspect-[16/10] w-full overflow-hidden bg-[#3F1828]">
+                        <div className="aspect-[16/10] w-full overflow-hidden bg-[#40202E]">
                           <img
                             src={byts.images[0].src}
                             alt={byts.images[0].alt}
@@ -328,9 +314,9 @@ export default function InternshipsSection({
                             className="w-full h-full object-cover object-top transition-transform duration-700 ease-out group-hover:scale-[1.03]"
                           />
                         </div>
-                        <div className="pt-2.5 px-1 flex items-center justify-between gap-2 text-xs text-[#393036]">
+                        <div className="pt-2.5 px-1 flex items-center justify-between gap-2 text-xs text-[#382B29]">
                           <span className="truncate">Pawtopia — Pet Adoption Web Application</span>
-                          <Expand className="w-3.5 h-3.5 text-[#B69A68] shrink-0" />
+                          <Expand className="w-3.5 h-3.5 text-[#C6AC7E] shrink-0" />
                         </div>
                       </motion.div>
 
@@ -348,7 +334,7 @@ export default function InternshipsSection({
                           }
                           className="group w-full flex items-center gap-4 p-2.5 bg-[#E3D6C4]/80 gold-border-fine text-left cursor-pointer"
                         >
-                          <div className="w-24 sm:w-28 aspect-[16/10] shrink-0 overflow-hidden bg-[#541F32]">
+                          <div className="w-24 sm:w-28 aspect-[16/10] shrink-0 overflow-hidden bg-[#542638]">
                             <img
                               src={byts.images[1].src}
                               alt={byts.images[1].alt}
@@ -357,14 +343,14 @@ export default function InternshipsSection({
                             />
                           </div>
                           <div className="min-w-0 flex-1">
-                            <span className="text-xs uppercase tracking-[0.2em] text-[#B69A68] block">
+                            <span className="text-xs uppercase tracking-[0.2em] text-[#C6AC7E] block">
                               Gallery Screen 02
                             </span>
-                            <p className="text-xs sm:text-sm text-[#393036] truncate mt-0.5">
+                            <p className="text-xs sm:text-sm text-[#382B29] truncate mt-0.5">
                               About Pawtopia — Shelter Care &amp; Adoption Mission
                             </p>
                           </div>
-                          <Expand className="w-3.5 h-3.5 text-[#B69A68] shrink-0 mr-1" />
+                          <Expand className="w-3.5 h-3.5 text-[#C6AC7E] shrink-0 mr-1" />
                         </button>
                       )}
                     </div>
@@ -372,22 +358,22 @@ export default function InternshipsSection({
                     {/* Right 6 Cols: BYTS Role, Project & Structured Frontend/Backend MERN Stack */}
                     <div className="lg:col-span-6 space-y-6">
                       <div>
-                        <p className="label-micro text-[#B69A68]">{byts.role}</p>
-                        <h3 className="mt-2 font-monument uppercase text-4xl sm:text-5xl font-normal text-[#24151A] leading-[1.03]">
+                        <p className="label-micro text-[#C6AC7E]">{byts.role}</p>
+                        <h3 className="mt-2 font-monument uppercase text-4xl sm:text-5xl font-normal text-[#382B29] leading-[1.03]">
                           {byts.organization}
                         </h3>
                       </div>
 
-                      <div className="p-5 bg-[#E3D6C4] border-l-2 border-[#24151A]">
-                        <span className="text-xs uppercase tracking-[0.22em] text-[#393036] block">
+                      <div className="p-5 bg-[#E3D6C4] border-l-2 border-[#382B29]">
+                        <span className="text-xs uppercase tracking-[0.22em] text-[#382B29] block">
                           Associated Project
                         </span>
-                        <p className="mt-1 font-editorial text-3xl text-[#24151A] font-normal">
+                        <p className="mt-1 font-editorial text-3xl text-[#382B29] font-normal">
                           {byts.projectTitle}
                         </p>
                       </div>
 
-                      <p className="text-sm sm:text-[15.5px] text-[#393036] leading-[1.82]">
+                      <p className="text-sm sm:text-[15.5px] text-[#382B29] leading-[1.82]">
                         {byts.projectDescription}
                       </p>
 
@@ -398,14 +384,14 @@ export default function InternshipsSection({
                             key={group.label}
                             className="p-4 bg-[#E3D6C4]/80 border-[1.5px] border-[#D2B77F]/90"
                           >
-                            <p className="label-micro text-[#B69A68] mb-3">{group.label}</p>
+                            <p className="label-micro text-[#C6AC7E] mb-3">{group.label}</p>
                             <div className="flex flex-wrap gap-1.5">
                               {group.items.map((tech) => (
                                 <span
                                   key={tech}
-                                  className="inline-flex items-center gap-1.5 px-2.5 py-1 text-xs font-semibold uppercase tracking-[0.12em] bg-[#E9DFD0] text-[#24151A] border-[1.5px] border-[#9E8050]"
+                                  className="inline-flex items-center gap-1.5 px-2.5 py-1 text-xs font-semibold uppercase tracking-[0.12em] bg-[#E9DFD0] text-[#382B29] border-[1.5px] border-[#C6AC7E]"
                                 >
-                                  <TechIcon name={tech} className="w-3.5 h-3.5 text-[#713448]" />
+                                  <TechIcon name={tech} className="w-3.5 h-3.5 text-[#663448]" />
                                   <span>{tech}</span>
                                 </span>
                               ))}

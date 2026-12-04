@@ -50,22 +50,8 @@ export default function CertificationsSection({ onPreviewDocument }) {
   return (
     <section
       id="certifications"
-      className="relative bg-[#E9DFD0] text-[#24151A] py-24 sm:py-32 border-y-[1.5px] border-[#B69A68] overflow-x-clip"
+      className="relative bg-[#E9DFD0] text-[#382B29] py-24 sm:py-28 border-b border-[#C6AC7E]/70 overflow-x-clip"
     >
-      {/* Subtle architectural paper grain, geometric grid & SD watermark */}
-      <div
-        aria-hidden="true"
-        className="pointer-events-none absolute inset-0 editorial-geo-light opacity-55"
-      />
-      <div
-        aria-hidden="true"
-        className="pointer-events-none absolute inset-0 editorial-grain opacity-50"
-      />
-      <EditorialWatermark
-        text="07"
-        className="hidden lg:block absolute top-10 right-10 text-[clamp(9rem,16vw,15rem)]"
-      />
-
       <div className="relative z-10 max-w-7xl mx-auto px-5 sm:px-8 lg:px-12">
         {/* =================================================================
             SECTION MASTHEAD — MY LEARNING JOURNEY / CERTIFICATIONS & ACHIEVEMENTS
@@ -73,7 +59,7 @@ export default function CertificationsSection({ onPreviewDocument }) {
         <EditorialReveal>
           <div className="flex flex-wrap items-center justify-between gap-4 mb-6">
             <div className="flex items-center gap-4 flex-1 min-w-[200px]">
-              <span className="label-micro text-[#713448] shrink-0">
+              <span className="label-micro text-[#663448] shrink-0">
                 07 — {CERTIFICATIONS_SECTION_META.eyebrow}
               </span>
               <motion.div
@@ -85,20 +71,17 @@ export default function CertificationsSection({ onPreviewDocument }) {
                 className="gold-hairline-left flex-1"
               />
             </div>
-            <div className="flex items-center gap-3 shrink-0">
-              <DiamondSparkle className="w-2.5 h-2.5 text-[#713448]" />
-              <FolioTag index="07" total="10" />
-            </div>
+            <DiamondSparkle className="w-2.5 h-2.5 text-[#C6AC7E] shrink-0" />
           </div>
 
           <div className="grid grid-cols-1 lg:grid-cols-12 gap-6 lg:gap-10 items-end mb-12 sm:mb-16">
             <div className="lg:col-span-7">
-              <h2 className="font-monument uppercase text-4xl sm:text-5xl lg:text-[58px] font-normal tracking-[-0.015em] leading-[1.02] text-[#541F32]">
+              <h2 className="font-monument uppercase text-4xl sm:text-5xl lg:text-[58px] font-normal tracking-[-0.015em] leading-[1.02] text-[#542638]">
                 {CERTIFICATIONS_SECTION_META.heading}
               </h2>
             </div>
             <div className="lg:col-span-5">
-              <p className="text-base sm:text-[17px] text-[#393036] leading-[1.82] border-l-2 border-[#713448] pl-5">
+              <p className="text-base sm:text-[17px] text-[#382B29] leading-[1.82] border-l-2 border-[#663448] pl-5">
                 {CERTIFICATIONS_SECTION_META.introduction}
               </p>
             </div>
@@ -130,12 +113,12 @@ export default function CertificationsSection({ onPreviewDocument }) {
                   <GoldCornerFrame
                     dark={false}
                     cornerSize={11}
-                    className="h-full bg-[#F5EFE5] text-[#24151A] p-5 sm:p-6 flex flex-col justify-between group/card"
+                    className="h-full bg-[#F5EFE5] text-[#382B29] p-5 sm:p-6 flex flex-col justify-between group/card"
                   >
                     <div>
                       {/* Top Strip: Type Label (CERTIFICATE | BADGE | WORKSHOP) & Year */}
-                      <div className="flex items-center justify-between gap-2 pb-3.5 border-b border-[#B69A68]/55">
-                        <span className="inline-flex items-center gap-1.5 px-2.5 py-1 bg-[#541F32] text-[#F5EFE5] text-[10.5px] font-semibold uppercase tracking-[0.2em]">
+                      <div className="flex items-center justify-between gap-2 pb-3.5 border-b border-[#C6AC7E]/55">
+                        <span className="inline-flex items-center gap-1.5 px-2.5 py-1 bg-[#542638] text-[#F5EFE5] text-[10.5px] font-semibold uppercase tracking-[0.2em]">
                           {isBadge ? (
                             <BadgeCheck className="w-3.5 h-3.5 text-[#D2B77F] shrink-0" />
                           ) : isWorkshop ? (
@@ -146,7 +129,7 @@ export default function CertificationsSection({ onPreviewDocument }) {
                           <span>{item.typeLabel}</span>
                         </span>
 
-                        <span className="text-xs font-semibold uppercase tracking-[0.16em] text-[#51434A] text-right">
+                        <span className="text-xs font-semibold uppercase tracking-[0.16em] text-[#5A4A47] text-right">
                           {item.year}
                         </span>
                       </div>
@@ -161,8 +144,8 @@ export default function CertificationsSection({ onPreviewDocument }) {
                         >
                           {isPdf ? (
                             <div className="aspect-[16/10] flex flex-col items-center justify-center p-4 bg-[#E3D6C4]">
-                              <FileText className="w-8 h-8 text-[#541F32] mb-2 stroke-[1.4]" />
-                              <span className="label-micro text-[#541F32]">
+                              <FileText className="w-8 h-8 text-[#542638] mb-2 stroke-[1.4]" />
+                              <span className="label-micro text-[#542638]">
                                 PDF Credential
                               </span>
                             </div>
@@ -174,7 +157,7 @@ export default function CertificationsSection({ onPreviewDocument }) {
                                 loading="lazy"
                                 className={`w-full h-full transition-transform duration-700 group-hover/card:scale-[1.035] ${
                                   item.isBadgeArtwork
-                                    ? 'object-contain p-1.5 bg-[#24151A]/[0.04]'
+                                    ? 'object-contain p-1.5 bg-[#382B29]/[0.04]'
                                     : 'object-cover object-top'
                                 }`}
                               />
@@ -182,7 +165,7 @@ export default function CertificationsSection({ onPreviewDocument }) {
                           )}
 
                           {item.files.length > 1 && (
-                            <span className="absolute bottom-2 right-2 inline-flex items-center gap-1 px-2.5 py-1 bg-[#541F32]/94 border border-[#C6AC7E] text-[10.5px] font-semibold uppercase tracking-[0.16em] text-[#F5EFE5]">
+                            <span className="absolute bottom-2 right-2 inline-flex items-center gap-1 px-2.5 py-1 bg-[#542638]/94 border border-[#C6AC7E] text-[10.5px] font-semibold uppercase tracking-[0.16em] text-[#F5EFE5]">
                               <Images className="w-3 h-3 text-[#D2B77F]" />
                               {item.files.length} Files
                             </span>
@@ -192,25 +175,25 @@ export default function CertificationsSection({ onPreviewDocument }) {
                         /* Clean Editorial Text-Based Credential Accent (No Fake Preview) */
                         <div className="mt-4 px-4 py-5 bg-[#E9DFD0]/75 border border-[#C6AC7E]/75 flex items-center justify-between gap-3">
                           <div>
-                            <span className="text-[10.5px] font-semibold uppercase tracking-[0.2em] text-[#713448] block">
+                            <span className="text-[10.5px] font-semibold uppercase tracking-[0.2em] text-[#663448] block">
                               Verified Resume Record
                             </span>
-                            <span className="mt-1 block font-editorial italic text-lg text-[#3F1828]">
+                            <span className="mt-1 block font-editorial italic text-lg text-[#40202E]">
                               {item.issuer} · {item.year}
                             </span>
                           </div>
-                          <Award className="w-6 h-6 text-[#B69A68] shrink-0 stroke-[1.35]" />
+                          <Award className="w-6 h-6 text-[#C6AC7E] shrink-0 stroke-[1.35]" />
                         </div>
                       )}
 
                       {/* Issuer, Credential Title & Authentic Note */}
                       <div className="mt-4">
-                        <p className="label-micro text-[#713448]">{item.issuer}</p>
-                        <h3 className="mt-1.5 font-editorial text-2xl font-semibold text-[#3F1828] group-hover/card:text-[#541F32] transition-colors leading-snug">
+                        <p className="label-micro text-[#663448]">{item.issuer}</p>
+                        <h3 className="mt-1.5 font-editorial text-2xl font-semibold text-[#40202E] group-hover/card:text-[#542638] transition-colors leading-snug">
                           {item.title}
                         </h3>
                         {item.note && (
-                          <p className="mt-2 text-sm text-[#51434A] leading-relaxed">
+                          <p className="mt-2 text-sm text-[#5A4A47] leading-relaxed">
                             {item.note}
                           </p>
                         )}
@@ -219,7 +202,7 @@ export default function CertificationsSection({ onPreviewDocument }) {
 
                     {/* Footer Action Bar */}
                     {hasFiles ? (
-                      <div className="mt-5 pt-4 border-t border-[#B69A68]/50 flex items-center justify-between gap-2.5">
+                      <div className="mt-5 pt-4 border-t border-[#C6AC7E]/50 flex items-center justify-between gap-2.5">
                         <button
                           type="button"
                           onClick={() => openCredential(item)}
@@ -241,9 +224,9 @@ export default function CertificationsSection({ onPreviewDocument }) {
                         </a>
                       </div>
                     ) : (
-                      <div className="mt-5 pt-4 border-t border-[#B69A68]/45 flex items-center justify-between text-xs font-semibold uppercase tracking-[0.18em] text-[#713448]">
+                      <div className="mt-5 pt-4 border-t border-[#C6AC7E]/45 flex items-center justify-between text-xs font-semibold uppercase tracking-[0.18em] text-[#663448]">
                         <span>Recorded Credential</span>
-                        <DiamondSparkle className="w-2.5 h-2.5 text-[#B69A68]" />
+                        <DiamondSparkle className="w-2.5 h-2.5 text-[#C6AC7E]" />
                       </div>
                     )}
                   </GoldCornerFrame>

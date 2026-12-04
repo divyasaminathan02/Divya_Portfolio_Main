@@ -53,19 +53,8 @@ export default function HackathonsSection({
   return (
     <section
       id="hackathons"
-      className="relative bg-[#3F1828] text-[#F5EFE5] py-24 sm:py-32 overflow-x-clip border-b-[1.5px] border-[#C6AC7E]/85"
+      className="relative bg-[#E9DFD0] text-[#382B29] py-24 sm:py-28 overflow-x-clip border-b border-[#C6AC7E]/70"
     >
-      {/* Subtle geometric grid & editorial watermark */}
-      <div
-        aria-hidden="true"
-        className="pointer-events-none absolute inset-0 editorial-geo-dark opacity-70"
-      />
-      <EditorialWatermark
-        text="04"
-        dark
-        className="hidden lg:block absolute top-14 right-8 text-[clamp(9rem,16vw,15rem)]"
-      />
-
       <div className="relative z-10 max-w-7xl mx-auto px-5 sm:px-8 lg:px-12">
         {/* =================================================================
             SECTION INTRODUCTION — BEYOND THE CLASSROOM
@@ -73,39 +62,38 @@ export default function HackathonsSection({
         <EditorialReveal>
           <div className="flex flex-wrap items-center justify-between gap-4 mb-6">
             <div className="flex items-center gap-4 flex-1 min-w-[200px]">
-              <span className="label-micro text-[#D2B77F] shrink-0">
+              <span className="label-micro text-[#663448] shrink-0">
                 04 — Hackathons &amp; Achievements
               </span>
               <motion.div
                 initial={{ scaleX: 0 }}
                 whileInView={{ scaleX: 1 }}
                 viewport={{ once: true, amount: 0.4 }}
-                transition={{ duration: 0.95, ease: EASE }}
+                transition={{ duration: 0.9, ease: EASE }}
                 style={{ transformOrigin: '0% 50%' }}
                 className="gold-hairline-left flex-1"
               />
             </div>
 
-            <div className="flex items-center gap-3 shrink-0">
-              <DiamondSparkle className="w-2.5 h-2.5 text-[#D2B77F]" />
-              <span className="label-micro text-[#E9DFD0]">
+            <div className="flex items-center gap-2.5 shrink-0">
+              <DiamondSparkle className="w-2.5 h-2.5 text-[#C6AC7E]" />
+              <span className="label-micro text-[#79465A]">
                 {HACKATHONS_SECTION_META.eyebrow}
               </span>
-              <FolioTag index="04" total="10" dark />
             </div>
           </div>
 
           <div className="grid grid-cols-1 lg:grid-cols-12 gap-6 lg:gap-10 items-end mb-12">
             <div className="lg:col-span-7">
-              <h2 className="font-monument uppercase text-4xl sm:text-5xl lg:text-6xl font-normal tracking-[-0.015em] leading-[1.01] text-[#F5EFE5]">
+              <h2 className="font-monument uppercase text-4xl sm:text-5xl lg:text-[54px] font-normal tracking-[-0.015em] leading-[1.03] text-[#542638]">
                 {HACKATHONS_SECTION_META.mainHeading}
               </h2>
-              <p className="mt-2.5 font-editorial italic text-2xl sm:text-3xl text-[#D2B77F]">
+              <p className="mt-2.5 font-editorial italic text-2xl sm:text-3xl text-[#663448]">
                 {HACKATHONS_SECTION_META.secondaryHeading}
               </p>
             </div>
             <div className="lg:col-span-5">
-              <p className="text-base sm:text-[17px] text-[#E9DFD0] leading-[1.8] border-l-2 border-[#C6AC7E] pl-5">
+              <p className="text-base sm:text-[17px] text-[#382B29] leading-[1.8] border-l-2 border-[#C6AC7E] pl-5">
                 {HACKATHONS_SECTION_META.introduction}
               </p>
             </div>
@@ -113,25 +101,25 @@ export default function HackathonsSection({
         </EditorialReveal>
 
         {/* SUBTLE HORIZONTAL INTERACTIVE TIMELINE STRIP */}
-        <EditorialReveal delay={0.05} className="mb-14 sm:mb-16">
-          <div className="relative py-4 border-y border-[#C6AC7E]/75 overflow-x-auto bg-[#541F32]/75 px-3">
+        <EditorialReveal delay={0.05} className="mb-14">
+          <div className="relative py-3.5 border-y border-[#C6AC7E]/75 overflow-x-auto bg-[#F5EFE5] px-3 rounded-[4px]">
             <div className="flex items-center gap-3 min-w-max pr-4">
               {HACKATHONS.map((item, idx) => (
                 <div key={item.id} className="flex items-center gap-3">
                   <button
                     type="button"
                     onClick={() => onSelectEvent?.(item)}
-                    className="group inline-flex items-center gap-2.5 px-3.5 py-2 text-left text-[#F5EFE5] hover:bg-[#D2B77F] hover:text-[#24151A] transition-colors cursor-pointer"
+                    className="group inline-flex items-center gap-2.5 px-3 py-1.5 rounded-[4px] text-left text-[#542638] hover:bg-[#542638] hover:text-[#F5EFE5] transition-colors cursor-pointer"
                   >
-                    <span className="text-xs font-semibold tracking-[0.2em] text-[#D2B77F] group-hover:text-[#541F32]">
+                    <span className="text-xs font-semibold tracking-[0.18em] text-[#79465A] group-hover:text-[#D2B77F]">
                       {item.index}
                     </span>
-                    <span className="text-xs uppercase tracking-[0.16em] font-semibold whitespace-nowrap">
+                    <span className="text-xs uppercase tracking-[0.14em] font-semibold whitespace-nowrap">
                       {item.title.replace(' University Hackathon 2026', '').replace('National E-Summit — ', 'PSG ')}
                     </span>
                   </button>
                   {idx < HACKATHONS.length - 1 && (
-                    <span aria-hidden="true" className="w-4 h-[1px] bg-[#C6AC7E]/60 shrink-0" />
+                    <span aria-hidden="true" className="w-4 h-[1px] bg-[#C6AC7E]/65 shrink-0" />
                   )}
                 </div>
               ))}
@@ -146,7 +134,7 @@ export default function HackathonsSection({
           <GoldCornerFrame
             dark
             cornerSize={16}
-            className="bg-[#541F32] text-[#F5EFE5] p-6 sm:p-10 lg:p-14 shadow-[0_32px_85px_-34px_rgba(16,16,16,0.65)]"
+            className="bg-[#542638] text-[#F5EFE5] p-6 sm:p-10 lg:p-14 shadow-[0_32px_85px_-34px_rgba(16,16,16,0.65)]"
           >
             {/* Top Featured Banner Row */}
             <div className="flex flex-wrap items-center justify-between gap-3 pb-6 border-b border-[#D2B77F]/80 mb-8 lg:mb-10">
@@ -156,7 +144,7 @@ export default function HackathonsSection({
                   Featured Event · {odoo.organizer}
                 </span>
               </div>
-              <span className="px-3.5 py-1 bg-[#B69A68]/15 border-[1.5px] border-[#D2B77F]/85 text-xs uppercase tracking-[0.22em] text-[#D2B77F]">
+              <span className="px-3.5 py-1 bg-[#C6AC7E]/15 border-[1.5px] border-[#D2B77F]/85 text-xs uppercase tracking-[0.22em] text-[#D2B77F]">
                 {odoo.recognition}
               </span>
             </div>
@@ -178,9 +166,9 @@ export default function HackathonsSection({
                         startIndex: 0,
                       })
                     }
-                    className="group relative overflow-hidden bg-[#3F1828] p-2 gold-border-dark cursor-pointer"
+                    className="group relative overflow-hidden bg-[#40202E] p-2 gold-border-dark cursor-pointer"
                   >
-                    <div className="aspect-[16/11] w-full overflow-hidden bg-[#541F32]">
+                    <div className="aspect-[16/11] w-full overflow-hidden bg-[#542638]">
                       <img
                         src={odoo.images[0].src}
                         alt={odoo.images[0].alt}
@@ -207,9 +195,9 @@ export default function HackathonsSection({
                         startIndex: 1,
                       })
                     }
-                    className="mt-4 sm:mt-0 sm:absolute sm:right-4 sm:bottom-0 sm:w-[46%] z-20 group overflow-hidden bg-[#3F1828] p-1.5 border-[1.5px] border-[#D2B77F]/90 shadow-[0_24px_60px_-18px_rgba(0,0,0,0.92)] cursor-pointer"
+                    className="mt-4 sm:mt-0 sm:absolute sm:right-4 sm:bottom-0 sm:w-[46%] z-20 group overflow-hidden bg-[#40202E] p-1.5 border-[1.5px] border-[#D2B77F]/90 shadow-[0_24px_60px_-18px_rgba(0,0,0,0.92)] cursor-pointer"
                   >
-                    <div className="aspect-[16/10] w-full overflow-hidden bg-[#541F32]">
+                    <div className="aspect-[16/10] w-full overflow-hidden bg-[#542638]">
                       <img
                         src={odoo.images[1].src}
                         alt={odoo.images[1].alt}
@@ -229,10 +217,10 @@ export default function HackathonsSection({
                       whileHover={{ y: -3, scale: 1.03 }}
                       transition={{ duration: 0.3, ease: EASE }}
                       onClick={() => openCert(odoo.certificate, odoo.organizer)}
-                      className="hidden sm:flex items-center gap-2.5 absolute left-3 bottom-1 z-20 bg-[#541F32]/96 border-[1.5px] border-[#D2B77F] p-2 pr-3.5 shadow-[0_18px_40px_-12px_rgba(0,0,0,0.85),0_0_12px_rgba(210,183,127,0.28)] cursor-pointer group/cert"
+                      className="hidden sm:flex items-center gap-2.5 absolute left-3 bottom-1 z-20 bg-[#542638]/96 border-[1.5px] border-[#D2B77F] p-2 pr-3.5 shadow-[0_18px_40px_-12px_rgba(0,0,0,0.85),0_0_12px_rgba(210,183,127,0.28)] cursor-pointer group/cert"
                       aria-label="Inspect Odoo Hackathon 2026 Certificate"
                     >
-                      <div className="w-14 h-10 overflow-hidden border border-[#D2B77F]/60 bg-[#541F32] shrink-0">
+                      <div className="w-14 h-10 overflow-hidden border border-[#D2B77F]/60 bg-[#542638] shrink-0">
                         <img
                           src={odoo.certificate.src}
                           alt={odoo.certificate.title}
@@ -256,7 +244,7 @@ export default function HackathonsSection({
               {/* RIGHT 5 COLS — ODOO EDITORIAL DETAILS */}
               <div className="lg:col-span-5 flex flex-col justify-between">
                 <div>
-                  <span className="font-editorial text-3xl text-[#B69A68]">{odoo.index}</span>
+                  <span className="font-editorial text-3xl text-[#C6AC7E]">{odoo.index}</span>
                   <h3 className="mt-2 font-monument uppercase text-3xl sm:text-4xl lg:text-[42px] font-normal text-[#F5EFE5] leading-[1.05]">
                     {odoo.title}
                   </h3>
@@ -312,7 +300,7 @@ export default function HackathonsSection({
                     <button
                       type="button"
                       onClick={() => openCert(odoo.certificate, odoo.organizer)}
-                      className="inline-flex items-center gap-2 px-4 py-3 text-xs uppercase tracking-[0.2em] text-[#F5EFE5] border-[1.5px] border-[#D2B77F]/90 hover:border-[#C6AC7E] hover:bg-[#B69A68]/12 transition-colors cursor-pointer"
+                      className="inline-flex items-center gap-2 px-4 py-3 text-xs uppercase tracking-[0.2em] text-[#F5EFE5] border-[1.5px] border-[#D2B77F]/90 hover:border-[#C6AC7E] hover:bg-[#C6AC7E]/12 transition-colors cursor-pointer"
                     >
                       <FileCheck2 className="w-3.5 h-3.5 text-[#D2B77F]" />
                       <span>Certificate</span>
@@ -335,32 +323,32 @@ export default function HackathonsSection({
               <div className="lg:col-span-5 order-2 lg:order-1 flex flex-col justify-between">
                 <div>
                   <div className="flex flex-wrap items-center justify-between gap-2 pb-4 border-b border-[#D2B77F]/85 mb-6">
-                    <span className="label-micro text-[#B69A68]">
+                    <span className="label-micro text-[#C6AC7E]">
                       {fintech.index} · National E-Summit
                     </span>
-                    <span className="text-xs uppercase tracking-[0.2em] text-[#393036]">
+                    <span className="text-xs uppercase tracking-[0.2em] text-[#382B29]">
                       {fintech.year}
                     </span>
                   </div>
 
-                  <h3 className="font-monument uppercase text-3xl sm:text-4xl font-normal text-[#24151A] leading-[1.08]">
+                  <h3 className="font-monument uppercase text-3xl sm:text-4xl font-normal text-[#382B29] leading-[1.08]">
                     {fintech.title}
                   </h3>
 
-                  <p className="mt-2.5 text-xs uppercase tracking-[0.2em] text-[#393036] flex items-center gap-2">
-                    <MapPin className="w-3.5 h-3.5 text-[#B69A68] shrink-0" />
+                  <p className="mt-2.5 text-xs uppercase tracking-[0.2em] text-[#382B29] flex items-center gap-2">
+                    <MapPin className="w-3.5 h-3.5 text-[#C6AC7E] shrink-0" />
                     <span>{fintech.organizer}</span>
                   </p>
 
                   {/* Presented Project Highlight */}
                   <div className="my-6 py-4 border-y border-[#D2B77F]/85 flex items-baseline justify-between gap-3">
-                    <span className="label-micro text-[#393036]">Project Presented</span>
-                    <span className="font-editorial text-3xl text-[#24151A] font-medium">
+                    <span className="label-micro text-[#382B29]">Project Presented</span>
+                    <span className="font-editorial text-3xl text-[#382B29] font-medium">
                       {fintech.projectName}
                     </span>
                   </div>
 
-                  <p className="text-sm sm:text-[15px] text-[#393036] leading-[1.8]">
+                  <p className="text-sm sm:text-[15px] text-[#382B29] leading-[1.8]">
                     {fintech.summary}
                   </p>
                 </div>
@@ -379,9 +367,9 @@ export default function HackathonsSection({
                     <button
                       type="button"
                       onClick={() => openCert(fintech.certificate, fintech.organizer)}
-                      className="inline-flex items-center gap-2 px-4 py-3 text-xs uppercase tracking-[0.2em] text-[#24151A] gold-border-fine bg-[#E9DFD0] hover:bg-[#541F32] hover:text-[#F5EFE5] cursor-pointer"
+                      className="inline-flex items-center gap-2 px-4 py-3 text-xs uppercase tracking-[0.2em] text-[#382B29] gold-border-fine bg-[#E9DFD0] hover:bg-[#542638] hover:text-[#F5EFE5] cursor-pointer"
                     >
-                      <FileCheck2 className="w-3.5 h-3.5 text-[#B69A68]" />
+                      <FileCheck2 className="w-3.5 h-3.5 text-[#C6AC7E]" />
                       <span>View Certificate</span>
                     </button>
                   )}
@@ -393,7 +381,7 @@ export default function HackathonsSection({
                 <div className="relative sm:pb-12">
                   <div
                     aria-hidden="true"
-                    className="pointer-events-none hidden sm:block absolute -top-3 -right-3 bottom-14 left-4 border-[1.5px] border-[#9E8050]/85"
+                    className="pointer-events-none hidden sm:block absolute -top-3 -right-3 bottom-14 left-4 border-[1.5px] border-[#C6AC7E]/85"
                   />
                   <motion.div
                     whileHover={{ y: -3 }}
@@ -409,7 +397,7 @@ export default function HackathonsSection({
                     }
                     className="relative z-10 group bg-[#E9DFD0] p-2.5 gold-border-fine cursor-pointer"
                   >
-                    <div className="aspect-[16/11] w-full overflow-hidden bg-[#3F1828]">
+                    <div className="aspect-[16/11] w-full overflow-hidden bg-[#40202E]">
                       <img
                         src={fintech.images[0].src}
                         alt={fintech.images[0].alt}
@@ -417,9 +405,9 @@ export default function HackathonsSection({
                         className="w-full h-full object-cover transition-transform duration-700 ease-out group-hover:scale-[1.03]"
                       />
                     </div>
-                    <div className="pt-3 px-1 flex items-center justify-between gap-2 text-xs text-[#393036]">
+                    <div className="pt-3 px-1 flex items-center justify-between gap-2 text-xs text-[#382B29]">
                       <span>Stage Pitch — FinSight AI at National Level FinTech Hackathon</span>
-                      <Expand className="w-3.5 h-3.5 text-[#713448] shrink-0" />
+                      <Expand className="w-3.5 h-3.5 text-[#663448] shrink-0" />
                     </div>
                   </motion.div>
 
@@ -430,10 +418,10 @@ export default function HackathonsSection({
                       whileHover={{ y: -4 }}
                       transition={{ duration: 0.32, ease: EASE }}
                       onClick={() => openCert(fintech.certificate, fintech.organizer)}
-                      className="hidden sm:flex items-center gap-3 absolute left-4 bottom-0 z-20 bg-[#541F32] border-2 border-[#D2B77F] p-2 pr-4 shadow-[0_20px_44px_-14px_rgba(16,16,16,0.65),0_0_12px_rgba(210,183,127,0.28)] cursor-pointer group/psg"
+                      className="hidden sm:flex items-center gap-3 absolute left-4 bottom-0 z-20 bg-[#542638] border-2 border-[#D2B77F] p-2 pr-4 shadow-[0_20px_44px_-14px_rgba(16,16,16,0.65),0_0_12px_rgba(210,183,127,0.28)] cursor-pointer group/psg"
                       aria-label="Inspect PSG National E-Summit Certificate"
                     >
-                      <div className="w-16 h-11 overflow-hidden border border-[#D2B77F]/65 bg-[#541F32] shrink-0">
+                      <div className="w-16 h-11 overflow-hidden border border-[#D2B77F]/65 bg-[#542638] shrink-0">
                         <img
                           src={fintech.certificate.src}
                           alt={fintech.certificate.title}
@@ -465,7 +453,7 @@ export default function HackathonsSection({
           <GoldCornerFrame
             dark
             cornerSize={14}
-            className="bg-[#713448] text-[#F5EFE5] p-6 sm:p-10 lg:p-12 shadow-[0_28px_70px_-30px_rgba(16,16,16,0.55)]"
+            className="bg-[#663448] text-[#F5EFE5] p-6 sm:p-10 lg:p-12 shadow-[0_28px_70px_-30px_rgba(16,16,16,0.55)]"
           >
             <div className="flex flex-wrap items-center justify-between gap-3 pb-6 border-b border-[#D2B77F]/80 mb-8">
               <div className="flex items-center gap-2.5">
@@ -492,7 +480,7 @@ export default function HackathonsSection({
                 </div>
 
                 {/* Seed · Scale · Soar Historical Dashboard Snapshot */}
-                <div className="p-5 sm:p-6 bg-[#541F32] border-[1.5px] border-[#D2B77F]/85 space-y-5">
+                <div className="p-5 sm:p-6 bg-[#542638] border-[1.5px] border-[#D2B77F]/85 space-y-5">
                   <div className="flex items-center justify-between gap-2">
                     <span className="label-micro text-[#D2B77F]">
                       Historical Progress Snapshot
@@ -507,7 +495,7 @@ export default function HackathonsSection({
                     {guidewire.progressSnapshot.phases.map((p) => (
                       <div
                         key={p.name}
-                        className="p-3 bg-[#3F1828] border-[1.5px] border-[#D2B77F]/85 text-center"
+                        className="p-3 bg-[#40202E] border-[1.5px] border-[#D2B77F]/85 text-center"
                       >
                         <CheckCircle2 className="w-3.5 h-3.5 text-[#D2B77F] mx-auto mb-1.5" />
                         <p className="font-editorial text-xl text-[#F5EFE5] leading-none">
@@ -533,10 +521,10 @@ export default function HackathonsSection({
                         </span>
                       </span>
                     </div>
-                    <div className="w-full h-1.5 bg-[#3F1828] border-[1.5px] border-[#D2B77F]/85 overflow-hidden">
+                    <div className="w-full h-1.5 bg-[#40202E] border-[1.5px] border-[#D2B77F]/85 overflow-hidden">
                       <div
                         style={{ width: `${guidewire.progressSnapshot.progressPercent}%` }}
-                        className="h-full bg-gradient-to-r from-[#B69A68] to-[#C6AC7E]"
+                        className="h-full bg-gradient-to-r from-[#C6AC7E] to-[#C6AC7E]"
                       />
                     </div>
                     <div className="mt-2.5 flex flex-wrap items-center justify-between gap-2 text-xs text-[#E9DFD0]">
@@ -563,7 +551,7 @@ export default function HackathonsSection({
                     href={guidewire.certificate.src}
                     target="_blank"
                     rel="noreferrer"
-                    className="inline-flex items-center gap-2 px-4 py-3 text-xs uppercase tracking-[0.2em] text-[#F5EFE5] border-[1.5px] border-[#D2B77F]/90 hover:border-[#C6AC7E] hover:bg-[#B69A68]/12 transition-colors"
+                    className="inline-flex items-center gap-2 px-4 py-3 text-xs uppercase tracking-[0.2em] text-[#F5EFE5] border-[1.5px] border-[#D2B77F]/90 hover:border-[#C6AC7E] hover:bg-[#C6AC7E]/12 transition-colors"
                   >
                     <span>Open Original</span>
                     <ExternalLink className="w-3.5 h-3.5 text-[#D2B77F]" />
@@ -586,9 +574,9 @@ export default function HackathonsSection({
                 <motion.div
                   whileHover={{ y: -2 }}
                   onClick={() => openCert(guidewire.certificate, guidewire.organizer)}
-                  className="group bg-[#541F32] p-2 gold-border-dark cursor-pointer"
+                  className="group bg-[#542638] p-2 gold-border-dark cursor-pointer"
                 >
-                  <div className="aspect-[16/10] overflow-hidden bg-[#541F32]">
+                  <div className="aspect-[16/10] overflow-hidden bg-[#542638]">
                     <img
                       src={guidewire.certificate.src}
                       alt={guidewire.certificate.title}
@@ -614,9 +602,9 @@ export default function HackathonsSection({
                       startIndex: 0,
                     })
                   }
-                  className="group bg-[#541F32] p-2 gold-border-dark cursor-pointer"
+                  className="group bg-[#542638] p-2 gold-border-dark cursor-pointer"
                 >
-                  <div className="aspect-[16/9] overflow-hidden bg-[#541F32]">
+                  <div className="aspect-[16/9] overflow-hidden bg-[#542638]">
                     <img
                       src={guidewire.images[0].src}
                       alt={guidewire.images[0].alt}
@@ -648,7 +636,7 @@ export default function HackathonsSection({
                 whileHover={{ y: -4 }}
                 transition={{ duration: 0.35, ease: EASE }}
                 onClick={() => onSelectEvent?.(amazon)}
-                className="flex-1 text-left bg-[#541F32] text-[#F5EFE5] p-7 sm:p-9 gold-border-dark flex flex-col justify-between group cursor-pointer"
+                className="flex-1 text-left bg-[#542638] text-[#F5EFE5] p-7 sm:p-9 gold-border-dark flex flex-col justify-between group cursor-pointer"
               >
                 <div>
                   <div className="flex items-center justify-between gap-2 pb-4 border-b border-[#D2B77F]/75">
@@ -664,7 +652,7 @@ export default function HackathonsSection({
                       72 HOURS
                     </span>
                     <span className="mt-1.5 inline-flex items-center gap-1.5 text-xs uppercase tracking-[0.22em] text-[#E9DFD0]">
-                      <Clock className="w-3 h-3 text-[#B69A68]" />
+                      <Clock className="w-3 h-3 text-[#C6AC7E]" />
                       Three-Day ML Challenge
                     </span>
                   </div>
@@ -691,33 +679,33 @@ export default function HackathonsSection({
                 whileHover={{ y: -4 }}
                 transition={{ duration: 0.35, ease: EASE }}
                 onClick={() => onSelectEvent?.(msme)}
-                className="flex-1 text-left bg-[#E3D6C4] text-[#24151A] p-7 sm:p-9 gold-border-fine flex flex-col justify-between group cursor-pointer"
+                className="flex-1 text-left bg-[#E3D6C4] text-[#382B29] p-7 sm:p-9 gold-border-fine flex flex-col justify-between group cursor-pointer"
               >
                 <div>
                   <div className="flex flex-wrap items-center justify-between gap-2 pb-4 border-b border-[#D2B77F]/85">
-                    <span className="label-micro text-[#B69A68]">
+                    <span className="label-micro text-[#C6AC7E]">
                       {msme.index} · {msme.title}
                     </span>
-                    <span className="px-3 py-1 bg-[#541F32] text-[#D2B77F] text-xs uppercase tracking-[0.2em]">
+                    <span className="px-3 py-1 bg-[#542638] text-[#D2B77F] text-xs uppercase tracking-[0.2em]">
                       {msme.recognition}
                     </span>
                   </div>
 
-                  <p className="mt-6 label-micro text-[#393036]">Proposed Innovation Concept</p>
-                  <h3 className="mt-2 font-monument text-3xl sm:text-4xl font-normal text-[#24151A] leading-[1.12]">
+                  <p className="mt-6 label-micro text-[#382B29]">Proposed Innovation Concept</p>
+                  <h3 className="mt-2 font-monument text-3xl sm:text-4xl font-normal text-[#382B29] leading-[1.12]">
                     {msme.projectName}
                   </h3>
 
-                  <div className="w-16 h-[1.5px] bg-[#B69A68] my-5" />
+                  <div className="w-16 h-[1.5px] bg-[#C6AC7E] my-5" />
 
-                  <p className="text-sm sm:text-[15px] text-[#393036] leading-[1.8] max-w-2xl">
+                  <p className="text-sm sm:text-[15px] text-[#382B29] leading-[1.8] max-w-2xl">
                     {msme.summary}
                   </p>
                 </div>
 
-                <div className="mt-7 pt-4 border-t border-[#D2B77F]/85 flex items-center justify-between text-xs uppercase tracking-[0.2em] text-[#24151A]">
+                <div className="mt-7 pt-4 border-t border-[#D2B77F]/85 flex items-center justify-between text-xs uppercase tracking-[0.2em] text-[#382B29]">
                   <span>{msme.ctaLabel}</span>
-                  <ArrowUpRight className="w-3.5 h-3.5 text-[#B69A68] transition-transform group-hover:translate-x-0.5 group-hover:-translate-y-0.5" />
+                  <ArrowUpRight className="w-3.5 h-3.5 text-[#C6AC7E] transition-transform group-hover:translate-x-0.5 group-hover:-translate-y-0.5" />
                 </div>
               </motion.button>
             </EditorialReveal>
@@ -732,29 +720,29 @@ export default function HackathonsSection({
                 whileHover={{ y: -4 }}
                 transition={{ duration: 0.35, ease: EASE }}
                 onClick={() => onSelectEvent?.(freshathon)}
-                className="flex-1 text-left bg-[#E9DFD0] text-[#24151A] p-7 sm:p-9 gold-border-fine flex flex-col justify-between group cursor-pointer"
+                className="flex-1 text-left bg-[#E9DFD0] text-[#382B29] p-7 sm:p-9 gold-border-fine flex flex-col justify-between group cursor-pointer"
               >
                 <div>
                   <div className="flex items-center justify-between gap-2 pb-4 border-b border-[#D2B77F]/85">
-                    <span className="label-micro text-[#B69A68]">
+                    <span className="label-micro text-[#C6AC7E]">
                       {freshathon.index} · {freshathon.title} ({freshathon.year})
                     </span>
-                    <span className="px-3 py-1 border-[1.5px] border-[#24151A] text-xs uppercase tracking-[0.2em] text-[#24151A]">
+                    <span className="px-3 py-1 border-[1.5px] border-[#382B29] text-xs uppercase tracking-[0.2em] text-[#382B29]">
                       {freshathon.recognition}
                     </span>
                   </div>
 
-                  <h3 className="mt-6 font-editorial text-3xl sm:text-4xl font-normal text-[#24151A] leading-tight">
+                  <h3 className="mt-6 font-editorial text-3xl sm:text-4xl font-normal text-[#382B29] leading-tight">
                     {freshathon.projectName}
                   </h3>
-                  <p className="mt-3.5 text-sm sm:text-[15px] text-[#393036] leading-[1.78]">
+                  <p className="mt-3.5 text-sm sm:text-[15px] text-[#382B29] leading-[1.78]">
                     {freshathon.summary}
                   </p>
                 </div>
 
-                <div className="mt-7 pt-4 border-t border-[#D2B77F]/85 flex items-center justify-between text-xs uppercase tracking-[0.2em] text-[#393036] group-hover:text-[#24151A]">
+                <div className="mt-7 pt-4 border-t border-[#D2B77F]/85 flex items-center justify-between text-xs uppercase tracking-[0.2em] text-[#382B29] group-hover:text-[#382B29]">
                   <span>{freshathon.ctaLabel}</span>
-                  <ArrowUpRight className="w-3.5 h-3.5 text-[#B69A68] transition-transform group-hover:translate-x-0.5 group-hover:-translate-y-0.5" />
+                  <ArrowUpRight className="w-3.5 h-3.5 text-[#C6AC7E] transition-transform group-hover:translate-x-0.5 group-hover:-translate-y-0.5" />
                 </div>
               </motion.button>
             </EditorialReveal>
@@ -766,7 +754,7 @@ export default function HackathonsSection({
                 whileHover={{ y: -4 }}
                 transition={{ duration: 0.35, ease: EASE }}
                 onClick={() => onSelectEvent?.(xenathon)}
-                className="flex-1 text-left bg-[#541F32] text-[#F5EFE5] p-7 sm:p-9 gold-border-dark flex flex-col justify-between group cursor-pointer"
+                className="flex-1 text-left bg-[#542638] text-[#F5EFE5] p-7 sm:p-9 gold-border-dark flex flex-col justify-between group cursor-pointer"
               >
                 <div>
                   <div className="flex items-center justify-between gap-2 pb-4 border-b border-[#D2B77F]/80">
@@ -801,10 +789,10 @@ export default function HackathonsSection({
         <EditorialReveal delay={0.06}>
           <div className="pt-8 border-t border-[#C6AC7E]/75">
             <div className="flex flex-wrap items-center justify-between gap-3 mb-6">
-              <span className="label-micro text-[#D2B77F]">
+              <span className="label-micro text-[#663448]">
                 National Engineering Selection Milestones
               </span>
-              <span className="text-xs text-[#E3D6C4]">
+              <span className="text-xs font-semibold uppercase tracking-[0.16em] text-[#5A4A47]">
                 First-Round Selection Recognition
               </span>
             </div>
@@ -819,25 +807,25 @@ export default function HackathonsSection({
               >
                 <div>
                   <div className="flex items-center justify-between gap-2 mb-3">
-                    <span className="font-editorial text-2xl text-[#B69A68]">{flipkart.index}</span>
-                    <span className="text-xs uppercase tracking-[0.2em] text-[#393036]">
+                    <span className="font-editorial text-2xl text-[#C6AC7E]">{flipkart.index}</span>
+                    <span className="text-xs uppercase tracking-[0.2em] text-[#382B29]">
                       Selection Milestone
                     </span>
                   </div>
-                  <h3 className="font-monument uppercase text-2xl sm:text-3xl text-[#24151A]">
+                  <h3 className="font-monument uppercase text-2xl sm:text-3xl text-[#382B29]">
                     {flipkart.title}
                   </h3>
-                  <p className="mt-2 font-editorial italic text-xl text-[#393036]">
+                  <p className="mt-2 font-editorial italic text-xl text-[#382B29]">
                     {flipkart.recognition}
                   </p>
-                  <p className="mt-2.5 text-xs sm:text-sm text-[#393036] leading-relaxed">
+                  <p className="mt-2.5 text-xs sm:text-sm text-[#382B29] leading-relaxed">
                     {flipkart.summary}
                   </p>
                 </div>
 
-                <div className="mt-5 pt-4 border-t border-[#D2B77F]/80 flex items-center justify-between text-xs uppercase tracking-[0.2em] text-[#393036] group-hover:text-[#24151A]">
+                <div className="mt-5 pt-4 border-t border-[#D2B77F]/80 flex items-center justify-between text-xs uppercase tracking-[0.2em] text-[#382B29] group-hover:text-[#382B29]">
                   <span>{flipkart.ctaLabel}</span>
-                  <ArrowUpRight className="w-3.5 h-3.5 text-[#B69A68]" />
+                  <ArrowUpRight className="w-3.5 h-3.5 text-[#C6AC7E]" />
                 </div>
               </motion.div>
 
@@ -850,18 +838,18 @@ export default function HackathonsSection({
                 <div className="grid grid-cols-1 sm:grid-cols-12 gap-5 items-center">
                   <div className="sm:col-span-7">
                     <div className="flex items-center justify-between gap-2 mb-2.5">
-                      <span className="font-editorial text-2xl text-[#B69A68]">{adobe.index}</span>
-                      <span className="text-xs uppercase tracking-[0.2em] text-[#393036]">
+                      <span className="font-editorial text-2xl text-[#C6AC7E]">{adobe.index}</span>
+                      <span className="text-xs uppercase tracking-[0.2em] text-[#382B29]">
                         Selection Milestone
                       </span>
                     </div>
-                    <h3 className="font-monument uppercase text-2xl sm:text-3xl text-[#24151A]">
+                    <h3 className="font-monument uppercase text-2xl sm:text-3xl text-[#382B29]">
                       {adobe.title}
                     </h3>
-                    <p className="mt-1.5 font-editorial italic text-xl text-[#393036]">
+                    <p className="mt-1.5 font-editorial italic text-xl text-[#382B29]">
                       {adobe.recognition}
                     </p>
-                    <p className="mt-2 text-xs sm:text-sm text-[#393036] leading-relaxed">
+                    <p className="mt-2 text-xs sm:text-sm text-[#382B29] leading-relaxed">
                       {adobe.summary}
                     </p>
                   </div>
@@ -874,7 +862,7 @@ export default function HackathonsSection({
                       className="sm:col-span-5 overflow-hidden bg-[#E9DFD0] p-1.5 gold-border-fine cursor-pointer group/cert"
                       aria-label="Preview Adobe University Hackathon Certificate"
                     >
-                      <div className="aspect-[16/11] overflow-hidden bg-[#3F1828]">
+                      <div className="aspect-[16/11] overflow-hidden bg-[#40202E]">
                         <img
                           src={adobe.certificate.src}
                           alt={adobe.certificate.title}
@@ -890,19 +878,19 @@ export default function HackathonsSection({
                   <button
                     type="button"
                     onClick={() => openCert(adobe.certificate, adobe.organizer)}
-                    className="inline-flex items-center gap-1.5 text-xs uppercase tracking-[0.2em] text-[#24151A] hover:text-[#B69A68] transition-colors cursor-pointer"
+                    className="inline-flex items-center gap-1.5 text-xs uppercase tracking-[0.2em] text-[#382B29] hover:text-[#C6AC7E] transition-colors cursor-pointer"
                   >
-                    <FileCheck2 className="w-3.5 h-3.5 text-[#B69A68]" />
+                    <FileCheck2 className="w-3.5 h-3.5 text-[#C6AC7E]" />
                     <span>View Certificate</span>
                   </button>
 
                   <button
                     type="button"
                     onClick={() => onSelectEvent?.(adobe)}
-                    className="inline-flex items-center gap-1.5 text-xs uppercase tracking-[0.2em] text-[#393036] hover:text-[#24151A] transition-colors cursor-pointer"
+                    className="inline-flex items-center gap-1.5 text-xs uppercase tracking-[0.2em] text-[#382B29] hover:text-[#382B29] transition-colors cursor-pointer"
                   >
                     <span>Event Details</span>
-                    <ArrowUpRight className="w-3.5 h-3.5 text-[#B69A68]" />
+                    <ArrowUpRight className="w-3.5 h-3.5 text-[#C6AC7E]" />
                   </button>
                 </div>
               </motion.div>
