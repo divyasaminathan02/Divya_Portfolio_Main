@@ -18,7 +18,13 @@ import {
   Info,
 } from 'lucide-react';
 import { FEATURED_PROJECTS } from '../../data/projects';
-import { DiamondSparkle, GoldCornerFrame } from '../ui/EditorialPrimitives';
+import {
+  DiamondSparkle,
+  EditorialWatermark,
+  GoldCornerFrame,
+  OrbitalMotif,
+} from '../ui/EditorialPrimitives';
+import { TechIcon } from '../ui/TechIcons';
 import ProjectArchitectureDiagram from './ProjectArchitectureDiagram';
 
 const EASE = [0.22, 1, 0.36, 1];
@@ -311,15 +317,30 @@ export default function ProjectDetailPage({
             BAND 01 — PROJECT HERO, TITLE, CATEGORY, TAGLINE & LEAD VISUAL
            ================================================================= */}
         <header
-          className={`border-b border-[#D2B77F]/85 py-14 sm:py-20 ${
+          className={`relative overflow-hidden border-b-[1.5px] border-[#D2B77F]/85 py-14 sm:py-20 ${
             isWarmPersonal
-              ? 'bg-[#E3D6C4] text-[#101010]'
+              ? 'bg-[#E3D6C4] text-[#171511]'
               : isLightHero
-                ? 'bg-[#E9DFD0] text-[#101010]'
+                ? 'bg-[#E9DFD0] text-[#171511]'
                 : 'bg-[#292722] text-[#F5EFE5]'
           }`}
         >
-          <div className="max-w-6xl mx-auto px-5 sm:px-8">
+          <div
+            aria-hidden="true"
+            className={`pointer-events-none absolute inset-0 ${
+              isLightHero ? 'editorial-geo-light opacity-55' : 'editorial-geo-dark opacity-70'
+            }`}
+          />
+          <OrbitalMotif
+            dark={!isLightHero}
+            className="hidden lg:block absolute -right-20 -top-20 w-[360px] h-[360px] opacity-35"
+          />
+          <EditorialWatermark
+            text={project.index}
+            dark={!isLightHero}
+            className="hidden md:block absolute top-6 right-10 text-[clamp(8rem,15vw,14rem)]"
+          />
+          <div className="relative z-10 max-w-6xl mx-auto px-5 sm:px-8">
             <motion.div
               initial={{ opacity: 0, y: 18 }}
               animate={{ opacity: 1, y: 0 }}
@@ -382,18 +403,46 @@ export default function ProjectDetailPage({
                 className="w-28 h-[1.5px] bg-gradient-to-r from-[#B69A68] via-[#C6AC7E] to-transparent my-7"
               />
 
-              {/* Asymmetric Lead Visual + Action Strip when a real screenshot exists */}
+              {/* Floating Quick Tech Stack Preview Pills with Recognizable Icons */}
+              {project.techStack?.length > 0 && (
+                <div className="mb-8 flex flex-wrap gap-2">
+                  {project.techStack.slice(0, 6).map((tech) => (
+                    <span
+                      key={tech}
+                      className={`inline-flex items-center gap-1.5 px-3 py-1.5 text-xs font-semibold uppercase tracking-[0.12em] border-[1.5px] ${
+                        isLightHero
+                          ? 'bg-[#E9DFD0] text-[#171511] border-[#9E8050]'
+                          : 'bg-[#312820] text-[#F5EFE5] border-[#D2B77F]/75'
+                      }`}
+                    >
+                      <TechIcon
+                        name={tech}
+                        className={`w-3.5 h-3.5 ${
+                          isLightHero ? 'text-[#806B43]' : 'text-[#D2B77F]'
+                        }`}
+                      />
+                      <span>{tech}</span>
+                    </span>
+                  ))}
+                </div>
+              )}
+
+              {/* Asymmetric Lead Visual + Layered Architectural Gold Frame */}
               {heroLeadImage && (
                 <motion.div
                   initial={{ opacity: 0, y: 16 }}
                   animate={{ opacity: 1, y: 0 }}
                   transition={{ duration: 0.7, delay: 0.15, ease: EASE }}
-                  className="mt-8"
+                  className="mt-8 relative"
                 >
+                  <div
+                    aria-hidden="true"
+                    className="pointer-events-none hidden sm:block absolute -inset-2.5 border-[1.5px] border-[#D2B77F]/45"
+                  />
                   <GoldCornerFrame
                     dark={!isLightHero}
                     cornerSize={16}
-                    className="overflow-hidden bg-[#312820] p-2.5 sm:p-3.5 gold-glow-frame group cursor-pointer"
+                    className="relative overflow-hidden bg-[#312820] p-2.5 sm:p-3.5 gold-glow-frame group cursor-pointer"
                   >
                     <div
                       onClick={() =>
@@ -680,13 +729,14 @@ export default function ProjectDetailPage({
               </h2>
 
               {project.techStack?.length > 0 ? (
-                <div className="flex flex-wrap gap-2">
+                <div className="flex flex-wrap gap-2.5">
                   {project.techStack.map((tech) => (
                     <span
                       key={tech}
-                      className="px-3.5 py-2 text-xs uppercase tracking-[0.14em] bg-[#E9DFD0] text-[#101010] gold-border-fine"
+                      className="inline-flex items-center gap-2 px-3.5 py-2 text-xs font-semibold uppercase tracking-[0.14em] bg-[#E9DFD0] text-[#171511] gold-border-fine"
                     >
-                      {tech}
+                      <TechIcon name={tech} className="w-3.5 h-3.5 text-[#806B43]" />
+                      <span>{tech}</span>
                     </span>
                   ))}
                 </div>
@@ -782,18 +832,36 @@ export default function ProjectDetailPage({
                 <button
                   type="button"
                   onClick={() => onSelectProject?.(prevProject)}
-                  className="text-left p-6 bg-[#312820] hover:bg-[#49382C] gold-border-dark flex flex-col justify-between cursor-pointer group transition-all duration-300 hover:-translate-y-1"
+                  className="text-left p-5 bg-[#312820] hover:bg-[#49382C] gold-border-dark flex flex-col justify-between gap-4 cursor-pointer group transition-all duration-300 hover:-translate-y-1"
                 >
-                  <span className="inline-flex items-center gap-1.5 text-xs font-semibold uppercase tracking-[0.2em] text-[#D2B77F]">
-                    <ArrowLeft className="w-4 h-4 transition-transform group-hover:-translate-x-1" />
-                    Previous Project · {prevProject.index}
-                  </span>
-                  <p className="mt-2 font-editorial text-2xl sm:text-3xl font-medium text-[#F5EFE5]">
-                    {prevProject.title}
-                  </p>
-                  <span className="mt-1.5 text-xs uppercase tracking-[0.14em] text-[#D2C5AF] truncate">
-                    {prevProject.category}
-                  </span>
+                  {prevProject.images?.[0] ? (
+                    <div className="aspect-[16/9] w-full overflow-hidden border border-[#D2B77F]/50 bg-[#292722]">
+                      <img
+                        src={prevProject.images[0].src}
+                        alt={prevProject.title}
+                        loading="lazy"
+                        className="w-full h-full object-cover object-top transition-transform duration-500 group-hover:scale-105"
+                      />
+                    </div>
+                  ) : (
+                    <div className="aspect-[16/9] w-full border border-[#D2B77F]/45 bg-[#292722] flex items-center justify-center">
+                      <span className="font-monument text-3xl text-[#D2B77F]/70">
+                        {prevProject.index}
+                      </span>
+                    </div>
+                  )}
+                  <div>
+                    <span className="inline-flex items-center gap-1.5 text-xs font-semibold uppercase tracking-[0.2em] text-[#D2B77F]">
+                      <ArrowLeft className="w-4 h-4 transition-transform group-hover:-translate-x-1" />
+                      Previous · {prevProject.index}
+                    </span>
+                    <p className="mt-1.5 font-editorial text-2xl sm:text-3xl font-medium text-[#F5EFE5]">
+                      {prevProject.title}
+                    </p>
+                    <span className="mt-1 block text-xs uppercase tracking-[0.14em] text-[#D2C5AF] truncate">
+                      {prevProject.category}
+                    </span>
+                  </div>
                 </button>
 
                 <div className="flex items-center justify-center">
@@ -809,18 +877,36 @@ export default function ProjectDetailPage({
                 <button
                   type="button"
                   onClick={() => onSelectProject?.(nextProject)}
-                  className="text-right p-6 bg-[#312820] hover:bg-[#49382C] gold-border-dark flex flex-col justify-between items-end cursor-pointer group transition-all duration-300 hover:-translate-y-1"
+                  className="text-right p-5 bg-[#312820] hover:bg-[#49382C] gold-border-dark flex flex-col justify-between items-end gap-4 cursor-pointer group transition-all duration-300 hover:-translate-y-1"
                 >
-                  <span className="inline-flex items-center gap-1.5 text-xs font-semibold uppercase tracking-[0.2em] text-[#D2B77F]">
-                    Next Project · {nextProject.index}
-                    <ArrowRight className="w-4 h-4 transition-transform group-hover:translate-x-1" />
-                  </span>
-                  <p className="mt-2 font-editorial text-2xl sm:text-3xl font-medium text-[#F5EFE5]">
-                    {nextProject.title}
-                  </p>
-                  <span className="mt-1.5 text-xs uppercase tracking-[0.14em] text-[#D2C5AF] truncate max-w-full">
-                    {nextProject.category}
-                  </span>
+                  {nextProject.images?.[0] ? (
+                    <div className="aspect-[16/9] w-full overflow-hidden border border-[#D2B77F]/50 bg-[#292722]">
+                      <img
+                        src={nextProject.images[0].src}
+                        alt={nextProject.title}
+                        loading="lazy"
+                        className="w-full h-full object-cover object-top transition-transform duration-500 group-hover:scale-105"
+                      />
+                    </div>
+                  ) : (
+                    <div className="aspect-[16/9] w-full border border-[#D2B77F]/45 bg-[#292722] flex items-center justify-center">
+                      <span className="font-monument text-3xl text-[#D2B77F]/70">
+                        {nextProject.index}
+                      </span>
+                    </div>
+                  )}
+                  <div className="w-full">
+                    <span className="inline-flex items-center justify-end gap-1.5 text-xs font-semibold uppercase tracking-[0.2em] text-[#D2B77F]">
+                      Next · {nextProject.index}
+                      <ArrowRight className="w-4 h-4 transition-transform group-hover:translate-x-1" />
+                    </span>
+                    <p className="mt-1.5 font-editorial text-2xl sm:text-3xl font-medium text-[#F5EFE5]">
+                      {nextProject.title}
+                    </p>
+                    <span className="mt-1 block text-xs uppercase tracking-[0.14em] text-[#D2C5AF] truncate max-w-full">
+                      {nextProject.category}
+                    </span>
+                  </div>
                 </button>
               </div>
 

@@ -15,6 +15,8 @@ import { HACKATHONS, HACKATHONS_SECTION_META } from '../../data/hackathons';
 import {
   DiamondSparkle,
   EditorialReveal,
+  EditorialWatermark,
+  FolioTag,
   GoldCornerFrame,
 } from '../ui/EditorialPrimitives';
 
@@ -53,10 +55,18 @@ export default function HackathonsSection({
       id="hackathons"
       className="relative bg-[#E9DFD0] text-[#171511] py-24 sm:py-32 overflow-x-clip"
     >
-      {/* Subtle paper grain texture */}
+      {/* Subtle geometric grid, paper grain & editorial watermark */}
+      <div
+        aria-hidden="true"
+        className="pointer-events-none absolute inset-0 editorial-geo-light opacity-55"
+      />
       <div
         aria-hidden="true"
         className="pointer-events-none absolute inset-0 editorial-grain opacity-50"
+      />
+      <EditorialWatermark
+        text="04"
+        className="hidden lg:block absolute top-14 right-8 text-[clamp(9rem,16vw,15rem)]"
       />
 
       <div className="relative z-10 max-w-7xl mx-auto px-5 sm:px-8 lg:px-12">
@@ -79,11 +89,12 @@ export default function HackathonsSection({
               />
             </div>
 
-            <div className="flex items-center gap-2.5 shrink-0">
-              <DiamondSparkle className="w-2.5 h-2.5 text-[#B69A68]" />
+            <div className="flex items-center gap-3 shrink-0">
+              <DiamondSparkle className="w-2.5 h-2.5 text-[#806B43]" />
               <span className="label-micro text-[#39342C]">
                 {HACKATHONS_SECTION_META.eyebrow}
               </span>
+              <FolioTag index="04" total="10" />
             </div>
           </div>
 
@@ -213,6 +224,35 @@ export default function HackathonsSection({
                       Gujarat Experience · Gandhinagar
                     </p>
                   </motion.div>
+
+                  {/* Floating Certificate Thumbnail Medallion (Desktop Accent — opens real Odoo certificate) */}
+                  {odoo.certificate && (
+                    <motion.button
+                      type="button"
+                      whileHover={{ y: -3, scale: 1.03 }}
+                      transition={{ duration: 0.3, ease: EASE }}
+                      onClick={() => openCert(odoo.certificate, odoo.organizer)}
+                      className="hidden sm:flex items-center gap-2.5 absolute left-3 bottom-1 z-20 bg-[#292722]/96 border-[1.5px] border-[#D2B77F] p-2 pr-3.5 shadow-[0_18px_40px_-12px_rgba(0,0,0,0.85),0_0_12px_rgba(210,183,127,0.28)] cursor-pointer group/cert"
+                      aria-label="Inspect Odoo Hackathon 2026 Certificate"
+                    >
+                      <div className="w-14 h-10 overflow-hidden border border-[#D2B77F]/60 bg-[#312820] shrink-0">
+                        <img
+                          src={odoo.certificate.src}
+                          alt={odoo.certificate.title}
+                          loading="lazy"
+                          className="w-full h-full object-cover"
+                        />
+                      </div>
+                      <div className="text-left">
+                        <span className="block text-[10px] uppercase tracking-[0.18em] text-[#D2B77F]">
+                          Verified Proof
+                        </span>
+                        <span className="block text-xs font-semibold text-[#F5EFE5] group-hover/cert:text-[#D2B77F] transition-colors">
+                          Finalist Certificate ↗
+                        </span>
+                      </div>
+                    </motion.button>
+                  )}
                 </div>
               </div>
 
@@ -351,12 +391,12 @@ export default function HackathonsSection({
                 </div>
               </div>
 
-              {/* Right 7 Cols — Prominent On-Stage Presentation Photograph */}
+              {/* Right 7 Cols — Prominent On-Stage Presentation Photograph + Floating Certificate Preview */}
               <div className="lg:col-span-7 order-1 lg:order-2">
-                <div className="relative">
+                <div className="relative sm:pb-12">
                   <div
                     aria-hidden="true"
-                    className="pointer-events-none hidden sm:block absolute -bottom-3 -right-3 top-4 left-4 border-[1.5px] border-[#D2B77F]/90"
+                    className="pointer-events-none hidden sm:block absolute -top-3 -right-3 bottom-14 left-4 border-[1.5px] border-[#9E8050]/85"
                   />
                   <motion.div
                     whileHover={{ y: -3 }}
@@ -370,7 +410,7 @@ export default function HackathonsSection({
                         startIndex: 0,
                       })
                     }
-                    className="relative group bg-[#E9DFD0] p-2.5 gold-border-fine cursor-pointer"
+                    className="relative z-10 group bg-[#E9DFD0] p-2.5 gold-border-fine cursor-pointer"
                   >
                     <div className="aspect-[16/11] w-full overflow-hidden bg-[#363129]">
                       <img
@@ -382,9 +422,38 @@ export default function HackathonsSection({
                     </div>
                     <div className="pt-3 px-1 flex items-center justify-between gap-2 text-xs text-[#39342C]">
                       <span>Stage Pitch — FinSight AI at National Level FinTech Hackathon</span>
-                      <Expand className="w-3.5 h-3.5 text-[#B69A68] shrink-0" />
+                      <Expand className="w-3.5 h-3.5 text-[#806B43] shrink-0" />
                     </div>
                   </motion.div>
+
+                  {/* Floating PSG Certificate Thumbnail on Desktop */}
+                  {fintech.certificate && (
+                    <motion.button
+                      type="button"
+                      whileHover={{ y: -4 }}
+                      transition={{ duration: 0.32, ease: EASE }}
+                      onClick={() => openCert(fintech.certificate, fintech.organizer)}
+                      className="hidden sm:flex items-center gap-3 absolute left-4 bottom-0 z-20 bg-[#312820] border-2 border-[#D2B77F] p-2 pr-4 shadow-[0_20px_44px_-14px_rgba(16,16,16,0.65),0_0_12px_rgba(210,183,127,0.28)] cursor-pointer group/psg"
+                      aria-label="Inspect PSG National E-Summit Certificate"
+                    >
+                      <div className="w-16 h-11 overflow-hidden border border-[#D2B77F]/65 bg-[#292722] shrink-0">
+                        <img
+                          src={fintech.certificate.src}
+                          alt={fintech.certificate.title}
+                          loading="lazy"
+                          className="w-full h-full object-cover"
+                        />
+                      </div>
+                      <div className="text-left">
+                        <span className="block text-[10px] uppercase tracking-[0.18em] text-[#D2B77F]">
+                          PSG Tech E-Summit
+                        </span>
+                        <span className="block text-xs font-semibold text-[#F5EFE5] group-hover/psg:text-[#D2B77F] transition-colors">
+                          View Official Certificate ↗
+                        </span>
+                      </div>
+                    </motion.button>
+                  )}
                 </div>
               </div>
             </div>

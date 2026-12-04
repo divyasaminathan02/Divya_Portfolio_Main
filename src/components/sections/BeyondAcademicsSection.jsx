@@ -15,7 +15,10 @@ import { BEYOND_ACADEMICS } from '../../data/beyondAcademics';
 import {
   DiamondSparkle,
   EditorialReveal,
+  EditorialWatermark,
+  FolioTag,
   GoldCornerFrame,
+  OrbitalMotif,
 } from '../ui/EditorialPrimitives';
 
 const EASE = [0.22, 1, 0.36, 1];
@@ -37,7 +40,22 @@ function EditorialChessComposition() {
   };
 
   return (
-    <GoldCornerFrame dark cornerSize={14} className="bg-[#363129] p-5 sm:p-7">
+    <div className="relative">
+      {/* Decorative Floating Chess Piece Medallions (Desktop only — never obstructs board or text) */}
+      <div
+        aria-hidden="true"
+        className="hidden xl:flex absolute -top-5 -left-6 z-20 w-12 h-12 bg-[#49382C] border-[1.5px] border-[#D2B77F] shadow-[0_0_12px_rgba(210,183,127,0.28)] items-center justify-center text-2xl text-[#D2B77F] animate-float-gentle"
+      >
+        ♔
+      </div>
+      <div
+        aria-hidden="true"
+        className="hidden xl:flex absolute -bottom-5 -right-6 z-20 w-12 h-12 bg-[#49382C] border-[1.5px] border-[#D2B77F] shadow-[0_0_12px_rgba(210,183,127,0.28)] items-center justify-center text-2xl text-[#D2B77F] animate-float-gentle-alt"
+      >
+        ♘
+      </div>
+
+      <GoldCornerFrame dark cornerSize={14} className="relative bg-[#363129] p-5 sm:p-7">
       <div className="flex items-center justify-between text-xs uppercase tracking-[0.24em] text-[#D2B77F] pb-4 mb-4 border-b border-[#D2B77F]/75">
         <span>64 Squares · Foresight</span>
         <span>State-Level Competitor</span>
@@ -104,7 +122,8 @@ function EditorialChessComposition() {
         <DiamondSparkle className="w-2.5 h-2.5 text-[#D2B77F]" />
         <span>Measured Precision</span>
       </div>
-    </GoldCornerFrame>
+      </GoldCornerFrame>
+    </div>
   );
 }
 
@@ -324,10 +343,19 @@ export default function BeyondAcademicsSection({ onOpenLightbox }) {
       className="relative bg-[#E9DFD0] text-[#171511] overflow-x-clip border-t border-[#D2B77F]/85"
     >
       {/* ===================================================================
-          CHAPTER I — CHESS: BEYOND CODE — THE STRATEGIC MIND (DEEP BLACK BAND)
+          CHAPTER I — CHESS: BEYOND CODE — THE STRATEGIC MIND (ESPRESSO BAND)
          =================================================================== */}
-      <div className="bg-[#312820] text-[#F5EFE5] py-24 sm:py-32 border-b-[1.5px] border-[#D2B77F]/80">
-        <div className="max-w-7xl mx-auto px-5 sm:px-8 lg:px-12">
+      <div className="relative bg-[#312820] text-[#F5EFE5] py-24 sm:py-32 border-b-[1.5px] border-[#D2B77F]/80 overflow-hidden">
+        <div
+          aria-hidden="true"
+          className="pointer-events-none absolute inset-0 editorial-geo-dark opacity-65"
+        />
+        <EditorialWatermark
+          text="09"
+          dark
+          className="hidden lg:block absolute top-8 right-10 text-[clamp(9rem,16vw,15rem)]"
+        />
+        <div className="relative z-10 max-w-7xl mx-auto px-5 sm:px-8 lg:px-12">
           <EditorialReveal>
             <div className="flex flex-wrap items-center justify-between gap-4 mb-10">
               <div className="flex items-center gap-4 flex-1 min-w-[200px]">
@@ -343,7 +371,10 @@ export default function BeyondAcademicsSection({ onOpenLightbox }) {
                   className="gold-hairline-left flex-1"
                 />
               </div>
-              <DiamondSparkle className="w-2.5 h-2.5 text-[#D2B77F] shrink-0" />
+              <div className="flex items-center gap-3 shrink-0">
+                <DiamondSparkle className="w-2.5 h-2.5 text-[#D2B77F]" />
+                <FolioTag index="09" total="10" dark />
+              </div>
             </div>
           </EditorialReveal>
 
@@ -424,8 +455,12 @@ export default function BeyondAcademicsSection({ onOpenLightbox }) {
       {/* ===================================================================
           CHAPTER II — ART & CREATIVE EXPRESSION (WARM BEIGE EXHIBITION)
          =================================================================== */}
-      <div className="bg-[#E9DFD0] text-[#171511] py-24 sm:py-32 border-b border-[#D2B77F]/85">
-        <div className="max-w-7xl mx-auto px-5 sm:px-8 lg:px-12">
+      <div className="relative bg-[#E9DFD0] text-[#171511] py-24 sm:py-32 border-b-[1.5px] border-[#9E8050] overflow-hidden">
+        <div
+          aria-hidden="true"
+          className="pointer-events-none absolute inset-0 editorial-geo-light opacity-55"
+        />
+        <div className="relative z-10 max-w-7xl mx-auto px-5 sm:px-8 lg:px-12">
           <EditorialReveal>
             <div className="flex flex-wrap items-center justify-between gap-4 mb-6">
               <div className="flex items-center gap-4 flex-1 min-w-[200px]">
@@ -602,60 +637,68 @@ export default function BeyondAcademicsSection({ onOpenLightbox }) {
             </div>
           </EditorialReveal>
 
-          {/* Asymmetric Dual Mentoring Session Photographs */}
+          {/* Asymmetric Overlapping Dual Mentoring Session Photographs (Desktop overlap, clean mobile stack) */}
           {mentoring.images.length > 0 && (
-            <div className="grid grid-cols-1 lg:grid-cols-12 gap-6 lg:gap-8 items-start">
-              <EditorialReveal className="lg:col-span-7">
-                <motion.button
-                  type="button"
-                  whileHover={{ y: -3 }}
-                  transition={{ duration: 0.35, ease: EASE }}
-                  onClick={() =>
-                    openGallery(mentoring.heading, mentoring.roleLabel, mentoring.images, 0)
-                  }
-                  className="group block w-full text-left bg-[#E9DFD0] p-2.5 sm:p-3 gold-border-fine cursor-pointer"
-                >
-                  <div className="aspect-[16/10] w-full overflow-hidden bg-[#363129]">
-                    <img
-                      src={mentoring.images[0].src}
-                      alt={mentoring.images[0].alt}
-                      loading="lazy"
-                      className="w-full h-full object-cover transition-transform duration-700 group-hover:scale-[1.03]"
-                    />
-                  </div>
-                  <div className="pt-3 px-1 flex items-center justify-between text-xs text-[#39342C]">
-                    <span className="label-micro text-[#B69A68]">Mentoring Session · 01</span>
-                    <Expand className="w-3.5 h-3.5 text-[#B69A68]" />
-                  </div>
-                </motion.button>
-              </EditorialReveal>
-
-              {mentoring.images[1] && (
-                <EditorialReveal className="lg:col-span-5 lg:mt-10" delay={0.1}>
+            <div className="relative lg:pb-16">
+              <div className="grid grid-cols-1 lg:grid-cols-12 gap-6 lg:gap-8 items-start">
+                <EditorialReveal className="lg:col-span-8 relative">
+                  <div
+                    aria-hidden="true"
+                    className="pointer-events-none hidden sm:block absolute -top-3 -left-3 right-4 bottom-4 border-[1.5px] border-[#9E8050]/75"
+                  />
                   <motion.button
                     type="button"
                     whileHover={{ y: -3 }}
                     transition={{ duration: 0.35, ease: EASE }}
                     onClick={() =>
-                      openGallery(mentoring.heading, mentoring.roleLabel, mentoring.images, 1)
+                      openGallery(mentoring.heading, mentoring.roleLabel, mentoring.images, 0)
                     }
-                    className="group block w-full text-left bg-[#E9DFD0] p-2.5 sm:p-3 gold-border-fine cursor-pointer"
+                    className="relative z-10 group block w-full text-left bg-[#E9DFD0] p-2.5 sm:p-3.5 gold-border-fine cursor-pointer"
                   >
                     <div className="aspect-[16/10] w-full overflow-hidden bg-[#363129]">
                       <img
-                        src={mentoring.images[1].src}
-                        alt={mentoring.images[1].alt}
+                        src={mentoring.images[0].src}
+                        alt={mentoring.images[0].alt}
                         loading="lazy"
                         className="w-full h-full object-cover transition-transform duration-700 group-hover:scale-[1.03]"
                       />
                     </div>
                     <div className="pt-3 px-1 flex items-center justify-between text-xs text-[#39342C]">
-                      <span className="label-micro text-[#B69A68]">Mentoring Session · 02</span>
-                      <Expand className="w-3.5 h-3.5 text-[#B69A68]" />
+                      <span className="label-micro text-[#806B43]">Mentoring Session · 01</span>
+                      <Expand className="w-3.5 h-3.5 text-[#806B43]" />
                     </div>
                   </motion.button>
                 </EditorialReveal>
-              )}
+
+                {mentoring.images[1] && (
+                  <EditorialReveal className="lg:col-span-5 lg:-ml-16 lg:mt-20 relative z-20" delay={0.1}>
+                    <motion.button
+                      type="button"
+                      whileHover={{ y: -4 }}
+                      transition={{ duration: 0.35, ease: EASE }}
+                      onClick={() =>
+                        openGallery(mentoring.heading, mentoring.roleLabel, mentoring.images, 1)
+                      }
+                      className="group block w-full text-left bg-[#312820] text-[#F5EFE5] p-2.5 sm:p-3 border-2 border-[#D2B77F] shadow-[0_24px_58px_-18px_rgba(16,16,16,0.6),0_0_12px_rgba(210,183,127,0.24)] cursor-pointer"
+                    >
+                      <div className="aspect-[16/10] w-full overflow-hidden bg-[#292722]">
+                        <img
+                          src={mentoring.images[1].src}
+                          alt={mentoring.images[1].alt}
+                          loading="lazy"
+                          className="w-full h-full object-cover transition-transform duration-700 group-hover:scale-[1.04]"
+                        />
+                      </div>
+                      <div className="pt-3 px-1 flex items-center justify-between text-xs text-[#E8DFD1]">
+                        <span className="label-micro text-[#D2B77F]">
+                          Mentoring Session · 02 · Hands-On Lab
+                        </span>
+                        <Expand className="w-3.5 h-3.5 text-[#D2B77F]" />
+                      </div>
+                    </motion.button>
+                  </EditorialReveal>
+                )}
+              </div>
             </div>
           )}
 
@@ -687,10 +730,18 @@ export default function BeyondAcademicsSection({ onOpenLightbox }) {
       </div>
 
       {/* ===================================================================
-          CHAPTER IV — SPEAKERS CLUB (RICH CHARCOAL MEDIA SPREAD)
+          CHAPTER IV — SPEAKERS CLUB (WARM CHARCOAL MEDIA SPREAD)
          =================================================================== */}
-      <div className="bg-[#292722] text-[#F5EFE5] py-24 sm:py-32">
-        <div className="max-w-7xl mx-auto px-5 sm:px-8 lg:px-12">
+      <div className="relative bg-[#292722] text-[#F5EFE5] py-24 sm:py-32 overflow-hidden">
+        <div
+          aria-hidden="true"
+          className="pointer-events-none absolute inset-0 editorial-geo-dark opacity-60"
+        />
+        <OrbitalMotif
+          dark
+          className="hidden lg:block absolute -left-24 bottom-0 w-[340px] h-[340px] opacity-35"
+        />
+        <div className="relative z-10 max-w-7xl mx-auto px-5 sm:px-8 lg:px-12">
           <div className="grid grid-cols-1 lg:grid-cols-12 gap-10 lg:gap-12 items-center">
             <EditorialReveal className="lg:col-span-5 space-y-6">
               <div className="flex items-center gap-3">

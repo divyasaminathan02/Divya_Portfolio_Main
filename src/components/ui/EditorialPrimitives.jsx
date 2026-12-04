@@ -15,6 +15,87 @@ export function DiamondSparkle({ className = 'w-3 h-3 text-[#B69A68]' }) {
   );
 }
 
+/**
+ * Recurring Luxury Motif: Subtle Champagne-Gold Orbital Arc & Nodes
+ */
+export function OrbitalMotif({ className = '', dark = false }) {
+  const strokeColor = dark ? '#D2B77F' : '#9E8050';
+  return (
+    <svg
+      viewBox="0 0 360 360"
+      fill="none"
+      aria-hidden="true"
+      className={`pointer-events-none select-none ${className}`}
+    >
+      <circle
+        cx="180"
+        cy="180"
+        r="164"
+        stroke={strokeColor}
+        strokeOpacity={dark ? '0.24' : '0.26'}
+        strokeWidth="1"
+        strokeDasharray="4 8"
+      />
+      <circle
+        cx="180"
+        cy="180"
+        r="124"
+        stroke={strokeColor}
+        strokeOpacity={dark ? '0.18' : '0.2'}
+        strokeWidth="1"
+      />
+      <ellipse
+        cx="180"
+        cy="180"
+        rx="164"
+        ry="62"
+        transform="rotate(-24 180 180)"
+        stroke={strokeColor}
+        strokeOpacity={dark ? '0.22' : '0.24'}
+        strokeWidth="1.1"
+      />
+      <circle cx="328" cy="114" r="3.5" fill={strokeColor} fillOpacity="0.65" />
+      <circle cx="48" cy="242" r="3" fill={strokeColor} fillOpacity="0.55" />
+      <circle cx="180" cy="16" r="2.8" fill={strokeColor} fillOpacity="0.6" />
+    </svg>
+  );
+}
+
+/**
+ * Recurring Luxury Motif: Oversized Translucent Editorial Initials ("SD")
+ */
+export function EditorialWatermark({ text = 'SD', dark = false, className = '' }) {
+  return (
+    <span
+      aria-hidden="true"
+      className={`pointer-events-none select-none font-monument leading-none tracking-[0.06em] ${
+        dark ? 'text-[#D2B77F]/[0.055]' : 'text-[#49382C]/[0.055]'
+      } ${className}`}
+    >
+      {text}
+    </span>
+  );
+}
+
+/**
+ * Recurring Luxury Motif: Small Editorial Page / Folio Number
+ */
+export function FolioTag({ index = '01', total = '10', dark = false }) {
+  return (
+    <span
+      className={`inline-flex items-center gap-2 px-3 py-1 text-[11px] font-semibold uppercase tracking-[0.22em] border ${
+        dark
+          ? 'border-[#D2B77F]/60 bg-[#363129]/80 text-[#D2B77F]'
+          : 'border-[#9E8050]/70 bg-[#E9DFD0]/90 text-[#806B43]'
+      }`}
+    >
+      <span>Folio {index}</span>
+      <span aria-hidden="true" className="opacity-50">/</span>
+      <span>{total}</span>
+    </span>
+  );
+}
+
 export function GoldCornerFrame({
   children,
   className = '',

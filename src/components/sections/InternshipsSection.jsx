@@ -8,8 +8,12 @@ import {
 import {
   DiamondSparkle,
   EditorialReveal,
+  EditorialWatermark,
+  FolioTag,
   GoldCornerFrame,
+  OrbitalMotif,
 } from '../ui/EditorialPrimitives';
+import { TechIcon } from '../ui/TechIcons';
 import CertificatePreviewCard from '../ui/CertificatePreviewCard';
 
 const EASE = [0.22, 1, 0.36, 1];
@@ -31,7 +35,20 @@ export default function InternshipsSection({
       id="internships"
       className="relative bg-[#312820] text-[#F5EFE5] py-24 sm:py-32 border-y-[1.5px] border-[#D2B77F]/80 overflow-x-clip"
     >
-      <div className="max-w-7xl mx-auto px-5 sm:px-8 lg:px-12">
+      <div
+        aria-hidden="true"
+        className="pointer-events-none absolute inset-0 editorial-geo-dark opacity-65"
+      />
+      <OrbitalMotif
+        dark
+        className="hidden lg:block absolute -left-24 top-16 w-[380px] h-[380px] opacity-35 animate-orbit-slow"
+      />
+      <EditorialWatermark
+        text="05"
+        dark
+        className="hidden lg:block absolute top-10 right-10 text-[clamp(9rem,16vw,15rem)]"
+      />
+      <div className="relative z-10 max-w-7xl mx-auto px-5 sm:px-8 lg:px-12">
         {/* =================================================================
             SECTION INTRODUCTION — EXPERIENCE THAT BUILDS
            ================================================================= */}
@@ -50,7 +67,10 @@ export default function InternshipsSection({
                 className="gold-hairline-left flex-1"
               />
             </div>
-            <DiamondSparkle className="w-2.5 h-2.5 text-[#D2B77F] shrink-0" />
+            <div className="flex items-center gap-3 shrink-0">
+              <DiamondSparkle className="w-2.5 h-2.5 text-[#D2B77F]" />
+              <FolioTag index="05" total="10" dark />
+            </div>
           </div>
 
           <div className="grid grid-cols-1 lg:grid-cols-12 gap-6 lg:gap-10 items-end mb-14">
@@ -182,55 +202,62 @@ export default function InternshipsSection({
                       </div>
                     </div>
 
-                    {/* Right 6 Cols: Large NewsMind AI Pro Visual */}
+                    {/* Right 6 Cols: Large NewsMind AI Pro Visual with Layered Architectural Offset Frame */}
                     <div className="lg:col-span-6">
                       {codeboosters.images?.[0] && (
-                        <motion.div
-                          whileHover={{ y: -3 }}
-                          transition={{ duration: 0.4, ease: EASE }}
-                          onClick={() =>
-                            onPreviewDocument?.({
-                              type: 'gallery',
-                              title: `${codeboosters.organization} — ${codeboosters.projectTitle}`,
-                              subtitle: `${codeboosters.role} · ${codeboosters.year}`,
-                              images: codeboosters.images,
-                              startIndex: 0,
-                            })
-                          }
-                          className="group bg-[#363129] p-2.5 gold-border-dark cursor-pointer"
-                        >
-                          <div className="aspect-[16/10] w-full overflow-hidden bg-[#312820]">
-                            <img
-                              src={codeboosters.images[0].src}
-                              alt={codeboosters.images[0].alt}
-                              loading="lazy"
-                              className="w-full h-full object-cover object-top transition-transform duration-700 ease-out group-hover:scale-[1.03]"
-                            />
-                          </div>
-                          <div className="pt-3 px-1 flex items-center justify-between gap-2 text-xs text-[#E8DFD1]">
-                            <span className="truncate">
-                              NewsMind AI Pro — AI-Powered News Intelligence Platform
-                            </span>
-                            <Expand className="w-3.5 h-3.5 text-[#D2B77F] shrink-0" />
-                          </div>
-                        </motion.div>
+                        <div className="relative">
+                          <div
+                            aria-hidden="true"
+                            className="pointer-events-none hidden sm:block absolute -top-3 -right-3 bottom-3 left-3 border-[1.5px] border-[#D2B77F]/55"
+                          />
+                          <motion.div
+                            whileHover={{ y: -3 }}
+                            transition={{ duration: 0.4, ease: EASE }}
+                            onClick={() =>
+                              onPreviewDocument?.({
+                                type: 'gallery',
+                                title: `${codeboosters.organization} — ${codeboosters.projectTitle}`,
+                                subtitle: `${codeboosters.role} · ${codeboosters.year}`,
+                                images: codeboosters.images,
+                                startIndex: 0,
+                              })
+                            }
+                            className="relative z-10 group bg-[#363129] p-2.5 gold-border-dark cursor-pointer"
+                          >
+                            <div className="aspect-[16/10] w-full overflow-hidden bg-[#312820]">
+                              <img
+                                src={codeboosters.images[0].src}
+                                alt={codeboosters.images[0].alt}
+                                loading="lazy"
+                                className="w-full h-full object-cover object-top transition-transform duration-700 ease-out group-hover:scale-[1.03]"
+                              />
+                            </div>
+                            <div className="pt-3 px-1 flex items-center justify-between gap-2 text-xs text-[#E8DFD1]">
+                              <span className="truncate">
+                                NewsMind AI Pro — AI-Powered News Intelligence Platform
+                              </span>
+                              <Expand className="w-3.5 h-3.5 text-[#D2B77F] shrink-0" />
+                            </div>
+                          </motion.div>
+                        </div>
                       )}
                     </div>
                   </div>
 
-                  {/* Dedicated Technology Stack Area */}
+                  {/* Dedicated Technology Stack Area with Recognizable Icons */}
                   <div className="mt-10 pt-7 border-t border-[#D2B77F]/75">
                     <div className="flex items-center gap-2 label-micro text-[#D2B77F] mb-4">
                       <Layers className="w-3.5 h-3.5" />
                       <span>Technologies &amp; Skills Applied</span>
                     </div>
-                    <div className="flex flex-wrap gap-2">
+                    <div className="flex flex-wrap gap-2.5">
                       {codeboosters.techStack.map((tech) => (
                         <span
                           key={tech}
-                          className="px-3.5 py-1.5 text-xs font-semibold uppercase tracking-[0.14em] text-[#F5EFE5] border-[1.5px] border-[#D2B77F]/75 bg-[#49382C] hover:bg-[#604936] hover:border-[#D2B77F] transition-colors"
+                          className="inline-flex items-center gap-2 px-3.5 py-1.5 text-xs font-semibold uppercase tracking-[0.14em] text-[#F5EFE5] border-[1.5px] border-[#D2B77F]/75 bg-[#49382C] hover:bg-[#604936] hover:border-[#D2B77F] transition-colors"
                         >
-                          {tech}
+                          <TechIcon name={tech} className="w-3.5 h-3.5 text-[#D2B77F]" />
+                          <span>{tech}</span>
                         </span>
                       ))}
                     </div>
@@ -378,9 +405,10 @@ export default function InternshipsSection({
                               {group.items.map((tech) => (
                                 <span
                                   key={tech}
-                                  className="px-2.5 py-1 text-xs uppercase tracking-[0.12em] bg-[#E9DFD0] text-[#171511] border-[1.5px] border-[#D2B77F]/90"
+                                  className="inline-flex items-center gap-1.5 px-2.5 py-1 text-xs font-semibold uppercase tracking-[0.12em] bg-[#E9DFD0] text-[#171511] border-[1.5px] border-[#9E8050]"
                                 >
-                                  {tech}
+                                  <TechIcon name={tech} className="w-3.5 h-3.5 text-[#806B43]" />
+                                  <span>{tech}</span>
                                 </span>
                               ))}
                             </div>

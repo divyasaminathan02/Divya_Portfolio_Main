@@ -10,7 +10,15 @@ import {
   Images,
 } from 'lucide-react';
 import { FEATURED_PROJECTS, PROJECTS_SECTION_META } from '../../data/projects';
-import { DiamondSparkle, EditorialReveal, GoldCornerFrame } from '../ui/EditorialPrimitives';
+import {
+  DiamondSparkle,
+  EditorialReveal,
+  EditorialWatermark,
+  FolioTag,
+  GoldCornerFrame,
+  OrbitalMotif,
+} from '../ui/EditorialPrimitives';
+import { TechIcon } from '../ui/TechIcons';
 
 const EASE_EDITORIAL = [0.22, 1, 0.36, 1];
 
@@ -211,10 +219,23 @@ export default function ProjectsSection({ onSelectProject, isDetailOpen = false 
       id="projects"
       className="relative bg-[#292722] text-[#F5EFE5] py-24 sm:py-32 overflow-x-clip border-y-[1.5px] border-[#D2B77F]/85"
     >
-      {/* Subtle luminous gold atmospheric glow behind the active exhibition stage */}
+      {/* Subtle geometric architectural grid, luminous gold aura & SD motif */}
       <div
         aria-hidden="true"
-        className="pointer-events-none absolute top-16 left-1/2 -translate-x-1/2 w-[900px] h-[420px] bg-[radial-gradient(ellipse_at_center,rgba(182,154,104,0.09)_0%,rgba(16,16,16,0)_72%)]"
+        className="pointer-events-none absolute inset-0 editorial-geo-dark opacity-70"
+      />
+      <div
+        aria-hidden="true"
+        className="pointer-events-none absolute top-16 left-1/2 -translate-x-1/2 w-[960px] h-[460px] bg-[radial-gradient(ellipse_at_center,rgba(210,183,127,0.12)_0%,rgba(41,39,34,0)_72%)]"
+      />
+      <OrbitalMotif
+        dark
+        className="hidden lg:block absolute -right-24 top-10 w-[400px] h-[400px] opacity-35 animate-orbit-reverse"
+      />
+      <EditorialWatermark
+        text="SD"
+        dark
+        className="hidden lg:block absolute bottom-6 left-8 text-[clamp(9rem,16vw,15rem)]"
       />
 
       <div className="relative z-10 max-w-7xl mx-auto px-5 sm:px-8 lg:px-12">
@@ -233,11 +254,12 @@ export default function ProjectsSection({ onSelectProject, isDetailOpen = false 
               />
             </div>
 
-            <div className="flex items-center gap-2.5 shrink-0">
+            <div className="flex items-center gap-3 shrink-0">
               <DiamondSparkle className="w-2.5 h-2.5 text-[#D2B77F]" />
               <span className="label-micro text-[#D2B77F]/90">
                 {PROJECTS_SECTION_META.eyebrow}
               </span>
+              <FolioTag index="03" total="10" dark />
             </div>
           </div>
 
@@ -344,23 +366,46 @@ export default function ProjectsSection({ onSelectProject, isDetailOpen = false 
                   whileHover={{ y: -4 }}
                   className="cursor-grab active:cursor-grabbing group"
                 >
-                  <GoldCornerFrame
-                    dark={!isActiveLight}
-                    cornerSize={16}
-                    className={`overflow-hidden shadow-[0_34px_95px_-28px_rgba(16,16,16,0.75)] ${
-                      isActiveWarm
-                        ? 'bg-[#E9DFD0] text-[#171511] ring-1 ring-[#D2B77F]/60'
-                        : isActiveBeige
-                          ? 'bg-[#E9DFD0] text-[#171511]'
-                          : 'bg-[#312820] text-[#F5EFE5] shadow-[0_0_16px_rgba(210,183,127,0.22),0_34px_95px_-28px_rgba(16,16,16,0.8)]'
-                    }`}
-                  >
-                    {/* Visual Showcase Stage */}
+                  <div className="relative">
+                    {/* Subtle offset architectural gold frame behind active exhibition card */}
                     <div
-                      onClick={() => onSelectProject(activeProject)}
-                      className="relative aspect-[16/10] w-full overflow-hidden border-b border-[#B69A68]/30 cursor-pointer"
+                      aria-hidden="true"
+                      className="pointer-events-none hidden sm:block absolute -inset-2.5 border-[1.5px] border-[#D2B77F]/40"
+                    />
+                    <GoldCornerFrame
+                      dark={!isActiveLight}
+                      cornerSize={18}
+                      className={`relative overflow-hidden shadow-[0_34px_95px_-28px_rgba(16,16,16,0.75)] ${
+                        isActiveWarm
+                          ? 'bg-[#E9DFD0] text-[#171511] ring-1 ring-[#D2B77F]/60'
+                          : isActiveBeige
+                            ? 'bg-[#E9DFD0] text-[#171511]'
+                            : 'bg-[#312820] text-[#F5EFE5] shadow-[0_0_18px_rgba(210,183,127,0.26),0_34px_95px_-28px_rgba(16,16,16,0.8)]'
+                      }`}
                     >
-                      <ProjectCoverVisual project={activeProject} />
+                      {/* Visual Showcase Stage */}
+                      <div
+                        onClick={() => onSelectProject(activeProject)}
+                        className="relative aspect-[16/10] w-full overflow-hidden border-b-[1.5px] border-[#D2B77F]/55 cursor-pointer"
+                      >
+                        <ProjectCoverVisual project={activeProject} />
+
+                        {/* Floating Secondary Screen Preview Frame on Desktop (when 2+ real screenshots exist) */}
+                        {activeProject.images?.length > 1 && (
+                          <div
+                            aria-hidden="true"
+                            className="hidden sm:block absolute bottom-3.5 left-3.5 w-36 bg-[#312820]/96 p-1 border-[1.5px] border-[#D2B77F] shadow-[0_14px_34px_-10px_rgba(0,0,0,0.85),0_0_10px_rgba(210,183,127,0.28)] transition-transform duration-500 group-hover:-translate-y-1"
+                          >
+                            <div className="aspect-[16/10] w-full overflow-hidden bg-[#292722]">
+                              <img
+                                src={activeProject.images[1].src}
+                                alt=""
+                                loading="lazy"
+                                className="w-full h-full object-cover object-top"
+                              />
+                            </div>
+                          </div>
+                        )}
 
                       {/* Top Overlay Index & Special Badges */}
                       <div className="absolute top-3.5 left-3.5 right-3.5 flex items-center justify-between gap-2 pointer-events-none">
@@ -429,19 +474,25 @@ export default function ProjectsSection({ onSelectProject, isDetailOpen = false 
                         </p>
                       )}
 
-                      {/* Tech Stack Preview */}
+                      {/* Tech Stack Preview with Recognizable SVG Icons */}
                       {activeProject.techStack?.length > 0 && (
                         <div className="mt-5 flex flex-wrap gap-2">
                           {activeProject.techStack.slice(0, 5).map((tech) => (
                             <span
                               key={tech}
-                              className={`px-3 py-1.5 text-xs font-semibold uppercase tracking-[0.12em] border-[1.5px] ${
+                              className={`inline-flex items-center gap-1.5 px-3 py-1.5 text-xs font-semibold uppercase tracking-[0.12em] border-[1.5px] ${
                                 isActiveLight
                                   ? 'border-[#9E8050] bg-[#E3D6C4] text-[#171511]'
                                   : 'border-[#D2B77F]/80 bg-[#49382C] text-[#F5EFE5]'
                               }`}
                             >
-                              {tech}
+                              <TechIcon
+                                name={tech}
+                                className={`w-3.5 h-3.5 ${
+                                  isActiveLight ? 'text-[#806B43]' : 'text-[#D2B77F]'
+                                }`}
+                              />
+                              <span>{tech}</span>
                             </span>
                           ))}
                           {activeProject.techStack.length > 5 && (
@@ -504,6 +555,7 @@ export default function ProjectsSection({ onSelectProject, isDetailOpen = false 
                       </div>
                     </div>
                   </GoldCornerFrame>
+                  </div>
                 </motion.article>
               </AnimatePresence>
             </div>

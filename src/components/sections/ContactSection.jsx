@@ -18,7 +18,14 @@ import {
   Loader2,
 } from 'lucide-react';
 import { PERSONAL_INFO } from '../../data/personal';
-import { DiamondSparkle, EditorialReveal, GoldCornerFrame } from '../ui/EditorialPrimitives';
+import {
+  DiamondSparkle,
+  EditorialReveal,
+  EditorialWatermark,
+  FolioTag,
+  GoldCornerFrame,
+  OrbitalMotif,
+} from '../ui/EditorialPrimitives';
 
 const EASE = [0.22, 1, 0.36, 1];
 
@@ -151,11 +158,24 @@ export default function ContactSection() {
       {/* ===================================================================
           PART 1 — DEEP BLACK CONTACT SECTION ("THE NEXT CHAPTER STARTS HERE")
          =================================================================== */}
-      <section className="relative bg-[#292722] text-[#F5EFE5] py-24 sm:py-32 overflow-x-clip border-t border-[#D2B77F]/85">
-        {/* Subtle luminous gold atmospheric aura */}
+      <section className="relative bg-[#292722] text-[#F5EFE5] py-24 sm:py-32 overflow-x-clip border-t-[1.5px] border-[#D2B77F]/85">
+        {/* Subtle geometric architectural grid, luminous gold aura & orbital motif */}
         <div
           aria-hidden="true"
-          className="pointer-events-none absolute top-0 left-1/2 -translate-x-1/2 w-[820px] h-[360px] bg-[radial-gradient(ellipse_at_center,rgba(182,154,104,0.09)_0%,rgba(16,16,16,0)_72%)]"
+          className="pointer-events-none absolute inset-0 editorial-geo-dark opacity-70"
+        />
+        <div
+          aria-hidden="true"
+          className="pointer-events-none absolute top-0 left-1/2 -translate-x-1/2 w-[880px] h-[400px] bg-[radial-gradient(ellipse_at_center,rgba(210,183,127,0.12)_0%,rgba(41,39,34,0)_72%)]"
+        />
+        <OrbitalMotif
+          dark
+          className="hidden lg:block absolute -right-24 top-10 w-[400px] h-[400px] opacity-35 animate-orbit-slow"
+        />
+        <EditorialWatermark
+          text="SD"
+          dark
+          className="hidden lg:block absolute bottom-6 left-8 text-[clamp(9rem,16vw,15rem)]"
         />
 
         {/* Subtle Copy Toast Notification */}
@@ -197,7 +217,10 @@ export default function ContactSection() {
                   className="gold-hairline-left flex-1"
                 />
               </div>
-              <DiamondSparkle className="w-2.5 h-2.5 text-[#D2B77F] shrink-0" />
+              <div className="flex items-center gap-3 shrink-0">
+                <DiamondSparkle className="w-2.5 h-2.5 text-[#D2B77F]" />
+                <FolioTag index="10" total="10" dark />
+              </div>
             </div>
 
             <div className="max-w-4xl mb-14 sm:mb-16">
@@ -222,11 +245,21 @@ export default function ContactSection() {
             {/* LEFT 5 COLS — DIRECT CONTACT, SOCIALS & RESUME ACTIONS */}
             <EditorialReveal className="lg:col-span-5 space-y-7">
               <GoldCornerFrame dark cornerSize={12} className="bg-[#312820] p-6 sm:p-8 space-y-6">
-                <div className="pb-4 border-b border-[#D2B77F]/75">
-                  <span className="label-micro text-[#D2B77F]">Direct Channels</span>
-                  <p className="mt-1.5 font-editorial text-2xl text-[#F5EFE5] font-light">
-                    {PERSONAL_INFO.fullName}
-                  </p>
+                <div className="pb-4 border-b border-[#D2B77F]/75 flex items-center gap-4">
+                  <div className="w-14 h-14 shrink-0 overflow-hidden border-[1.5px] border-[#D2B77F] bg-[#292722] p-0.5">
+                    <img
+                      src={PERSONAL_INFO.portraitImages?.[0]?.src || '/assets/profile/divya-portrait.jpg'}
+                      alt={PERSONAL_INFO.fullName}
+                      loading="lazy"
+                      className="w-full h-full object-cover object-top"
+                    />
+                  </div>
+                  <div>
+                    <span className="label-micro text-[#D2B77F]">Direct Channels</span>
+                    <p className="mt-1 font-editorial text-2xl text-[#F5EFE5] font-medium leading-tight">
+                      {PERSONAL_INFO.fullName}
+                    </p>
+                  </div>
                 </div>
 
                 {/* Email with mailto + Copy */}
@@ -377,7 +410,7 @@ export default function ContactSection() {
                         onChange={handleChange}
                         aria-invalid={Boolean(errors.name)}
                         placeholder="Your full name"
-                        className={`w-full px-4 py-3 bg-[#292722] text-sm text-[#F5EFE5] placeholder:text-[#F5EFE5]/30 border-[1.5px] transition-colors focus:outline-none ${
+                        className={`w-full px-4 py-3 bg-[#292722] text-sm text-[#F5EFE5] placeholder:text-[#D2C5AF]/55 border-[1.5px] transition-colors focus:outline-none ${
                           errors.name
                             ? 'border-[#C6AC7E]'
                             : 'border-[#D2B77F]/85 focus:border-[#C6AC7E]'
@@ -407,7 +440,7 @@ export default function ContactSection() {
                         onChange={handleChange}
                         aria-invalid={Boolean(errors.email)}
                         placeholder="you@example.com"
-                        className={`w-full px-4 py-3 bg-[#292722] text-sm text-[#F5EFE5] placeholder:text-[#F5EFE5]/30 border-[1.5px] transition-colors focus:outline-none ${
+                        className={`w-full px-4 py-3 bg-[#292722] text-sm text-[#F5EFE5] placeholder:text-[#D2C5AF]/55 border-[1.5px] transition-colors focus:outline-none ${
                           errors.email
                             ? 'border-[#C6AC7E]'
                             : 'border-[#D2B77F]/85 focus:border-[#C6AC7E]'
@@ -438,7 +471,7 @@ export default function ContactSection() {
                       onChange={handleChange}
                       aria-invalid={Boolean(errors.subject)}
                       placeholder="Internship opportunity, project collaboration, or inquiry"
-                      className={`w-full px-4 py-3 bg-[#292722] text-sm text-[#F5EFE5] placeholder:text-[#F5EFE5]/30 border-[1.5px] transition-colors focus:outline-none ${
+                      className={`w-full px-4 py-3 bg-[#292722] text-sm text-[#F5EFE5] placeholder:text-[#D2C5AF]/55 border-[1.5px] transition-colors focus:outline-none ${
                         errors.subject
                           ? 'border-[#C6AC7E]'
                           : 'border-[#D2B77F]/85 focus:border-[#C6AC7E]'
@@ -468,7 +501,7 @@ export default function ContactSection() {
                       onChange={handleChange}
                       aria-invalid={Boolean(errors.message)}
                       placeholder="Share your idea, opportunity, or question..."
-                      className={`w-full px-4 py-3 bg-[#292722] text-sm text-[#F5EFE5] placeholder:text-[#F5EFE5]/30 border-[1.5px] transition-colors focus:outline-none resize-y ${
+                      className={`w-full px-4 py-3 bg-[#292722] text-sm text-[#F5EFE5] placeholder:text-[#D2C5AF]/55 border-[1.5px] transition-colors focus:outline-none resize-y ${
                         errors.message
                           ? 'border-[#C6AC7E]'
                           : 'border-[#D2B77F]/85 focus:border-[#C6AC7E]'

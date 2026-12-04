@@ -19,7 +19,10 @@ import {
 import {
   DiamondSparkle,
   EditorialReveal,
+  EditorialWatermark,
+  FolioTag,
   GoldCornerFrame,
+  OrbitalMotif,
 } from '../ui/EditorialPrimitives';
 
 const EASE = [0.22, 1, 0.36, 1];
@@ -81,12 +84,55 @@ export default function CertificationsSection({ onPreviewDocument }) {
     });
   };
 
+  const featuredArchiveThumbs = [
+    {
+      label: 'NVIDIA Deep Learning',
+      src: '/assets/certifications/nvidia/fundamentals-of-deep-learning.png',
+      subtitle: 'NVIDIA · 2026',
+    },
+    {
+      label: 'Oracle Java Badge',
+      src: '/assets/certifications/oracle/oracle-java-badge.jpg',
+      subtitle: 'Oracle · Verified Badge',
+      contain: true,
+    },
+    {
+      label: 'Google GenAI',
+      src: '/assets/certifications/google/google-genai-badge.jpg',
+      subtitle: 'Google · 2026',
+    },
+    {
+      label: 'Google ML Crash Course',
+      src: '/assets/certifications/google-ml-crash-course/classification-badge.png',
+      subtitle: 'Google for Developers · 2026',
+    },
+    {
+      label: 'Cambridge Linguaskill',
+      src: '/assets/certifications/cambridge/linguaskill-business.jpg',
+      subtitle: 'Cambridge · Business',
+    },
+  ];
+
   return (
     <section
       id="certifications"
-      className="relative bg-[#292722] text-[#F5EFE5] py-24 sm:py-32 border-y border-[#D2B77F]/85 overflow-x-clip"
+      className="relative bg-[#292722] text-[#F5EFE5] py-24 sm:py-32 border-y-[1.5px] border-[#D2B77F]/85 overflow-x-clip"
     >
-      <div className="max-w-7xl mx-auto px-5 sm:px-8 lg:px-12">
+      <div
+        aria-hidden="true"
+        className="pointer-events-none absolute inset-0 editorial-geo-dark opacity-70"
+      />
+      <OrbitalMotif
+        dark
+        className="hidden lg:block absolute -right-24 top-12 w-[380px] h-[380px] opacity-35 animate-orbit-slow"
+      />
+      <EditorialWatermark
+        text="07"
+        dark
+        className="hidden lg:block absolute top-8 left-8 text-[clamp(9rem,16vw,15rem)]"
+      />
+
+      <div className="relative z-10 max-w-7xl mx-auto px-5 sm:px-8 lg:px-12">
         {/* =================================================================
             SECTION MASTHEAD
            ================================================================= */}
@@ -105,19 +151,74 @@ export default function CertificationsSection({ onPreviewDocument }) {
                 className="gold-hairline-left flex-1"
               />
             </div>
-            <DiamondSparkle className="w-2.5 h-2.5 text-[#D2B77F] shrink-0" />
+            <div className="flex items-center gap-3 shrink-0">
+              <DiamondSparkle className="w-2.5 h-2.5 text-[#D2B77F]" />
+              <FolioTag index="07" total="10" dark />
+            </div>
           </div>
 
-          <div className="grid grid-cols-1 lg:grid-cols-12 gap-6 lg:gap-10 items-end mb-14 sm:mb-16">
+          <div className="grid grid-cols-1 lg:grid-cols-12 gap-6 lg:gap-10 items-end mb-10 sm:mb-12">
             <div className="lg:col-span-7">
               <h2 className="font-monument uppercase text-4xl sm:text-5xl lg:text-[56px] font-normal tracking-[-0.015em] leading-[1.03] text-[#F5EFE5]">
                 {CERTIFICATIONS_SECTION_META.heading}
               </h2>
             </div>
             <div className="lg:col-span-5">
-              <p className="text-sm sm:text-[15px] text-[#E8DFD1] leading-[1.82] border-l-2 border-[#C6AC7E]/70 pl-5">
+              <p className="text-base sm:text-[17px] text-[#E8DFD1] leading-[1.82] border-l-2 border-[#D2B77F]/75 pl-5">
                 {CERTIFICATIONS_SECTION_META.introduction}
               </p>
+            </div>
+          </div>
+
+          {/* Curated Floating Credential Preview Strip (Interactive Quick Lightbox) */}
+          <div className="mb-12 sm:mb-14 p-5 sm:p-6 bg-[#312820] border-[1.5px] border-[#D2B77F]/75 shadow-[0_0_14px_rgba(210,183,127,0.18)]">
+            <div className="flex flex-wrap items-center justify-between gap-2 pb-4 mb-4 border-b border-[#D2B77F]/45">
+              <span className="label-micro text-[#D2B77F]">
+                Curated Achievement Archive · Quick Visual Preview
+              </span>
+              <span className="text-xs uppercase tracking-[0.18em] text-[#D2C5AF]">
+                Click any credential to inspect full resolution
+              </span>
+            </div>
+
+            <div className="flex items-center gap-4 overflow-x-auto pb-1 lg:grid lg:grid-cols-5 lg:overflow-visible">
+              {featuredArchiveThumbs.map((thumb, tIdx) => (
+                <motion.button
+                  key={thumb.label}
+                  type="button"
+                  whileHover={{ y: -4 }}
+                  transition={{ duration: 0.28, ease: EASE }}
+                  onClick={() =>
+                    onPreviewDocument?.({
+                      type: 'gallery',
+                      title: 'Verified Credentials Showcase',
+                      subtitle: thumb.subtitle,
+                      images: featuredArchiveThumbs.map((t) => ({
+                        src: t.src,
+                        alt: t.label,
+                        caption: `${t.label} — ${t.subtitle}`,
+                      })),
+                      startIndex: tIdx,
+                    })
+                  }
+                  className="shrink-0 w-[200px] lg:w-auto text-left bg-[#49382C] p-2 border-[1.5px] border-[#D2B77F]/75 hover:border-[#D2B77F] hover:shadow-[0_0_14px_rgba(210,183,127,0.3)] transition-all duration-300 cursor-pointer group"
+                >
+                  <div className="aspect-[16/10] w-full overflow-hidden bg-[#292722]">
+                    <img
+                      src={thumb.src}
+                      alt={thumb.label}
+                      loading="lazy"
+                      className={`w-full h-full transition-transform duration-500 group-hover:scale-105 ${
+                        thumb.contain ? 'object-contain bg-[#F5EFE5] p-1' : 'object-cover object-top'
+                      }`}
+                    />
+                  </div>
+                  <p className="mt-2 px-0.5 text-xs font-semibold text-[#F5EFE5] truncate group-hover:text-[#D2B77F] transition-colors">
+                    {thumb.label}
+                  </p>
+                  <p className="px-0.5 text-[11px] text-[#D2C5AF] truncate">{thumb.subtitle}</p>
+                </motion.button>
+              ))}
             </div>
           </div>
         </EditorialReveal>
@@ -128,23 +229,8 @@ export default function CertificationsSection({ onPreviewDocument }) {
         <div className="space-y-6">
           {CERTIFICATION_GROUPS.map((group, gIdx) => {
             const isOpen = Boolean(openGroups[group.id]);
-            const openMlccBadgeLightbox = (startIndex = 0) => {
-    const badges = GOOGLE_ML_CRASH_COURSE.badges || [];
-    if (!badges.length) return;
-    onPreviewDocument?.({
-      type: 'gallery',
-      title: GOOGLE_ML_CRASH_COURSE.course,
-      subtitle: `${GOOGLE_ML_CRASH_COURSE.platform} · ${GOOGLE_ML_CRASH_COURSE.category}`,
-      images: badges.map((b) => ({
-        src: b.image,
-        alt: b.title,
-        caption: `${b.title} — ${b.earnedDate}`,
-      })),
-      startIndex,
-    });
-  };
 
-  return (
+            return (
               <EditorialReveal key={group.id} delay={gIdx * 0.05}>
                 <div className="border-[1.5px] border-[#D2B77F]/75 bg-[#312820]">
                   {/* Expandable Category Header */}
@@ -203,23 +289,7 @@ export default function CertificationsSection({ onPreviewDocument }) {
                             const isBadge = item.kind === 'badge';
                             const subtitle = `${item.issuer} · ${item.year}`;
 
-                            const openMlccBadgeLightbox = (startIndex = 0) => {
-    const badges = GOOGLE_ML_CRASH_COURSE.badges || [];
-    if (!badges.length) return;
-    onPreviewDocument?.({
-      type: 'gallery',
-      title: GOOGLE_ML_CRASH_COURSE.course,
-      subtitle: `${GOOGLE_ML_CRASH_COURSE.platform} · ${GOOGLE_ML_CRASH_COURSE.category}`,
-      images: badges.map((b) => ({
-        src: b.image,
-        alt: b.title,
-        caption: `${b.title} — ${b.earnedDate}`,
-      })),
-      startIndex,
-    });
-  };
-
-  return (
+                            return (
                               <motion.article
                                 key={item.id}
                                 whileHover={{ y: -3 }}

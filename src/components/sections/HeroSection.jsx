@@ -1,7 +1,12 @@
 import { motion } from 'framer-motion';
 import { Download, ArrowDownRight, Linkedin, Github, Code2, ArrowUpRight } from 'lucide-react';
 import { PERSONAL_INFO } from '../../data/personal';
-import { CircularSeal, DiamondSparkle, GoldCornerFrame } from '../ui/EditorialPrimitives';
+import {
+  CircularSeal,
+  DiamondSparkle,
+  GoldCornerFrame,
+  OrbitalMotif,
+} from '../ui/EditorialPrimitives';
 
 const EASE_EDITORIAL = [0.22, 1, 0.36, 1];
 
@@ -31,11 +36,16 @@ export default function HeroSection() {
       id="hero"
       className="relative min-h-screen hero-sunlight-wash text-[#171511] pt-24 sm:pt-28 pb-10 sm:pb-14 overflow-x-clip flex flex-col justify-between"
     >
-      {/* Subtle architectural paper grain */}
+      {/* Subtle architectural paper grain & geometric grid */}
+      <div
+        aria-hidden="true"
+        className="pointer-events-none absolute inset-0 editorial-geo-light opacity-45"
+      />
       <div
         aria-hidden="true"
         className="pointer-events-none absolute inset-0 editorial-grain opacity-65"
       />
+      <OrbitalMotif className="hidden lg:block absolute right-[-80px] top-16 w-[480px] h-[480px] opacity-55 animate-orbit-slow" />
 
       {/* Quiet monumental background watermark echo of reference masthead */}
       <span

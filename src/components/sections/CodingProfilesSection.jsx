@@ -5,8 +5,12 @@ import { CODING_PROFILES, CODING_SECTION_META } from '../../data/codingProfiles'
 import {
   DiamondSparkle,
   EditorialReveal,
+  EditorialWatermark,
+  FolioTag,
   GoldCornerFrame,
+  OrbitalMotif,
 } from '../ui/EditorialPrimitives';
+import { TechIcon } from '../ui/TechIcons';
 
 const EASE = [0.22, 1, 0.36, 1];
 
@@ -68,7 +72,15 @@ export default function CodingProfilesSection({ onOpenLightbox }) {
     >
       <div
         aria-hidden="true"
+        className="pointer-events-none absolute inset-0 editorial-geo-light opacity-60"
+      />
+      <div
+        aria-hidden="true"
         className="pointer-events-none absolute inset-0 editorial-grain opacity-50"
+      />
+      <EditorialWatermark
+        text="08"
+        className="hidden lg:block absolute top-10 right-10 text-[clamp(9rem,16vw,15rem)]"
       />
 
       <div className="relative z-10 max-w-7xl mx-auto px-5 sm:px-8 lg:px-12">
@@ -88,7 +100,10 @@ export default function CodingProfilesSection({ onOpenLightbox }) {
                 className="gold-hairline-left flex-1"
               />
             </div>
-            <DiamondSparkle className="w-2.5 h-2.5 text-[#B69A68] shrink-0" />
+            <div className="flex items-center gap-3 shrink-0">
+              <DiamondSparkle className="w-2.5 h-2.5 text-[#806B43]" />
+              <FolioTag index="08" total="10" />
+            </div>
           </div>
 
           <div className="grid grid-cols-1 lg:grid-cols-12 gap-6 lg:gap-10 items-end mb-14 sm:mb-16">
@@ -116,9 +131,13 @@ export default function CodingProfilesSection({ onOpenLightbox }) {
               <GoldCornerFrame
                 dark
                 cornerSize={14}
-                className="flex-1 bg-[#312820] text-[#F5EFE5] p-7 sm:p-10 lg:p-12 flex flex-col justify-between group shadow-[0_24px_65px_-28px_rgba(16,16,16,0.55)]"
+                className="relative overflow-hidden flex-1 bg-[#312820] text-[#F5EFE5] p-7 sm:p-10 lg:p-12 flex flex-col justify-between group shadow-[0_24px_65px_-28px_rgba(16,16,16,0.55)]"
               >
-                <div>
+                <OrbitalMotif
+                  dark
+                  className="hidden sm:block absolute -right-16 -bottom-16 w-[260px] h-[260px] opacity-35"
+                />
+                <div className="relative z-10">
                   <div className="flex items-center justify-between gap-3 pb-5 border-b border-[#D2B77F]/75">
                     <div className="flex items-center gap-3">
                       <span className="font-editorial text-2xl text-[#D2B77F]">
@@ -303,9 +322,17 @@ export default function CodingProfilesSection({ onOpenLightbox }) {
                   {hackerrank.achievements.map((item) => (
                     <div
                       key={item.language}
-                      className="p-5 bg-[#292722] border-[1.5px] border-[#D2B77F]/85 flex flex-col justify-between"
+                      className="p-5 bg-[#292722] border-[1.5px] border-[#D2B77F]/85 flex flex-col justify-between hover:-translate-y-0.5 transition-transform duration-300"
                     >
-                      <span className="label-micro text-[#E8DFD1]">{item.language}</span>
+                      <div className="flex items-center justify-between gap-2">
+                        <span className="label-micro text-[#E8DFD1]">{item.language}</span>
+                        <span className="w-7 h-7 flex items-center justify-center bg-[#363129] border border-[#D2B77F]/60 text-[#D2B77F]">
+                          <TechIcon
+                            name={item.language.toLowerCase().includes('sql') ? 'SQL' : 'C'}
+                            className="w-3.5 h-3.5"
+                          />
+                        </span>
+                      </div>
                       <div className="mt-3 flex items-center justify-between gap-2">
                         <span className="font-editorial text-3xl text-[#D2B77F] leading-none">
                           {item.stars} Stars
