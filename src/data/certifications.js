@@ -217,6 +217,51 @@ export const CERTIFICATION_GROUPS = [
 ];
 
 /**
+ * Dedicated Learning Credentials — Google Machine Learning Crash Course
+ * Add unlimited future module badges by placing images inside
+ * `public/assets/certifications/google-ml-crash-course/` and appending to `badges`.
+ */
+export const GOOGLE_ML_CRASH_COURSE = {
+  platform: 'Google for Developers',
+  course: 'Machine Learning Crash Course',
+  category: 'Machine Learning & AI',
+  heading: 'GOOGLE MACHINE LEARNING CRASH COURSE',
+  supportingHeading: 'LEARNING MACHINE LEARNING, ONE CONCEPT AT A TIME.',
+  recognition: 'Individual course achievement badges earned through completing course modules',
+  folderHint: 'public/assets/certifications/google-ml-crash-course/',
+  badges: [
+    {
+      id: 'mlcc-classification',
+      title: 'Machine Learning Crash Course: Classification',
+      moduleName: 'Classification Module',
+      earnedDate: 'Earned Dec 3, 2026',
+      description: 'Completed the Machine Learning Crash Course classification module.',
+      image: '/assets/certifications/google-ml-crash-course/classification-badge.png',
+      // Add actual Google Developer verification link if available
+      verificationUrl: null,
+    },
+    {
+      id: 'mlcc-logistic-regression',
+      title: 'Machine Learning Crash Course: Logistic regression',
+      moduleName: 'Logistic Regression Module',
+      earnedDate: 'Earned Dec 3, 2026',
+      description: 'Completed the Machine Learning Crash Course logistic regression module.',
+      image: '/assets/certifications/google-ml-crash-course/logistic-regression-badge.png',
+      verificationUrl: null,
+    },
+    {
+      id: 'mlcc-linear-regression',
+      title: 'Machine Learning Crash Course: Linear regression',
+      moduleName: 'Linear Regression Module',
+      earnedDate: 'Earned Dec 3, 2026',
+      description: 'Completed the Machine Learning Crash Course linear regression module.',
+      image: '/assets/certifications/google-ml-crash-course/linear-regression-badge.png',
+      verificationUrl: null,
+    },
+  ],
+};
+
+/**
  * Separate subsection: Workshops & Technical Learning
  * Kept visually and structurally distinct from professional certifications.
  */

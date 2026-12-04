@@ -13,6 +13,7 @@ import {
 import {
   CERTIFICATIONS_SECTION_META,
   CERTIFICATION_GROUPS,
+  GOOGLE_ML_CRASH_COURSE,
   WORKSHOPS,
 } from '../../data/certifications';
 import {
@@ -64,6 +65,22 @@ export default function CertificationsSection({ onPreviewDocument }) {
     });
   };
 
+  const openMlccBadgeLightbox = (startIndex = 0) => {
+    const badges = GOOGLE_ML_CRASH_COURSE.badges || [];
+    if (!badges.length) return;
+    onPreviewDocument?.({
+      type: 'gallery',
+      title: GOOGLE_ML_CRASH_COURSE.course,
+      subtitle: `${GOOGLE_ML_CRASH_COURSE.platform} · ${GOOGLE_ML_CRASH_COURSE.category}`,
+      images: badges.map((b) => ({
+        src: b.image,
+        alt: b.title,
+        caption: `${b.title} — ${b.earnedDate}`,
+      })),
+      startIndex,
+    });
+  };
+
   return (
     <section
       id="certifications"
@@ -111,7 +128,23 @@ export default function CertificationsSection({ onPreviewDocument }) {
         <div className="space-y-6">
           {CERTIFICATION_GROUPS.map((group, gIdx) => {
             const isOpen = Boolean(openGroups[group.id]);
-            return (
+            const openMlccBadgeLightbox = (startIndex = 0) => {
+    const badges = GOOGLE_ML_CRASH_COURSE.badges || [];
+    if (!badges.length) return;
+    onPreviewDocument?.({
+      type: 'gallery',
+      title: GOOGLE_ML_CRASH_COURSE.course,
+      subtitle: `${GOOGLE_ML_CRASH_COURSE.platform} · ${GOOGLE_ML_CRASH_COURSE.category}`,
+      images: badges.map((b) => ({
+        src: b.image,
+        alt: b.title,
+        caption: `${b.title} — ${b.earnedDate}`,
+      })),
+      startIndex,
+    });
+  };
+
+  return (
               <EditorialReveal key={group.id} delay={gIdx * 0.05}>
                 <div className="border-[0.75px] border-[#B69A68]/35 bg-[#191817]/75">
                   {/* Expandable Category Header */}
@@ -170,7 +203,23 @@ export default function CertificationsSection({ onPreviewDocument }) {
                             const isBadge = item.kind === 'badge';
                             const subtitle = `${item.issuer} · ${item.year}`;
 
-                            return (
+                            const openMlccBadgeLightbox = (startIndex = 0) => {
+    const badges = GOOGLE_ML_CRASH_COURSE.badges || [];
+    if (!badges.length) return;
+    onPreviewDocument?.({
+      type: 'gallery',
+      title: GOOGLE_ML_CRASH_COURSE.course,
+      subtitle: `${GOOGLE_ML_CRASH_COURSE.platform} · ${GOOGLE_ML_CRASH_COURSE.category}`,
+      images: badges.map((b) => ({
+        src: b.image,
+        alt: b.title,
+        caption: `${b.title} — ${b.earnedDate}`,
+      })),
+      startIndex,
+    });
+  };
+
+  return (
                               <motion.article
                                 key={item.id}
                                 whileHover={{ y: -3 }}
@@ -286,6 +335,115 @@ export default function CertificationsSection({ onPreviewDocument }) {
                             );
                           })}
                         </div>
+
+                        {/* Dedicated Visually Distinct Subsection under AI & Machine Learning:
+                            GOOGLE MACHINE LEARNING CRASH COURSE BADGES */}
+                        {group.id === 'ai-ml' && GOOGLE_ML_CRASH_COURSE.badges.length > 0 && (
+                          <div className="px-5 sm:px-8 pb-8">
+                            <div className="mt-2 pt-8 border-t border-[#B69A68]/35 bg-[#101010] border-[0.75px] border-[#B69A68]/40 p-6 sm:p-8">
+                              <div className="flex flex-wrap items-center justify-between gap-3 pb-5 border-b border-[#B69A68]/25 mb-6">
+                                <div className="flex items-center gap-2.5">
+                                  <BadgeCheck className="w-4 h-4 text-[#C6AC7E] stroke-[1.5]" />
+                                  <span className="label-micro text-[#C6AC7E]">
+                                    {GOOGLE_ML_CRASH_COURSE.platform} · Module Achievement Badges
+                                  </span>
+                                </div>
+                                <span className="text-[10px] uppercase tracking-[0.2em] text-[#F5EFE5]/55">
+                                  {GOOGLE_ML_CRASH_COURSE.badges.length} Badges Earned
+                                </span>
+                              </div>
+
+                              <div className="mb-8 max-w-3xl">
+                                <h4 className="font-monument uppercase text-2xl sm:text-3xl font-normal text-[#F5EFE5] tracking-[0.01em] leading-snug">
+                                  {GOOGLE_ML_CRASH_COURSE.heading}
+                                </h4>
+                                <p className="mt-2 font-editorial italic text-xl sm:text-2xl text-[#C6AC7E]">
+                                  {GOOGLE_ML_CRASH_COURSE.supportingHeading}
+                                </p>
+                                <p className="mt-2.5 text-xs sm:text-sm text-[#F5EFE5]/65 leading-relaxed">
+                                  {GOOGLE_ML_CRASH_COURSE.recognition} — displayed individually as
+                                  distinct learning credentials separate from NVIDIA and Google
+                                  Generative AI certifications.
+                                </p>
+                              </div>
+
+                              <div className="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-3 gap-5">
+                                {GOOGLE_ML_CRASH_COURSE.badges.map((badge, bIdx) => (
+                                  <motion.article
+                                    key={badge.id}
+                                    whileHover={{ y: -3 }}
+                                    transition={{ duration: 0.3, ease: EASE }}
+                                    className="h-full"
+                                  >
+                                    <GoldCornerFrame
+                                      dark
+                                      cornerSize={9}
+                                      className="h-full bg-[#191817] p-4 sm:p-5 flex flex-col justify-between group/mlcc"
+                                    >
+                                      <div>
+                                        <div className="flex items-center justify-between gap-2 pb-3 border-b border-[#B69A68]/20">
+                                          <span className="text-[9.5px] uppercase tracking-[0.2em] text-[#C6AC7E]">
+                                            {badge.moduleName}
+                                          </span>
+                                          <span className="text-[9.5px] tracking-[0.14em] text-[#F5EFE5]/50">
+                                            {badge.earnedDate}
+                                          </span>
+                                        </div>
+
+                                        {/* Original Unmodified Badge Artwork Preview */}
+                                        <button
+                                          type="button"
+                                          onClick={() => openMlccBadgeLightbox(bIdx)}
+                                          className="mt-4 block w-full overflow-hidden border-[0.5px] border-[#B69A68]/35 bg-[#101010] cursor-pointer"
+                                          aria-label={`Inspect ${badge.title} in lightbox`}
+                                        >
+                                          <div className="aspect-square w-full overflow-hidden bg-[#141312] flex items-center justify-center">
+                                            <img
+                                              src={badge.image}
+                                              alt={badge.title}
+                                              loading="lazy"
+                                              className="w-full h-full object-contain transition-transform duration-700 group-hover/mlcc:scale-[1.035]"
+                                            />
+                                          </div>
+                                        </button>
+
+                                        <h5 className="mt-4 font-editorial text-xl sm:text-2xl font-light text-[#F5EFE5] leading-snug">
+                                          {badge.title}
+                                        </h5>
+                                        <p className="mt-1.5 text-xs text-[#F5EFE5]/65 leading-relaxed">
+                                          {badge.description}
+                                        </p>
+                                      </div>
+
+                                      <div className="mt-5 pt-3.5 border-t border-[#B69A68]/20 flex items-center justify-between gap-2">
+                                        <button
+                                          type="button"
+                                          onClick={() => openMlccBadgeLightbox(bIdx)}
+                                          className="inline-flex items-center gap-1.5 text-[10px] uppercase tracking-[0.2em] text-[#C6AC7E] hover:text-[#F5EFE5] transition-colors cursor-pointer"
+                                        >
+                                          <Eye className="w-3.5 h-3.5" />
+                                          <span>View Badge</span>
+                                        </button>
+
+                                        {badge.verificationUrl && (
+                                          <a
+                                            href={badge.verificationUrl}
+                                            target="_blank"
+                                            rel="noreferrer"
+                                            className="inline-flex items-center gap-1 text-[10px] uppercase tracking-[0.18em] text-[#F5EFE5]/80 hover:text-[#C6AC7E] transition-colors"
+                                          >
+                                            <span>View Achievement</span>
+                                            <ExternalLink className="w-3 h-3" />
+                                          </a>
+                                        )}
+                                      </div>
+                                    </GoldCornerFrame>
+                                  </motion.article>
+                                ))}
+                              </div>
+                            </div>
+                          </div>
+                        )}
                       </motion.div>
                     )}
                   </AnimatePresence>
