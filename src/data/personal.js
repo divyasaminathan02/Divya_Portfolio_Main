@@ -23,6 +23,10 @@ export const PERSONAL_INFO = {
       alt: 'Sri Divya Dharshini V S — Editorial Portrait',
     },
   ],
+  aboutPortrait: {
+    src: '/assets/profile/divya-about-portrait.jpg',
+    alt: 'Sri Divya Dharshini V S — Personal Portrait',
+  },
   resumeFile: '/assets/resume/Sri_Divya_Dharshini_Resume.pdf',
   resumeFileName: 'Sri_Divya_Dharshini_Resume.pdf',
   contact: {

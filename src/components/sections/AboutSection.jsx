@@ -1,28 +1,29 @@
 import { motion } from 'framer-motion';
-import { MapPin, GraduationCap, Compass } from 'lucide-react';
+import { MapPin, GraduationCap } from 'lucide-react';
 import { EDUCATION_DATA, PERSONAL_INFO } from '../../data/personal';
-import {
-  DiamondSparkle,
-  EditorialReveal,
-} from '../ui/EditorialPrimitives';
+import { DiamondSparkle, EditorialReveal } from '../ui/EditorialPrimitives';
 
 const EASE_EDITORIAL = [0.22, 1, 0.36, 1];
 
-const FOCUS_PILLARS = [
-  'Artificial Intelligence & Machine Learning',
+const FOCUS_DOMAINS = [
+  'AI / Machine Learning',
   'Generative AI',
   'Full-Stack Development',
+  'Cloud Computing',
+  'Business Analytics',
 ];
 
-export default function AboutSection({ onOpenLightbox }) {
+export default function AboutSection() {
   const { school, college } = EDUCATION_DATA;
-  // Ready for future user-provided personal photographs without altering the layout
-  const futurePersonalPhotos = PERSONAL_INFO.aboutImages || [];
+  const aboutPortrait = PERSONAL_INFO.aboutPortrait || {
+    src: '/assets/profile/divya-about-portrait.jpg',
+    alt: 'Sri Divya Dharshini V S — Personal Portrait',
+  };
 
   return (
     <section
       id="about"
-      className="relative bg-[#F5EFE5] text-[#382B29] py-24 sm:py-28 overflow-x-clip border-t border-[#C6AC7E]/70"
+      className="relative bg-[#F5EFE5] text-[#382B29] pt-16 sm:pt-20 pb-24 sm:pb-28 overflow-x-clip"
     >
       <div className="relative z-10 max-w-7xl mx-auto px-5 sm:px-8 lg:px-12">
         {/* SECTION MASTHEAD */}
@@ -44,12 +45,12 @@ export default function AboutSection({ onOpenLightbox }) {
         </EditorialReveal>
 
         {/* =================================================================
-            PART 1 — PREMIUM TEXT-FOCUSED TWO-COLUMN EDITORIAL ABOUT LAYOUT
-            (Zero images or blank containers; effortlessly extensible later)
+            PART 1 — BALANCED TWO-COLUMN EDITORIAL ABOUT LAYOUT
+            LEFT: INTRODUCTION & PERSONAL INFORMATION | RIGHT: PERSONAL PORTRAIT
            ================================================================= */}
-        <div className="grid grid-cols-1 lg:grid-cols-12 gap-10 lg:gap-14 items-start">
-          {/* LEFT 7 COLS — INTRODUCTION, BIOGRAPHY & ENGINEERING DIRECTION */}
-          <EditorialReveal className="lg:col-span-7">
+        <div className="grid grid-cols-1 lg:grid-cols-12 gap-10 lg:gap-14 items-center">
+          {/* LEFT 7 COLS — PERSONAL INTRODUCTION, INTERESTS & ENGINEERING DIRECTION */}
+          <EditorialReveal className="lg:col-span-7 order-1">
             <p className="label-micro text-[#79465A] mb-3">Biography &amp; Direction</p>
             <h2 className="font-monument uppercase text-4xl sm:text-5xl lg:text-[54px] font-normal tracking-[-0.015em] leading-[1.03] text-[#542638]">
               {PERSONAL_INFO.aboutHeading}
@@ -63,84 +64,71 @@ export default function AboutSection({ onOpenLightbox }) {
               </p>
 
               <p className="text-base sm:text-[17px] text-[#382B29] leading-[1.82]">
-                {PERSONAL_INFO.aboutParagraphs[1]}
+                {PERSONAL_INFO.aboutParagraphs[1]} Alongside full-stack web engineering and applied
+                AI, I am deeply interested in Cloud Computing and Business Analytics — understanding
+                how scalable infrastructure and data-driven insight strengthen real-world systems.
               </p>
 
               <p className="pl-5 border-l-2 border-[#C6AC7E] text-base sm:text-[17px] text-[#382B29] leading-[1.82]">
-                {PERSONAL_INFO.aboutParagraphs[2]}
+                {PERSONAL_INFO.aboutParagraphs[2]} My aspiration is to engineer thoughtful,
+                intelligent software products that bridge strong computer science fundamentals with
+                meaningful everyday impact.
               </p>
             </div>
 
             {/* Clean Focus Domain Pills */}
-            <div className="mt-8 flex flex-wrap gap-2.5">
-              {FOCUS_PILLARS.map((domain) => (
+            <div className="mt-7 flex flex-wrap gap-2.5">
+              {FOCUS_DOMAINS.map((domain) => (
                 <span
                   key={domain}
-                  className="px-4 py-2 rounded-[4px] bg-[#E9DFD0] text-[#542638] border border-[#C6AC7E] text-xs font-semibold uppercase tracking-[0.14em]"
+                  className="px-3.5 py-2 rounded-[4px] bg-[#E9DFD0] text-[#542638] border border-[#C6AC7E] text-xs font-semibold uppercase tracking-[0.13em]"
                 >
                   {domain}
                 </span>
               ))}
             </div>
-
-            {/* Optional Future Personal Photographs Hook (renders ONLY when user adds photos later) */}
-            {futurePersonalPhotos.length > 0 && (
-              <div className="mt-8 grid grid-cols-2 sm:grid-cols-3 gap-4">
-                {futurePersonalPhotos.map((img, idx) => (
-                  <button
-                    key={`${img.src}-${idx}`}
-                    type="button"
-                    onClick={() =>
-                      onOpenLightbox?.({
-                        type: 'gallery',
-                        title: PERSONAL_INFO.fullName,
-                        subtitle: 'Personal Gallery',
-                        images: futurePersonalPhotos,
-                        startIndex: idx,
-                      })
-                    }
-                    className="overflow-hidden rounded-[6px] gold-border-fine bg-[#E9DFD0] cursor-pointer"
-                  >
-                    <img
-                      src={img.src}
-                      alt={img.alt || PERSONAL_INFO.fullName}
-                      loading="lazy"
-                      className="w-full aspect-[4/3] object-cover hover:scale-[1.03] transition-transform duration-500"
-                    />
-                  </button>
-                ))}
-              </div>
-            )}
           </EditorialReveal>
 
-          {/* RIGHT 5 COLS — STRUCTURED EDITORIAL PERSPECTIVE PANEL (01 — 04) */}
-          <EditorialReveal className="lg:col-span-5" delay={0.08}>
-            <div className="bg-[#E9DFD0] gold-border-fine p-7 sm:p-9">
-              <div className="flex items-center justify-between gap-3 pb-4 border-b border-[#C6AC7E]/65">
-                <span className="label-micro text-[#663448]">Engineering Perspective</span>
-                <Compass className="w-4 h-4 text-[#79465A]" />
+          {/* RIGHT 5 COLS — UPLOADED PERSONAL PHOTOGRAPH (NATURAL RATIO, ZERO CROPPING) */}
+          <EditorialReveal className="lg:col-span-5 order-2 flex justify-center lg:justify-end" delay={0.08}>
+            <figure className="w-full max-w-[390px] rounded-[10px] bg-[#E9DFD0] p-3 border-[1.5px] border-[#C6AC7E] shadow-[0_18px_42px_-20px_rgba(64,32,46,0.22)]">
+              <div className="overflow-hidden rounded-[6px] bg-[#E3D6C4]">
+                <img
+                  src={aboutPortrait.src}
+                  alt={aboutPortrait.alt}
+                  loading="lazy"
+                  className="w-full h-auto block object-contain brightness-[1.04] contrast-[1.05]"
+                />
               </div>
-
-              <div className="divide-y divide-[#C6AC7E]/50">
-                {college.editorialBlocks.map((block) => (
-                  <div key={block.number} className="py-5 first:pt-6 last:pb-1">
-                    <div className="flex items-baseline gap-3.5">
-                      <span className="font-monument text-2xl text-[#663448] shrink-0">
-                        {block.number}
-                      </span>
-                      <div>
-                        <h3 className="label-micro text-[#542638]">{block.title}</h3>
-                        <p className="mt-1.5 text-[15px] text-[#382B29] leading-[1.72]">
-                          {block.description}
-                        </p>
-                      </div>
-                    </div>
-                  </div>
-                ))}
-              </div>
-            </div>
+              <figcaption className="pt-3.5 pb-1 px-1 flex items-center justify-between gap-2 text-xs font-semibold uppercase tracking-[0.16em]">
+                <span className="text-[#542638]">{PERSONAL_INFO.fullName}</span>
+                <span className="text-[#79465A]">CSBS · SECE</span>
+              </figcaption>
+            </figure>
           </EditorialReveal>
         </div>
+
+        {/* STRUCTURED 01–04 ENGINEERING PERSPECTIVE STRIP */}
+        <EditorialReveal delay={0.06} className="mt-14 sm:mt-16">
+          <div className="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-4 gap-5">
+            {college.editorialBlocks.map((block) => (
+              <div
+                key={block.number}
+                className="bg-[#E9DFD0] gold-border-fine p-6 flex flex-col justify-between"
+              >
+                <div>
+                  <span className="font-monument text-2xl text-[#663448] block">
+                    {block.number}
+                  </span>
+                  <h3 className="mt-2 label-micro text-[#542638]">{block.title}</h3>
+                  <p className="mt-2 text-sm sm:text-[15px] text-[#382B29] leading-[1.72]">
+                    {block.description}
+                  </p>
+                </div>
+              </div>
+            ))}
+          </div>
+        </EditorialReveal>
 
         {/* =================================================================
             PART 2 — CLEAN ACADEMIC TIMELINE & EDUCATION (NO INSTITUTIONAL IMAGES)
@@ -207,9 +195,8 @@ export default function AboutSection({ onOpenLightbox }) {
             </div>
           </EditorialReveal>
 
-          {/* Balanced Two-Tier Education Cards (Zero College Image / Zero Blank Slots) */}
+          {/* Balanced Two-Tier Education Cards (No College Image / No Blank Slots) */}
           <div className="grid grid-cols-1 lg:grid-cols-12 gap-7 items-stretch">
-            {/* Sri Eshwar College of Engineering — Dominant Deep Burgundy Card (7 cols) */}
             <EditorialReveal delay={0.07} className="lg:col-span-7 flex flex-col">
               <div className="flex-1 bg-[#542638] text-[#F5EFE5] gold-border-dark p-7 sm:p-10 flex flex-col justify-between">
                 <div>
@@ -240,7 +227,6 @@ export default function AboutSection({ onOpenLightbox }) {
                   </p>
                 </div>
 
-                {/* Integrated CGPA Record Strip */}
                 <div className="mt-8 pt-6 border-t border-[#C6AC7E]/45 flex flex-wrap items-baseline justify-between gap-4">
                   <div className="flex items-baseline gap-3">
                     <span className="font-monument text-5xl sm:text-6xl text-[#D2B77F] leading-none">
@@ -255,7 +241,6 @@ export default function AboutSection({ onOpenLightbox }) {
               </div>
             </EditorialReveal>
 
-            {/* St. Ignatius Convent Higher Secondary School — Warm Beige Card (5 cols) */}
             <EditorialReveal delay={0.11} className="lg:col-span-5 flex flex-col">
               <div className="flex-1 bg-[#E9DFD0] text-[#382B29] gold-border-fine p-7 sm:p-9 flex flex-col justify-between">
                 <div>

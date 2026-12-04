@@ -233,6 +233,15 @@
   transform: translateY(-1px);
 }
 
+/* Rich Cinematic Deep Burgundy to Dark Wine Hero Gradient */
+.hero-burgundy-canvas {
+  background-color: #40202E;
+  background-image:
+    radial-gradient(ellipse 64% 58% at 76% 26%, rgba(121, 70, 90, 0.42) 0%, rgba(84, 38, 56, 0.14) 52%, rgba(64, 32, 46, 0) 78%),
+    radial-gradient(ellipse 52% 48% at 16% 84%, rgba(198, 172, 126, 0.08) 0%, rgba(64, 32, 46, 0) 70%),
+    linear-gradient(135deg, #542638 0%, #482132 48%, #40202E 100%);
+}
+
 /* Soft Editorial Warm Beige Sunlight Wash */
 .hero-sunlight-wash {
   background-color: #E9DFD0;

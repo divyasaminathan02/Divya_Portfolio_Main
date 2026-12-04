@@ -5,8 +5,6 @@ import { NAV_SECTIONS } from '../../data/navigation';
 import { PERSONAL_INFO } from '../../data/personal';
 import { DiamondSparkle } from '../ui/EditorialPrimitives';
 
-const DARK_SECTION_IDS = new Set(['projects', 'contact']);
-
 export default function Navbar({ activeSection }) {
   const [scrolled, setScrolled] = useState(false);
   const [mobileOpen, setMobileOpen] = useState(false);
@@ -18,7 +16,7 @@ export default function Navbar({ activeSection }) {
   });
 
   useEffect(() => {
-    const onScroll = () => setScrolled(window.scrollY > 36);
+    const onScroll = () => setScrolled(window.scrollY > 28);
     onScroll();
     window.addEventListener('scroll', onScroll, { passive: true });
     return () => window.removeEventListener('scroll', onScroll);
@@ -30,8 +28,6 @@ export default function Navbar({ activeSection }) {
       document.body.style.overflow = '';
     };
   }, [mobileOpen]);
-
-  const isDarkZone = DARK_SECTION_IDS.has(activeSection);
 
   const handleNavClick = (e, id) => {
     e.preventDefault();
@@ -45,18 +41,16 @@ export default function Navbar({ activeSection }) {
   return (
     <>
       <header
-        className={`fixed top-0 inset-x-0 z-40 transition-all duration-350 ${
+        className={`fixed top-0 inset-x-0 z-40 transition-all duration-300 ${
           scrolled
-            ? isDarkZone
-              ? 'bg-[#40202E]/96 backdrop-blur-md border-b border-[#C6AC7E]/70 shadow-[0_8px_24px_-14px_rgba(40,18,28,0.45)]'
-              : 'bg-[#E9DFD0]/96 backdrop-blur-md border-b border-[#C6AC7E]/80 shadow-[0_8px_22px_-14px_rgba(64,32,46,0.14)]'
-            : 'bg-[#E9DFD0]/92 backdrop-blur-sm border-b border-[#C6AC7E]/55'
+            ? 'bg-[#40202E]/96 backdrop-blur-md border-b border-[#C6AC7E]/75 shadow-[0_10px_28px_-14px_rgba(32,14,22,0.55)]'
+            : 'bg-[#542638]/92 backdrop-blur-sm border-b border-[#C6AC7E]/45'
         }`}
       >
-        {/* Subtle champagne-gold scroll progress line */}
+        {/* Subtle champagne-gold reading progress line */}
         <motion.div
           style={{ scaleX: smoothProgress, transformOrigin: '0% 50%' }}
-          className="absolute top-0 left-0 right-0 h-[2px] bg-[#C6AC7E]"
+          className="absolute top-0 left-0 right-0 h-[2px] bg-[#D2B77F]"
         />
 
         <div className="max-w-7xl mx-auto px-5 sm:px-8 lg:px-10 h-16 sm:h-[74px] flex items-center justify-between gap-4">
@@ -66,28 +60,14 @@ export default function Navbar({ activeSection }) {
             onClick={(e) => handleNavClick(e, 'hero')}
             className="flex items-center gap-3 group shrink-0"
           >
-            <span
-              className={`w-9 h-9 rounded-[4px] flex items-center justify-center border-[1.5px] font-editorial text-base font-semibold tracking-widest transition-all duration-300 ${
-                scrolled && isDarkZone
-                  ? 'border-[#C6AC7E] text-[#F5EFE5] bg-[#542638]'
-                  : 'border-[#C6AC7E] text-[#542638] bg-[#F5EFE5] group-hover:border-[#542638]'
-              }`}
-            >
+            <span className="w-9 h-9 rounded-[4px] flex items-center justify-center border-[1.5px] border-[#C6AC7E] text-[#F5EFE5] bg-[#40202E] font-editorial text-base font-semibold tracking-widest group-hover:border-[#D2B77F] group-hover:text-[#D2B77F] transition-all duration-300">
               {PERSONAL_INFO.monogram}
             </span>
             <div className="hidden sm:block leading-none">
-              <span
-                className={`block text-[12.5px] font-semibold uppercase tracking-[0.18em] transition-colors ${
-                  scrolled && isDarkZone ? 'text-[#F5EFE5]' : 'text-[#542638]'
-                }`}
-              >
+              <span className="block text-[12.5px] font-semibold uppercase tracking-[0.18em] text-[#F5EFE5] group-hover:text-[#D2B77F] transition-colors">
                 {PERSONAL_INFO.shortName}
               </span>
-              <span
-                className={`block text-[10.5px] font-semibold tracking-[0.18em] uppercase mt-1 ${
-                  scrolled && isDarkZone ? 'text-[#D2B77F]' : 'text-[#79465A]'
-                }`}
-              >
+              <span className="block text-[10.5px] font-semibold tracking-[0.18em] uppercase mt-1 text-[#D2B77F]">
                 AI &amp; Full-Stack
               </span>
             </div>
@@ -106,12 +86,8 @@ export default function Navbar({ activeSection }) {
                   onClick={(e) => handleNavClick(e, item.id)}
                   className={`relative py-2 text-[12px] font-semibold uppercase tracking-[0.14em] whitespace-nowrap transition-colors duration-250 group ${
                     active
-                      ? scrolled && isDarkZone
-                        ? 'text-[#D2B77F]'
-                        : 'text-[#542638]'
-                      : scrolled && isDarkZone
-                        ? 'text-[#E9DFD0] hover:text-[#F5EFE5]'
-                        : 'text-[#382B29] hover:text-[#542638]'
+                      ? 'text-[#D2B77F]'
+                      : 'text-[#F5EFE5]/90 hover:text-[#D2B77F]'
                   }`}
                 >
                   {item.label}
@@ -119,14 +95,10 @@ export default function Navbar({ activeSection }) {
                     <motion.span
                       layoutId="activeNavGoldLine"
                       transition={{ type: 'spring', stiffness: 320, damping: 30 }}
-                      className="absolute left-0 right-0 -bottom-0.5 h-[2px] bg-[#C6AC7E]"
+                      className="absolute left-0 right-0 -bottom-0.5 h-[2px] bg-[#D2B77F]"
                     />
                   ) : (
-                    <span
-                      className={`absolute left-0 right-0 -bottom-0.5 h-[1.5px] scale-x-0 group-hover:scale-x-100 origin-left transition-transform duration-300 ${
-                        scrolled && isDarkZone ? 'bg-[#D2B77F]' : 'bg-[#663448]'
-                      }`}
-                    />
+                    <span className="absolute left-0 right-0 -bottom-0.5 h-[1.5px] bg-[#C6AC7E] scale-x-0 group-hover:scale-x-100 origin-left transition-transform duration-300" />
                   )}
                 </a>
               );
@@ -138,9 +110,7 @@ export default function Navbar({ activeSection }) {
             <a
               href={PERSONAL_INFO.resumeFile}
               download={PERSONAL_INFO.resumeFileName}
-              className={`hidden md:inline-flex items-center gap-1.5 px-4 py-2 text-[11px] uppercase tracking-[0.18em] ${
-                scrolled && isDarkZone ? 'btn-gold-primary' : 'btn-obsidian-primary'
-              }`}
+              className="hidden md:inline-flex items-center gap-1.5 px-4 py-2 text-[11px] uppercase tracking-[0.18em] btn-gold-primary"
             >
               <Download className="w-3.5 h-3.5" />
               <span>Resume</span>
@@ -152,9 +122,7 @@ export default function Navbar({ activeSection }) {
               rel="noreferrer"
               aria-label="Open Resume PDF in new tab"
               title="Open Resume PDF in new tab"
-              className={`hidden md:inline-flex items-center justify-center p-2 ${
-                scrolled && isDarkZone ? 'btn-outline-dark' : 'btn-outline-light'
-              }`}
+              className="hidden md:inline-flex items-center justify-center p-2 btn-outline-dark"
             >
               <ArrowUpRight className="w-3.5 h-3.5" />
             </a>
@@ -162,9 +130,7 @@ export default function Navbar({ activeSection }) {
             <button
               type="button"
               onClick={() => setMobileOpen(true)}
-              className={`xl:hidden inline-flex items-center gap-2 px-3.5 py-2 cursor-pointer ${
-                scrolled && isDarkZone ? 'btn-outline-dark' : 'btn-outline-light'
-              }`}
+              className="xl:hidden inline-flex items-center gap-2 px-3.5 py-2 btn-outline-dark cursor-pointer"
               aria-label="Open menu"
             >
               <span className="text-xs font-semibold uppercase tracking-[0.18em] hidden sm:inline">
@@ -183,10 +149,10 @@ export default function Navbar({ activeSection }) {
             initial={{ opacity: 0 }}
             animate={{ opacity: 1 }}
             exit={{ opacity: 0 }}
-            transition={{ duration: 0.3 }}
+            transition={{ duration: 0.28 }}
             className="fixed inset-0 z-50 bg-[#40202E] text-[#F5EFE5] flex flex-col"
           >
-            <div className="px-6 sm:px-10 h-16 sm:h-[74px] flex items-center justify-between border-b-[1.5px] border-[#D2B77F]/55">
+            <div className="px-6 sm:px-10 h-16 sm:h-[74px] flex items-center justify-between border-b border-[#C6AC7E]/50">
               <div className="flex items-center gap-3">
                 <DiamondSparkle className="w-3.5 h-3.5 text-[#D2B77F]" />
                 <span className="label-micro text-[#D2B77F]">Portfolio Index</span>
@@ -202,7 +168,7 @@ export default function Navbar({ activeSection }) {
             </div>
 
             <div className="flex-1 overflow-y-auto px-6 sm:px-12 py-8">
-              <div className="max-w-xl mx-auto divide-y divide-[#D2B77F]/35">
+              <div className="max-w-xl mx-auto divide-y divide-[#C6AC7E]/30">
                 {NAV_SECTIONS.map((item, idx) => {
                   const active = activeSection === item.id;
                   return (
@@ -212,41 +178,41 @@ export default function Navbar({ activeSection }) {
                       onClick={(e) => handleNavClick(e, item.id)}
                       initial={{ opacity: 0, x: -12 }}
                       animate={{ opacity: 1, x: 0 }}
-                      transition={{ delay: idx * 0.035, duration: 0.35 }}
+                      transition={{ delay: idx * 0.03, duration: 0.3 }}
                       className="flex items-baseline justify-between py-4 group"
                     >
                       <div className="flex items-baseline gap-4">
                         <span className="label-micro text-[#C6AC7E]">{item.number}</span>
                         <span
-                          className={`font-editorial text-2xl sm:text-3xl font-light transition-colors ${
-                            active ? 'text-[#C6AC7E]' : 'text-[#F5EFE5] group-hover:text-[#C6AC7E]'
+                          className={`font-editorial text-2xl sm:text-3xl font-normal transition-colors ${
+                            active ? 'text-[#D2B77F]' : 'text-[#F5EFE5] group-hover:text-[#D2B77F]'
                           }`}
                         >
                           {item.fullLabel}
                         </span>
                       </div>
-                      {active && <span className="w-8 h-[1px] bg-[#C6AC7E]" />}
+                      {active && <span className="w-8 h-[1.5px] bg-[#D2B77F]" />}
                     </motion.a>
                   );
                 })}
               </div>
             </div>
 
-            <div className="px-6 sm:px-10 py-5 border-t border-[#C6AC7E]/20 flex flex-wrap items-center justify-between gap-3 text-xs text-[#F5EFE5]/60">
+            <div className="px-6 sm:px-10 py-5 border-t border-[#C6AC7E]/30 flex flex-wrap items-center justify-between gap-3 text-xs text-[#E9DFD0]">
               <span>{PERSONAL_INFO.fullName}</span>
               <div className="flex items-center gap-4">
                 <a
                   href={PERSONAL_INFO.resumeFile}
                   target="_blank"
                   rel="noreferrer"
-                  className="text-[#C6AC7E] uppercase tracking-[0.18em] text-[10.5px] hover:text-[#F5EFE5]"
+                  className="text-[#D2B77F] uppercase tracking-[0.18em] text-[11px] hover:text-[#F5EFE5]"
                 >
                   Open Resume ↗
                 </a>
                 <a
                   href={PERSONAL_INFO.resumeFile}
                   download={PERSONAL_INFO.resumeFileName}
-                  className="text-[#F5EFE5] uppercase tracking-[0.18em] text-[10.5px] border-b border-[#C6AC7E]"
+                  className="text-[#F5EFE5] uppercase tracking-[0.18em] text-[11px] border-b border-[#C6AC7E]"
                 >
                   Download PDF
                 </a>
