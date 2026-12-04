@@ -45,21 +45,21 @@ export default function Navbar({ activeSection }) {
   return (
     <>
       <header
-        className={`fixed top-0 inset-x-0 z-40 transition-all duration-500 ${
+        className={`fixed top-0 inset-x-0 z-40 transition-all duration-400 ${
           scrolled
             ? isDarkZone
-              ? 'bg-[#101010]/92 backdrop-blur-md border-b border-[#B69A68]/30'
-              : 'bg-[#E9DFD0]/92 backdrop-blur-md border-b border-[#B69A68]/35'
-            : 'bg-transparent border-b border-transparent'
+              ? 'bg-[#101010]/96 backdrop-blur-md border-b-[1.5px] border-[#C6AC7E]/65 shadow-[0_6px_24px_-12px_rgba(0,0,0,0.75)]'
+              : 'bg-[#E9DFD0]/96 backdrop-blur-md border-b-[1.5px] border-[#A88955] shadow-[0_6px_24px_-14px_rgba(16,16,16,0.2)]'
+            : 'bg-[#E9DFD0]/80 backdrop-blur-sm border-b border-[#A88955]/45'
         }`}
       >
-        {/* Ultra-thin champagne-gold scroll progress line */}
+        {/* Crisp luminous champagne-gold scroll progress line */}
         <motion.div
           style={{ scaleX: smoothProgress, transformOrigin: '0% 50%' }}
-          className="absolute top-0 left-0 right-0 h-[1.5px] bg-gradient-to-r from-[#B69A68] via-[#C6AC7E] to-[#B69A68]"
+          className="absolute top-0 left-0 right-0 h-[2.5px] bg-gradient-to-r from-[#B69A68] via-[#C6AC7E] to-[#B69A68] shadow-[0_0_8px_rgba(198,172,126,0.55)]"
         />
 
-        <div className="max-w-7xl mx-auto px-5 sm:px-8 lg:px-12 h-16 sm:h-[72px] flex items-center justify-between gap-4">
+        <div className="max-w-7xl mx-auto px-5 sm:px-8 lg:px-10 h-16 sm:h-[74px] flex items-center justify-between gap-4">
           {/* Brand Monogram */}
           <a
             href="#hero"
@@ -67,24 +67,28 @@ export default function Navbar({ activeSection }) {
             className="flex items-center gap-3 group shrink-0"
           >
             <span
-              className={`w-8 h-8 flex items-center justify-center border-[0.75px] border-[#B69A68]/70 font-editorial text-sm tracking-widest transition-colors ${
+              className={`w-9 h-9 flex items-center justify-center border-[1.5px] font-editorial text-base font-semibold tracking-widest transition-all duration-300 group-hover:scale-105 ${
                 scrolled && isDarkZone
-                  ? 'text-[#F5EFE5] group-hover:border-[#C6AC7E]'
-                  : 'text-[#101010] group-hover:border-[#B69A68]'
+                  ? 'border-[#C6AC7E] text-[#F5EFE5] bg-[#191817] group-hover:shadow-[0_0_10px_rgba(198,172,126,0.35)]'
+                  : 'border-[#A88955] text-[#101010] bg-[#E3D6C4]/70 group-hover:border-[#101010]'
               }`}
             >
               {PERSONAL_INFO.monogram}
             </span>
             <div className="hidden sm:block leading-none">
               <span
-                className={`block label-micro transition-colors ${
+                className={`block text-xs font-semibold uppercase tracking-[0.2em] transition-colors ${
                   scrolled && isDarkZone ? 'text-[#F5EFE5]' : 'text-[#101010]'
                 }`}
               >
                 {PERSONAL_INFO.shortName}
               </span>
-              <span className="block text-[9px] tracking-[0.22em] uppercase text-[#B69A68] mt-1">
-                AI & Full-Stack
+              <span
+                className={`block text-[10px] font-semibold tracking-[0.2em] uppercase mt-1 ${
+                  scrolled && isDarkZone ? 'text-[#C6AC7E]' : 'text-[#8C6D3B]'
+                }`}
+              >
+                AI &amp; Full-Stack
               </span>
             </div>
           </a>
@@ -100,23 +104,25 @@ export default function Navbar({ activeSection }) {
                   key={item.id}
                   href={`#${item.id}`}
                   onClick={(e) => handleNavClick(e, item.id)}
-                  className={`relative py-2 text-[10px] uppercase tracking-[0.18em] whitespace-nowrap transition-colors ${
+                  className={`relative py-2 text-[11.5px] font-semibold uppercase tracking-[0.15em] whitespace-nowrap transition-all duration-250 group ${
                     active
                       ? scrolled && isDarkZone
                         ? 'text-[#C6AC7E]'
                         : 'text-[#101010]'
                       : scrolled && isDarkZone
-                        ? 'text-[#F5EFE5]/65 hover:text-[#F5EFE5]'
-                        : 'text-[#4B4035]/80 hover:text-[#101010]'
+                        ? 'text-[#E3D6C4] hover:text-[#F5EFE5]'
+                        : 'text-[#2C251F] hover:text-[#101010]'
                   }`}
                 >
                   {item.label}
-                  {active && (
+                  {active ? (
                     <motion.span
                       layoutId="activeNavGoldLine"
-                      transition={{ type: 'spring', stiffness: 320, damping: 32 }}
-                      className="absolute left-0 right-0 -bottom-0.5 h-[1px] bg-[#B69A68]"
+                      transition={{ type: 'spring', stiffness: 320, damping: 30 }}
+                      className="absolute left-0 right-0 -bottom-0.5 h-[2px] bg-[#C6AC7E] shadow-[0_0_8px_rgba(198,172,126,0.55)]"
                     />
+                  ) : (
+                    <span className="absolute left-0 right-0 -bottom-0.5 h-[1.5px] bg-[#B69A68] scale-x-0 group-hover:scale-x-100 origin-left transition-transform duration-300" />
                   )}
                 </a>
               );
@@ -128,13 +134,11 @@ export default function Navbar({ activeSection }) {
             <a
               href={PERSONAL_INFO.resumeFile}
               download={PERSONAL_INFO.resumeFileName}
-              className={`hidden md:inline-flex items-center gap-1.5 px-3.5 py-1.5 text-[10px] uppercase tracking-[0.2em] border-[0.75px] border-[#B69A68]/65 transition-all duration-300 ${
-                scrolled && isDarkZone
-                  ? 'text-[#F5EFE5] hover:bg-[#B69A68]/15 hover:border-[#C6AC7E]'
-                  : 'text-[#101010] hover:bg-[#101010] hover:text-[#F5EFE5] hover:border-[#101010]'
+              className={`hidden md:inline-flex items-center gap-1.5 px-4 py-2 text-[11px] uppercase tracking-[0.18em] ${
+                scrolled && isDarkZone ? 'btn-gold-primary' : 'btn-obsidian-primary'
               }`}
             >
-              <Download className="w-3 h-3 text-[#B69A68]" />
+              <Download className="w-3.5 h-3.5" />
               <span>Resume</span>
             </a>
 
@@ -144,10 +148,8 @@ export default function Navbar({ activeSection }) {
               rel="noreferrer"
               aria-label="Open Resume PDF in new tab"
               title="Open Resume PDF in new tab"
-              className={`hidden md:inline-flex items-center justify-center p-1.5 border-[0.75px] border-[#B69A68]/45 transition-colors ${
-                scrolled && isDarkZone
-                  ? 'text-[#C6AC7E] hover:border-[#C6AC7E]'
-                  : 'text-[#4B4035] hover:text-[#101010] hover:border-[#101010]'
+              className={`hidden md:inline-flex items-center justify-center p-2 ${
+                scrolled && isDarkZone ? 'btn-outline-dark' : 'btn-outline-light'
               }`}
             >
               <ArrowUpRight className="w-3.5 h-3.5" />
@@ -156,12 +158,14 @@ export default function Navbar({ activeSection }) {
             <button
               type="button"
               onClick={() => setMobileOpen(true)}
-              className={`xl:hidden inline-flex items-center gap-2 px-3 py-1.5 border-[0.75px] border-[#B69A68]/55 transition-colors cursor-pointer ${
-                scrolled && isDarkZone ? 'text-[#F5EFE5]' : 'text-[#101010]'
+              className={`xl:hidden inline-flex items-center gap-2 px-3.5 py-2 cursor-pointer ${
+                scrolled && isDarkZone ? 'btn-outline-dark' : 'btn-outline-light'
               }`}
               aria-label="Open menu"
             >
-              <span className="label-micro hidden sm:inline">Index</span>
+              <span className="text-xs font-semibold uppercase tracking-[0.18em] hidden sm:inline">
+                Menu
+              </span>
               <Menu className="w-4 h-4" />
             </button>
           </div>

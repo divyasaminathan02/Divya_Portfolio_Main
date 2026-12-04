@@ -29,7 +29,7 @@ function ExperienceGallery({ internship, onOpenLightbox }) {
       <GoldCornerFrame dark cornerSize={12} className="bg-[#191817] p-8 sm:p-12 text-center">
         <Images className="w-6 h-6 text-[#B69A68] mx-auto mb-3 stroke-[1.4]" />
         <p className="font-editorial text-2xl text-[#F5EFE5]">Project Visuals Ready</p>
-        <p className="mt-2 text-xs text-[#F5EFE5]/60">
+        <p className="mt-2 text-xs text-[#E3D6C4]">
           Add screenshots inside <code className="text-[#C6AC7E]">{internship.folderHint}</code> and
           register them in <code className="text-[#C6AC7E]">src/data/internships.js</code>.
         </p>
@@ -72,7 +72,7 @@ function ExperienceGallery({ internship, onOpenLightbox }) {
                 src={current.src}
                 alt={current.alt || internship.projectTitle}
                 loading="lazy"
-                className="max-h-[66vh] w-auto max-w-full object-contain border-[0.5px] border-[#B69A68]/30 select-none"
+                className="max-h-[66vh] w-auto max-w-full object-contain border-[1.5px] border-[#C6AC7E]/60 select-none"
               />
             </motion.div>
           </AnimatePresence>
@@ -88,7 +88,7 @@ function ExperienceGallery({ internship, onOpenLightbox }) {
                 startIndex: idx,
               })
             }
-            className="absolute top-4 right-4 inline-flex items-center gap-1.5 px-3 py-1.5 bg-[#101010]/88 border-[0.75px] border-[#B69A68]/55 text-[10px] uppercase tracking-[0.2em] text-[#F5EFE5] hover:border-[#C6AC7E] transition-colors cursor-pointer"
+            className="absolute top-4 right-4 inline-flex items-center gap-1.5 px-3 py-1.5 bg-[#101010]/88 border-[1.5px] border-[#B69A68]/55 text-xs uppercase tracking-[0.2em] text-[#F5EFE5] hover:border-[#C6AC7E] transition-colors cursor-pointer"
           >
             <Expand className="w-3 h-3 text-[#C6AC7E]" />
             <span>Full Screen</span>
@@ -100,7 +100,7 @@ function ExperienceGallery({ internship, onOpenLightbox }) {
                 type="button"
                 onClick={prev}
                 aria-label="Previous screenshot"
-                className="absolute left-3 sm:left-4 top-1/2 -translate-y-1/2 w-10 h-10 bg-[#101010]/85 border-[0.75px] border-[#B69A68]/50 text-[#F5EFE5] hover:border-[#C6AC7E] flex items-center justify-center cursor-pointer"
+                className="absolute left-3 sm:left-4 top-1/2 -translate-y-1/2 w-10 h-10 bg-[#101010]/85 border-[1.5px] border-[#C6AC7E]/80 text-[#F5EFE5] hover:border-[#C6AC7E] flex items-center justify-center cursor-pointer"
               >
                 <ChevronLeft className="w-4 h-4" />
               </button>
@@ -108,7 +108,7 @@ function ExperienceGallery({ internship, onOpenLightbox }) {
                 type="button"
                 onClick={next}
                 aria-label="Next screenshot"
-                className="absolute right-3 sm:right-4 top-1/2 -translate-y-1/2 w-10 h-10 bg-[#101010]/85 border-[0.75px] border-[#B69A68]/50 text-[#F5EFE5] hover:border-[#C6AC7E] flex items-center justify-center cursor-pointer"
+                className="absolute right-3 sm:right-4 top-1/2 -translate-y-1/2 w-10 h-10 bg-[#101010]/85 border-[1.5px] border-[#C6AC7E]/80 text-[#F5EFE5] hover:border-[#C6AC7E] flex items-center justify-center cursor-pointer"
               >
                 <ChevronRight className="w-4 h-4" />
               </button>
@@ -116,8 +116,8 @@ function ExperienceGallery({ internship, onOpenLightbox }) {
           )}
         </div>
 
-        <div className="px-5 py-4 bg-[#191817] border-t border-[#B69A68]/25 flex flex-wrap items-center justify-between gap-3">
-          <p className="text-xs sm:text-sm text-[#F5EFE5]/82 leading-relaxed">
+        <div className="px-5 py-4 bg-[#191817] border-t border-[#C6AC7E]/55 flex flex-wrap items-center justify-between gap-3">
+          <p className="text-xs sm:text-sm text-[#F5EFE5] leading-relaxed">
             {current.caption || current.alt}
           </p>
           <span className="label-micro text-[#C6AC7E] shrink-0">
@@ -133,10 +133,10 @@ function ExperienceGallery({ internship, onOpenLightbox }) {
               key={`${img.src}-expthumb-${i}`}
               type="button"
               onClick={() => setIdx(i)}
-              className={`relative h-16 w-28 shrink-0 overflow-hidden bg-[#191817] border-[0.75px] transition-all cursor-pointer ${
+              className={`relative h-16 w-28 shrink-0 overflow-hidden bg-[#191817] border-[1.5px] transition-all cursor-pointer ${
                 i === idx
                   ? 'border-[#C6AC7E] opacity-100'
-                  : 'border-[#B69A68]/25 opacity-55 hover:opacity-90'
+                  : 'border-[#C6AC7E]/55 opacity-55 hover:opacity-90'
               }`}
               aria-label={`View screenshot ${i + 1}`}
             >
@@ -192,12 +192,12 @@ export default function InternshipDetailModal({
         aria-label={`${internship.organization} — ${internship.role} Case Study`}
       >
         {/* Sticky Editorial Header */}
-        <div className="sticky top-0 z-40 bg-[#101010]/92 backdrop-blur-md border-b border-[#B69A68]/35">
+        <div className="sticky top-0 z-40 bg-[#101010]/92 backdrop-blur-md border-b border-[#C6AC7E]/65">
           <div className="max-w-5xl mx-auto px-5 sm:px-8 h-16 flex items-center justify-between gap-4">
             <button
               type="button"
               onClick={onClose}
-              className="inline-flex items-center gap-2.5 text-[11px] uppercase tracking-[0.22em] text-[#C6AC7E] hover:text-[#F5EFE5] transition-colors cursor-pointer"
+              className="inline-flex items-center gap-2.5 text-xs uppercase tracking-[0.22em] text-[#C6AC7E] hover:text-[#F5EFE5] transition-colors cursor-pointer"
             >
               <ArrowLeft className="w-4 h-4" />
               <span>Back to Experience</span>
@@ -216,7 +216,7 @@ export default function InternshipDetailModal({
         </div>
 
         {/* BAND 1 — WARM BEIGE HEADER */}
-        <header className="bg-[#E9DFD0] text-[#101010] border-b border-[#B69A68]/40 py-14 sm:py-20">
+        <header className="bg-[#E9DFD0] text-[#101010] border-b border-[#C6AC7E]/70 py-14 sm:py-20">
           <div className="max-w-5xl mx-auto px-5 sm:px-8">
             <motion.div
               initial={{ opacity: 0, y: 16 }}
@@ -224,32 +224,32 @@ export default function InternshipDetailModal({
               transition={{ duration: 0.55, ease: EASE }}
             >
               <div className="flex flex-wrap items-center gap-3 mb-4">
-                <span className="inline-flex items-center gap-2 px-3 py-1 bg-[#101010] text-[#C6AC7E] text-[10px] uppercase tracking-[0.22em]">
+                <span className="inline-flex items-center gap-2 px-3 py-1 bg-[#101010] text-[#C6AC7E] text-xs uppercase tracking-[0.22em]">
                   <Briefcase className="w-3 h-3" />
                   {internship.role}
                 </span>
-                <span className="label-micro text-[#4B4035]">{internship.year}</span>
+                <span className="label-micro text-[#2C251F]">{internship.year}</span>
               </div>
 
               <h1 className="font-monument uppercase text-4xl sm:text-6xl font-normal text-[#101010] leading-[1.03]">
                 {internship.organization}
               </h1>
 
-              <p className="mt-4 font-editorial italic text-2xl sm:text-3xl text-[#4B4035]">
+              <p className="mt-4 font-editorial italic text-2xl sm:text-3xl text-[#2C251F]">
                 Associated Project:{' '}
                 <span className="text-[#101010] not-italic">{internship.projectTitle}</span>
               </p>
 
-              <div className="w-24 h-[0.75px] bg-[#B69A68] my-7" />
+              <div className="w-24 h-[1.5px] bg-[#B69A68] my-7" />
 
               <div className="grid grid-cols-1 lg:grid-cols-12 gap-8">
                 <div className="lg:col-span-6">
                   <p className="label-micro text-[#B69A68] mb-2">Internship Overview</p>
-                  <p className="text-sm sm:text-base text-[#4B4035] leading-[1.82]">
+                  <p className="text-sm sm:text-base text-[#2C251F] leading-[1.82]">
                     {internship.overview}
                   </p>
                 </div>
-                <div className="lg:col-span-6 lg:border-l lg:border-[#B69A68]/35 lg:pl-8">
+                <div className="lg:col-span-6 lg:border-l lg:border-[#C6AC7E]/65 lg:pl-8">
                   <p className="label-micro text-[#B69A68] mb-2">
                     Project — {internship.projectTitle}
                   </p>
@@ -300,7 +300,7 @@ export default function InternshipDetailModal({
                     {group.items.map((tech) => (
                       <span
                         key={tech}
-                        className="px-3 py-1.5 text-xs uppercase tracking-[0.14em] text-[#F5EFE5]/88 border-[0.75px] border-[#B69A68]/40 bg-[#101010]"
+                        className="px-3 py-1.5 text-xs uppercase tracking-[0.14em] text-[#F5EFE5] border-[1.5px] border-[#C6AC7E]/70 bg-[#101010]"
                       >
                         {tech}
                       </span>
@@ -332,11 +332,11 @@ export default function InternshipDetailModal({
           )}
 
           {/* Bottom Navigation */}
-          <footer className="pt-10 border-t border-[#B69A68]/30 flex flex-col sm:flex-row items-center justify-between gap-4">
+          <footer className="pt-10 border-t border-[#C6AC7E]/60 flex flex-col sm:flex-row items-center justify-between gap-4">
             <button
               type="button"
               onClick={onClose}
-              className="w-full sm:w-auto px-7 py-3.5 bg-[#E9DFD0] text-[#101010] text-[11px] uppercase tracking-[0.22em] font-medium hover:bg-[#C6AC7E] transition-colors cursor-pointer"
+              className="w-full sm:w-auto px-7 py-3.5 text-xs uppercase tracking-[0.2em] btn-gold-primary cursor-pointer"
             >
               Back to Experience
             </button>
@@ -348,7 +348,7 @@ export default function InternshipDetailModal({
                 className="w-full sm:w-auto inline-flex items-center justify-between sm:justify-end gap-3 px-6 py-3.5 bg-[#191817] gold-border-dark text-[#F5EFE5] cursor-pointer group"
               >
                 <div className="text-left sm:text-right">
-                  <span className="block text-[9.5px] uppercase tracking-[0.2em] text-[#C6AC7E]">
+                  <span className="block text-xs uppercase tracking-[0.2em] text-[#C6AC7E]">
                     Explore Other Experience ({otherInternship.year})
                   </span>
                   <span className="font-editorial text-xl">

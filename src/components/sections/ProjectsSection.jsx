@@ -209,7 +209,7 @@ export default function ProjectsSection({ onSelectProject, isDetailOpen = false 
   return (
     <section
       id="projects"
-      className="relative bg-[#101010] text-[#F5EFE5] py-24 sm:py-32 overflow-x-clip border-y border-[#B69A68]/35"
+      className="relative bg-[#101010] text-[#F5EFE5] py-24 sm:py-32 overflow-x-clip border-y-[1.5px] border-[#C6AC7E]/70"
     >
       {/* Subtle luminous gold atmospheric glow behind the active exhibition stage */}
       <div
@@ -246,17 +246,17 @@ export default function ProjectsSection({ onSelectProject, isDetailOpen = false 
               <h2 className="font-monument uppercase text-4xl sm:text-5xl md:text-6xl font-normal tracking-[0.01em] leading-[1.02] text-[#F5EFE5]">
                 {PROJECTS_SECTION_META.heading}
               </h2>
-              <p className="mt-4 text-sm sm:text-base text-[#F5EFE5]/68 leading-[1.78] max-w-2xl">
+              <p className="mt-4 text-base sm:text-[17px] text-[#E3D6C4] leading-[1.78] max-w-2xl">
                 {PROJECTS_SECTION_META.statement}
               </p>
             </div>
 
             {/* Slide Counter & Arrow Controls */}
             <div className="flex items-center gap-5 shrink-0">
-              <div className="font-editorial text-2xl sm:text-3xl tracking-wider text-[#C6AC7E] select-none">
+              <div className="font-editorial text-2xl sm:text-3xl tracking-wider text-[#C6AC7E] select-none font-medium">
                 <span>{String(activeIndex + 1).padStart(2, '0')}</span>
-                <span className="text-[#F5EFE5]/30 text-xl mx-1.5">/</span>
-                <span className="text-[#F5EFE5]/55 text-xl">
+                <span className="text-[#E3D6C4]/50 text-xl mx-1.5">/</span>
+                <span className="text-[#E3D6C4] text-xl">
                   {String(total).padStart(2, '0')}
                 </span>
               </div>
@@ -266,7 +266,7 @@ export default function ProjectsSection({ onSelectProject, isDetailOpen = false 
                   type="button"
                   onClick={goPrev}
                   aria-label="Previous project"
-                  className="w-11 h-11 flex items-center justify-center border-[0.75px] border-[#B69A68]/50 text-[#F5EFE5] hover:border-[#C6AC7E] hover:bg-[#B69A68]/12 hover:shadow-[0_0_18px_rgba(198,172,126,0.18)] transition-all cursor-pointer"
+                  className="w-12 h-12 flex items-center justify-center btn-outline-dark cursor-pointer"
                 >
                   <ArrowLeft className="w-4 h-4" />
                 </button>
@@ -274,7 +274,7 @@ export default function ProjectsSection({ onSelectProject, isDetailOpen = false 
                   type="button"
                   onClick={goNext}
                   aria-label="Next project"
-                  className="w-11 h-11 flex items-center justify-center border-[0.75px] border-[#B69A68]/50 text-[#F5EFE5] hover:border-[#C6AC7E] hover:bg-[#B69A68]/12 hover:shadow-[0_0_18px_rgba(198,172,126,0.18)] transition-all cursor-pointer"
+                  className="w-12 h-12 flex items-center justify-center btn-outline-dark cursor-pointer"
                 >
                   <ArrowRight className="w-4 h-4" />
                 </button>
@@ -294,32 +294,32 @@ export default function ProjectsSection({ onSelectProject, isDetailOpen = false 
               key={`left-${prevProject.id}`}
               onClick={goPrev}
               initial={{ opacity: 0, x: -24, scale: 0.92 }}
-              animate={{ opacity: 0.56, x: 0, y: 18, scale: 0.93 }}
-              whileHover={{ opacity: 0.9, y: 10, scale: 0.96 }}
-              transition={{ duration: 0.5, ease: EASE_EDITORIAL }}
+              animate={{ opacity: 0.7, x: 0, y: 18, scale: 0.93 }}
+              whileHover={{ opacity: 0.98, y: 10, scale: 0.96 }}
+              transition={{ duration: 0.45, ease: EASE_EDITORIAL }}
               aria-label={`Activate previous project: ${prevProject.title}`}
-              className="hidden lg:flex lg:col-span-3 flex-col text-left bg-[#191817] border-[0.75px] border-[#B69A68]/30 hover:border-[#C6AC7E]/75 shadow-[0_24px_55px_-22px_rgba(0,0,0,0.85)] overflow-hidden group cursor-pointer"
+              className="hidden lg:flex lg:col-span-3 flex-col text-left bg-[#191817] gold-border-dark shadow-[0_24px_55px_-22px_rgba(0,0,0,0.85)] overflow-hidden group cursor-pointer"
             >
-              <div className="aspect-[16/10] w-full overflow-hidden border-b border-[#B69A68]/20">
+              <div className="aspect-[16/10] w-full overflow-hidden border-b-[1.5px] border-[#C6AC7E]/45">
                 <ProjectCoverVisual project={prevProject} compact />
               </div>
-              <div className="p-5 flex-1 flex flex-col justify-between min-h-[165px]">
+              <div className="p-5 flex-1 flex flex-col justify-between min-h-[168px]">
                 <div>
                   <div className="flex items-center justify-between gap-2">
                     <span className="label-micro text-[#C6AC7E]">{prevProject.index}</span>
-                    <span className="text-[9.5px] uppercase tracking-[0.2em] text-[#F5EFE5]/45">
+                    <span className="text-xs font-medium uppercase tracking-[0.16em] text-[#E3D6C4]">
                       Previous
                     </span>
                   </div>
-                  <h3 className="mt-2 font-editorial text-2xl font-light text-[#F5EFE5] leading-tight">
+                  <h3 className="mt-2 font-editorial text-2xl font-medium text-[#F5EFE5] leading-tight">
                     {prevProject.title}
                   </h3>
-                  <p className="mt-1 text-[10px] uppercase tracking-[0.16em] text-[#B69A68]/85 truncate">
+                  <p className="mt-1 text-xs uppercase tracking-[0.14em] text-[#C6AC7E] truncate">
                     {prevProject.category}
                   </p>
                 </div>
-                <span className="mt-4 inline-flex items-center gap-1.5 text-[10px] uppercase tracking-[0.2em] text-[#C6AC7E]">
-                  <ArrowLeft className="w-3 h-3" />
+                <span className="mt-4 inline-flex items-center gap-1.5 text-xs font-semibold uppercase tracking-[0.18em] text-[#C6AC7E]">
+                  <ArrowLeft className="w-3.5 h-3.5" />
                   <span>Bring Forward</span>
                 </span>
               </div>
@@ -386,8 +386,8 @@ export default function ProjectsSection({ onSelectProject, isDetailOpen = false 
                     {/* Editorial Body */}
                     <div className="p-6 sm:p-8">
                       <p
-                        className={`text-[10.5px] uppercase tracking-[0.2em] ${
-                          isActiveLight ? 'text-[#B69A68]' : 'text-[#C6AC7E]'
+                        className={`label-micro ${
+                          isActiveLight ? 'text-[#8C6D3B]' : 'text-[#C6AC7E]'
                         }`}
                       >
                         {activeProject.category}
@@ -395,26 +395,28 @@ export default function ProjectsSection({ onSelectProject, isDetailOpen = false 
 
                       <div className="mt-2 flex flex-wrap items-baseline justify-between gap-3">
                         <h3
-                          className={`font-monument text-3xl sm:text-4xl font-normal tracking-[0.01em] ${
-                            isActiveLight ? 'text-[#101010]' : 'text-[#F5EFE5]'
+                          className={`font-monument text-3xl sm:text-4xl font-normal tracking-[0.01em] transition-colors ${
+                            isActiveLight
+                              ? 'text-[#101010]'
+                              : 'text-[#F5EFE5] group-hover:text-[#C6AC7E]'
                           }`}
                         >
                           {activeProject.title}
                         </h3>
                         <span
-                          className={`font-editorial italic text-base ${
-                            isActiveLight ? 'text-[#4B4035]/75' : 'text-[#C6AC7E]/75'
+                          className={`font-editorial italic text-lg font-medium ${
+                            isActiveLight ? 'text-[#2C251F]' : 'text-[#C6AC7E]'
                           }`}
                         >
                           No. {activeProject.index}
                         </span>
                       </div>
 
-                      <div className="w-14 h-[0.75px] bg-[#B69A68]/70 my-4" />
+                      <div className="w-20 h-[2px] bg-[#B69A68] my-4 shadow-[0_0_8px_rgba(198,172,126,0.28)]" />
 
                       <p
-                        className={`text-sm sm:text-[15px] leading-[1.72] ${
-                          isActiveLight ? 'text-[#4B4035]' : 'text-[#F5EFE5]/76'
+                        className={`text-[15.5px] sm:text-base leading-[1.75] ${
+                          isActiveLight ? 'text-[#2C251F]' : 'text-[#E3D6C4]'
                         }`}
                       >
                         {activeProject.oneLiner}
@@ -422,28 +424,32 @@ export default function ProjectsSection({ onSelectProject, isDetailOpen = false 
 
                       {/* Special warm personal touch for Pawtopia */}
                       {isActiveWarm && activeProject.personalReflection && (
-                        <p className="mt-4 pl-3.5 border-l-[0.75px] border-[#B69A68] font-editorial italic text-base text-[#4B4035] leading-relaxed line-clamp-2">
+                        <p className="mt-4 pl-4 border-l-2 border-[#A88955] font-editorial italic text-lg text-[#2C251F] font-medium leading-relaxed line-clamp-2">
                           &ldquo;{activeProject.personalReflection}&rdquo;
                         </p>
                       )}
 
                       {/* Tech Stack Preview */}
                       {activeProject.techStack?.length > 0 && (
-                        <div className="mt-5 flex flex-wrap gap-1.5">
+                        <div className="mt-5 flex flex-wrap gap-2">
                           {activeProject.techStack.slice(0, 5).map((tech) => (
                             <span
                               key={tech}
-                              className={`px-2.5 py-1 text-[10px] uppercase tracking-[0.14em] border-[0.5px] ${
+                              className={`px-3 py-1 text-xs font-medium uppercase tracking-[0.12em] border ${
                                 isActiveLight
-                                  ? 'border-[#B69A68]/50 bg-[#E3D6C4]/75 text-[#101010]'
-                                  : 'border-[#B69A68]/35 bg-[#101010]/85 text-[#F5EFE5]/85'
+                                  ? 'border-[#A88955] bg-[#E3D6C4] text-[#101010]'
+                                  : 'border-[#C6AC7E]/55 bg-[#101010] text-[#F5EFE5]'
                               }`}
                             >
                               {tech}
                             </span>
                           ))}
                           {activeProject.techStack.length > 5 && (
-                            <span className="px-2 py-1 text-[10px] uppercase tracking-[0.14em] text-[#B69A68]">
+                            <span
+                              className={`px-2 py-1 text-xs font-semibold uppercase tracking-[0.14em] ${
+                                isActiveLight ? 'text-[#8C6D3B]' : 'text-[#C6AC7E]'
+                              }`}
+                            >
                               +{activeProject.techStack.length - 5}
                             </span>
                           )}
@@ -452,21 +458,19 @@ export default function ProjectsSection({ onSelectProject, isDetailOpen = false 
 
                       {/* Action Buttons Row */}
                       <div
-                        className={`mt-7 pt-5 border-t flex flex-wrap items-center justify-between gap-3 ${
-                          isActiveLight ? 'border-[#B69A68]/35' : 'border-[#B69A68]/25'
+                        className={`mt-7 pt-5 border-t-[1.5px] flex flex-wrap items-center justify-between gap-3 ${
+                          isActiveLight ? 'border-[#A88955]/60' : 'border-[#C6AC7E]/45'
                         }`}
                       >
                         <button
                           type="button"
                           onClick={() => onSelectProject(activeProject)}
-                          className={`inline-flex items-center gap-2.5 px-5 py-2.5 text-[10.5px] uppercase tracking-[0.22em] font-medium transition-all cursor-pointer ${
-                            isActiveLight
-                              ? 'bg-[#101010] text-[#F5EFE5] border-[0.75px] border-[#101010] hover:border-[#B69A68] hover:shadow-[0_0_20px_rgba(182,154,104,0.2)]'
-                              : 'bg-[#E9DFD0] text-[#101010] hover:bg-[#C6AC7E]'
+                          className={`inline-flex items-center gap-2.5 px-6 py-3 text-xs uppercase tracking-[0.2em] cursor-pointer ${
+                            isActiveLight ? 'btn-obsidian-primary' : 'btn-gold-primary'
                           }`}
                         >
                           <span>Explore Project</span>
-                          <ArrowUpRight className="w-3.5 h-3.5" />
+                          <ArrowUpRight className="w-4 h-4" />
                         </button>
 
                         {/* External Verified Links — rendered ONLY when configured */}
@@ -476,13 +480,11 @@ export default function ProjectsSection({ onSelectProject, isDetailOpen = false 
                               href={activeProject.githubUrl}
                               target="_blank"
                               rel="noreferrer"
-                              className={`inline-flex items-center gap-1.5 px-3.5 py-2 text-[10px] uppercase tracking-[0.2em] border-[0.75px] transition-colors ${
-                                isActiveLight
-                                  ? 'border-[#B69A68]/60 text-[#101010] hover:bg-[#101010] hover:text-[#F5EFE5]'
-                                  : 'border-[#B69A68]/50 text-[#F5EFE5] hover:border-[#C6AC7E] hover:text-[#C6AC7E]'
+                              className={`inline-flex items-center gap-2 px-4 py-2.5 text-xs uppercase tracking-[0.18em] ${
+                                isActiveLight ? 'btn-outline-light' : 'btn-outline-dark'
                               }`}
                             >
-                              <Github className="w-3.5 h-3.5" />
+                              <Github className="w-4 h-4" />
                               <span>View GitHub</span>
                             </a>
                           )}
@@ -492,10 +494,10 @@ export default function ProjectsSection({ onSelectProject, isDetailOpen = false 
                               href={activeProject.liveUrl}
                               target="_blank"
                               rel="noreferrer"
-                              className="inline-flex items-center gap-1.5 px-3.5 py-2 text-[10px] uppercase tracking-[0.2em] border-[0.75px] border-[#C6AC7E] text-[#C6AC7E] hover:bg-[#C6AC7E] hover:text-[#101010] transition-colors"
+                              className="inline-flex items-center gap-2 px-4 py-2.5 text-xs uppercase tracking-[0.18em] btn-outline-dark"
                             >
                               <span>Live Demo</span>
-                              <ExternalLink className="w-3 h-3" />
+                              <ExternalLink className="w-3.5 h-3.5" />
                             </a>
                           )}
                         </div>
@@ -512,33 +514,33 @@ export default function ProjectsSection({ onSelectProject, isDetailOpen = false 
               key={`right-${nextProject.id}`}
               onClick={goNext}
               initial={{ opacity: 0, x: 24, scale: 0.92 }}
-              animate={{ opacity: 0.56, x: 0, y: -16, scale: 0.93 }}
-              whileHover={{ opacity: 0.9, y: -24, scale: 0.96 }}
-              transition={{ duration: 0.5, ease: EASE_EDITORIAL }}
+              animate={{ opacity: 0.7, x: 0, y: -16, scale: 0.93 }}
+              whileHover={{ opacity: 0.98, y: -24, scale: 0.96 }}
+              transition={{ duration: 0.45, ease: EASE_EDITORIAL }}
               aria-label={`Activate next project: ${nextProject.title}`}
-              className="hidden lg:flex lg:col-span-3 flex-col text-left bg-[#191817] border-[0.75px] border-[#B69A68]/30 hover:border-[#C6AC7E]/75 shadow-[0_24px_55px_-22px_rgba(0,0,0,0.85)] overflow-hidden group cursor-pointer"
+              className="hidden lg:flex lg:col-span-3 flex-col text-left bg-[#191817] gold-border-dark shadow-[0_24px_55px_-22px_rgba(0,0,0,0.85)] overflow-hidden group cursor-pointer"
             >
-              <div className="aspect-[16/10] w-full overflow-hidden border-b border-[#B69A68]/20">
+              <div className="aspect-[16/10] w-full overflow-hidden border-b-[1.5px] border-[#C6AC7E]/45">
                 <ProjectCoverVisual project={nextProject} compact />
               </div>
-              <div className="p-5 flex-1 flex flex-col justify-between min-h-[165px]">
+              <div className="p-5 flex-1 flex flex-col justify-between min-h-[168px]">
                 <div>
                   <div className="flex items-center justify-between gap-2">
                     <span className="label-micro text-[#C6AC7E]">{nextProject.index}</span>
-                    <span className="text-[9.5px] uppercase tracking-[0.2em] text-[#F5EFE5]/45">
+                    <span className="text-xs font-medium uppercase tracking-[0.16em] text-[#E3D6C4]">
                       Next
                     </span>
                   </div>
-                  <h3 className="mt-2 font-editorial text-2xl font-light text-[#F5EFE5] leading-tight">
+                  <h3 className="mt-2 font-editorial text-2xl font-medium text-[#F5EFE5] leading-tight">
                     {nextProject.title}
                   </h3>
-                  <p className="mt-1 text-[10px] uppercase tracking-[0.16em] text-[#B69A68]/85 truncate">
+                  <p className="mt-1 text-xs uppercase tracking-[0.14em] text-[#C6AC7E] truncate">
                     {nextProject.category}
                   </p>
                 </div>
-                <span className="mt-4 inline-flex items-center gap-1.5 text-[10px] uppercase tracking-[0.2em] text-[#C6AC7E]">
+                <span className="mt-4 inline-flex items-center gap-1.5 text-xs font-semibold uppercase tracking-[0.18em] text-[#C6AC7E]">
                   <span>Bring Forward</span>
-                  <ArrowRight className="w-3 h-3" />
+                  <ArrowRight className="w-3.5 h-3.5" />
                 </span>
               </div>
             </motion.button>
@@ -552,17 +554,17 @@ export default function ProjectsSection({ onSelectProject, isDetailOpen = false 
                 type="button"
                 onClick={() => goTo(idx)}
                 aria-label={`Go to project ${proj.index}: ${proj.title}`}
-                className={`h-[3px] transition-all duration-300 cursor-pointer ${
+                className={`h-[4px] transition-all duration-300 cursor-pointer ${
                   idx === activeIndex
-                    ? 'w-9 bg-[#C6AC7E]'
-                    : 'w-3 bg-[#B69A68]/35 hover:bg-[#B69A68]/65'
+                    ? 'w-10 bg-[#C6AC7E] shadow-[0_0_8px_rgba(198,172,126,0.45)]'
+                    : 'w-3.5 bg-[#B69A68]/50 hover:bg-[#C6AC7E]'
                 }`}
               />
             ))}
           </div>
 
           {/* Interactive 6-Project Editorial Index Selector */}
-          <div className="mt-10 pt-6 border-t border-[#B69A68]/25 grid grid-cols-2 sm:grid-cols-3 lg:grid-cols-6 gap-2.5">
+          <div className="mt-10 pt-6 border-t-[1.5px] border-[#C6AC7E]/45 grid grid-cols-2 sm:grid-cols-3 lg:grid-cols-6 gap-3">
             {FEATURED_PROJECTS.map((proj, idx) => {
               const isActive = idx === activeIndex;
               return (
@@ -570,27 +572,29 @@ export default function ProjectsSection({ onSelectProject, isDetailOpen = false 
                   key={proj.id}
                   type="button"
                   onClick={() => goTo(idx)}
-                  className={`group text-left px-3.5 py-3 border-[0.75px] transition-all duration-300 cursor-pointer ${
+                  className={`group text-left px-4 py-3.5 border-[1.5px] transition-all duration-300 cursor-pointer ${
                     isActive
-                      ? 'border-[#C6AC7E] bg-[#191817] shadow-[0_0_22px_rgba(182,154,104,0.14)]'
-                      : 'border-[#B69A68]/20 hover:border-[#B69A68]/55 bg-transparent'
+                      ? 'border-[#C6AC7E] bg-[#191817] shadow-[0_0_14px_rgba(198,172,126,0.28)]'
+                      : 'border-[#B69A68]/45 hover:border-[#C6AC7E] bg-[#191817]/40'
                   }`}
                 >
                   <div className="flex items-center justify-between gap-1">
                     <span
-                      className={`text-[10px] tracking-[0.22em] ${
-                        isActive ? 'text-[#C6AC7E]' : 'text-[#F5EFE5]/40'
+                      className={`text-xs font-semibold tracking-[0.2em] ${
+                        isActive ? 'text-[#C6AC7E]' : 'text-[#E3D6C4]/75 group-hover:text-[#C6AC7E]'
                       }`}
                     >
                       {proj.index}
                     </span>
                     {proj.cardTheme === 'warm-personal' && (
-                      <Heart className="w-2.5 h-2.5 text-[#C6AC7E]" />
+                      <Heart className="w-3 h-3 text-[#C6AC7E]" />
                     )}
                   </div>
                   <p
-                    className={`mt-1.5 font-editorial text-lg leading-tight truncate ${
-                      isActive ? 'text-[#F5EFE5]' : 'text-[#F5EFE5]/60 group-hover:text-[#F5EFE5]'
+                    className={`mt-1.5 font-editorial text-xl leading-tight truncate ${
+                      isActive
+                        ? 'text-[#F5EFE5] font-medium'
+                        : 'text-[#E3D6C4] group-hover:text-[#F5EFE5]'
                     }`}
                   >
                     {proj.title}

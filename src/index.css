@@ -7,7 +7,9 @@
   --color-charcoal: #191817;
   --color-gold: #B69A68;
   --color-gold-antique: #C6AC7E;
-  --color-umber: #4B4035;
+  --color-gold-deep: #A88955;
+  --color-gold-ink: #8C6D3B;
+  --color-umber: #2C251F;
   --color-ivory: #F5EFE5;
 
   --font-serif: "Cormorant Garamond", "Bodoni Moda", Georgia, serif;
@@ -22,7 +24,9 @@
   --bg-charcoal: #191817;
   --gold-champagne: #B69A68;
   --gold-antique: #C6AC7E;
-  --ink-umber: #4B4035;
+  --gold-deep: #A88955;
+  --gold-ink: #8C6D3B;
+  --ink-umber: #2C251F;
   --ink-ivory: #F5EFE5;
 }
 
@@ -32,22 +36,24 @@
     color: #101010;
     font-family: var(--font-sans);
     scroll-behavior: smooth;
-    scroll-padding-top: 4.5rem;
+    scroll-padding-top: 4.75rem;
   }
 
   body {
     background-color: #E9DFD0;
     color: #101010;
+    font-size: 16px;
+    line-height: 1.65;
     overflow-x: hidden;
   }
 
   ::selection {
-    background-color: rgba(182, 154, 104, 0.28);
+    background-color: rgba(182, 154, 104, 0.34);
     color: #101010;
   }
 
   :focus-visible {
-    outline: 1.5px solid #C6AC7E;
+    outline: 2px solid #C6AC7E;
     outline-offset: 3px;
   }
 }
@@ -61,86 +67,160 @@
   font-family: "Bodoni Moda", "Cormorant Garamond", Georgia, serif;
 }
 
+/* Sharper, Larger, High-Contrast Micro Labels (12px semibold) */
 .label-micro {
   font-family: "Inter", sans-serif;
-  font-size: 0.6875rem;
-  letter-spacing: 0.24em;
+  font-size: 0.75rem;
+  letter-spacing: 0.2em;
   text-transform: uppercase;
-  font-weight: 500;
+  font-weight: 600;
 }
 
-/* Delicate Champagne-Gold Hairline Borders & Subtle Luminous Hover */
+/* Clearly Visible, Luminous Champagne-Gold Borders (1.5px) */
 .gold-border-fine {
-  border: 0.75px solid rgba(182, 154, 104, 0.42);
-  transition: border-color 420ms cubic-bezier(0.22, 1, 0.36, 1),
-    box-shadow 420ms cubic-bezier(0.22, 1, 0.36, 1),
-    transform 420ms cubic-bezier(0.22, 1, 0.36, 1);
+  border: 1.5px solid #A88955;
+  box-shadow: 0 8px 24px -18px rgba(16, 16, 16, 0.22);
+  transition: border-color 300ms cubic-bezier(0.22, 1, 0.36, 1),
+    box-shadow 300ms cubic-bezier(0.22, 1, 0.36, 1),
+    transform 300ms cubic-bezier(0.22, 1, 0.36, 1);
 }
 
 .gold-border-fine:hover {
-  border-color: rgba(198, 172, 126, 0.82);
-  box-shadow: 0 0 22px rgba(182, 154, 104, 0.14), inset 0 0 12px rgba(198, 172, 126, 0.06);
+  border-color: #8C6D3B;
+  box-shadow: 0 0 10px rgba(168, 137, 85, 0.28), 0 14px 32px -18px rgba(16, 16, 16, 0.26);
 }
 
 .gold-border-dark {
-  border: 0.75px solid rgba(182, 154, 104, 0.34);
-  transition: border-color 420ms cubic-bezier(0.22, 1, 0.36, 1),
-    box-shadow 420ms cubic-bezier(0.22, 1, 0.36, 1);
+  border: 1.5px solid rgba(198, 172, 126, 0.65);
+  box-shadow: 0 0 8px rgba(198, 172, 126, 0.14);
+  transition: border-color 300ms cubic-bezier(0.22, 1, 0.36, 1),
+    box-shadow 300ms cubic-bezier(0.22, 1, 0.36, 1),
+    transform 300ms cubic-bezier(0.22, 1, 0.36, 1);
 }
 
 .gold-border-dark:hover {
-  border-color: rgba(198, 172, 126, 0.78);
-  box-shadow: 0 0 26px rgba(198, 172, 126, 0.13), inset 0 0 14px rgba(198, 172, 126, 0.05);
+  border-color: #C6AC7E;
+  box-shadow: 0 0 14px rgba(198, 172, 126, 0.30), inset 0 0 12px rgba(198, 172, 126, 0.08);
 }
 
+/* Clearly Visible Luminous Gold Section Separators (1.5px) */
 .gold-hairline-h {
-  height: 0.75px;
+  height: 1.5px;
   background: linear-gradient(
     90deg,
-    rgba(182, 154, 104, 0.08) 0%,
-    rgba(182, 154, 104, 0.58) 50%,
-    rgba(182, 154, 104, 0.08) 100%
+    rgba(168, 137, 85, 0.22) 0%,
+    rgba(198, 172, 126, 0.92) 50%,
+    rgba(168, 137, 85, 0.22) 100%
   );
+  box-shadow: 0 0 8px rgba(198, 172, 126, 0.22);
 }
 
 .gold-hairline-left {
-  height: 0.75px;
+  height: 1.5px;
   background: linear-gradient(
     90deg,
-    rgba(182, 154, 104, 0.72) 0%,
-    rgba(182, 154, 104, 0.25) 65%,
-    rgba(182, 154, 104, 0) 100%
+    #B69A68 0%,
+    rgba(198, 172, 126, 0.72) 65%,
+    rgba(182, 154, 104, 0.12) 100%
   );
+  box-shadow: 0 0 8px rgba(198, 172, 126, 0.22);
 }
 
 .gold-hairline-v {
-  width: 0.75px;
+  width: 1.5px;
   background: linear-gradient(
     180deg,
-    rgba(182, 154, 104, 0.06) 0%,
-    rgba(182, 154, 104, 0.5) 50%,
-    rgba(182, 154, 104, 0.06) 100%
+    rgba(182, 154, 104, 0.18) 0%,
+    rgba(198, 172, 126, 0.85) 50%,
+    rgba(182, 154, 104, 0.18) 100%
   );
 }
 
-/* Soft Editorial Botanical Sunlight Wash (Inspired by Reference Hero) */
+/* High-Visibility Luxury Button Primitives */
+.btn-gold-primary {
+  background-color: #C6AC7E;
+  color: #101010;
+  border: 1.5px solid #C6AC7E;
+  font-weight: 600;
+  transition: background-color 280ms ease, border-color 280ms ease,
+    box-shadow 280ms ease, transform 280ms ease;
+}
+
+.btn-gold-primary:hover {
+  background-color: #E9DFD0;
+  border-color: #E9DFD0;
+  box-shadow: 0 0 14px rgba(198, 172, 126, 0.36);
+  transform: translateY(-2px);
+}
+
+.btn-obsidian-primary {
+  background-color: #101010;
+  color: #F5EFE5;
+  border: 1.5px solid #B69A68;
+  font-weight: 600;
+  transition: background-color 280ms ease, border-color 280ms ease,
+    box-shadow 280ms ease, transform 280ms ease;
+}
+
+.btn-obsidian-primary:hover {
+  background-color: #191817;
+  border-color: #C6AC7E;
+  box-shadow: 0 0 14px rgba(198, 172, 126, 0.32);
+  transform: translateY(-2px);
+}
+
+.btn-outline-dark {
+  background-color: rgba(25, 24, 23, 0.85);
+  color: #F5EFE5;
+  border: 1.5px solid rgba(198, 172, 126, 0.78);
+  font-weight: 500;
+  transition: background-color 280ms ease, border-color 280ms ease,
+    color 280ms ease, box-shadow 280ms ease, transform 280ms ease;
+}
+
+.btn-outline-dark:hover {
+  background-color: rgba(198, 172, 126, 0.18);
+  border-color: #C6AC7E;
+  color: #F5EFE5;
+  box-shadow: 0 0 12px rgba(198, 172, 126, 0.28);
+  transform: translateY(-2px);
+}
+
+.btn-outline-light {
+  background-color: rgba(233, 223, 208, 0.9);
+  color: #101010;
+  border: 1.5px solid #A88955;
+  font-weight: 600;
+  transition: background-color 280ms ease, border-color 280ms ease,
+    color 280ms ease, box-shadow 280ms ease, transform 280ms ease;
+}
+
+.btn-outline-light:hover {
+  background-color: #101010;
+  color: #F5EFE5;
+  border-color: #101010;
+  box-shadow: 0 0 12px rgba(168, 137, 85, 0.28);
+  transform: translateY(-2px);
+}
+
+/* Soft Editorial Botanical Sunlight Wash */
 .hero-sunlight-wash {
   background-color: #E9DFD0;
   background-image:
-    radial-gradient(ellipse 68% 58% at 78% 24%, rgba(245, 239, 229, 0.52) 0%, rgba(233, 223, 208, 0) 68%),
-    linear-gradient(122deg, rgba(75, 64, 53, 0.06) 0%, rgba(233, 223, 208, 0) 34%, rgba(75, 64, 53, 0.05) 52%, rgba(245, 239, 229, 0.24) 72%, rgba(75, 64, 53, 0.04) 100%);
+    radial-gradient(ellipse 68% 58% at 78% 24%, rgba(245, 239, 229, 0.56) 0%, rgba(233, 223, 208, 0) 68%),
+    linear-gradient(122deg, rgba(75, 64, 53, 0.05) 0%, rgba(233, 223, 208, 0) 34%, rgba(75, 64, 53, 0.04) 52%, rgba(245, 239, 229, 0.24) 72%, rgba(75, 64, 53, 0.03) 100%);
 }
 
 /* Subtle Architectural Paper Grain Overlay */
 .editorial-grain {
-  background-image: radial-gradient(rgba(75, 64, 53, 0.045) 0.5px, transparent 0.5px);
+  background-image: radial-gradient(rgba(75, 64, 53, 0.04) 0.5px, transparent 0.5px);
   background-size: 18px 18px;
 }
 
 /* Custom Understated Scrollbar */
 ::-webkit-scrollbar {
-  width: 7px;
-  height: 7px;
+  width: 8px;
+  height: 8px;
 }
 
 ::-webkit-scrollbar-track {
@@ -148,7 +228,7 @@
 }
 
 ::-webkit-scrollbar-thumb {
-  background: rgba(182, 154, 104, 0.55);
+  background: #B69A68;
 }
 
 ::-webkit-scrollbar-thumb:hover {

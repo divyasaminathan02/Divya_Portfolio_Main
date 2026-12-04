@@ -36,7 +36,7 @@ function EventPhotoGallery({ event, onOpenLightbox }) {
         <p className="font-editorial text-2xl sm:text-3xl font-light text-[#F5EFE5]">
           {event.title} — Event Gallery Ready
         </p>
-        <p className="mt-2 text-xs sm:text-sm text-[#F5EFE5]/60 max-w-md mx-auto leading-relaxed">
+        <p className="mt-2 text-xs sm:text-sm text-[#E3D6C4] max-w-md mx-auto leading-relaxed">
           Drop unlimited photographs, posters, or certificates into{' '}
           <code className="text-[#C6AC7E]">{event.folderHint}</code> and list them in{' '}
           <code className="text-[#C6AC7E]">src/data/hackathons.js</code>.
@@ -80,7 +80,7 @@ function EventPhotoGallery({ event, onOpenLightbox }) {
                 src={current.src}
                 alt={current.alt || event.title}
                 loading="lazy"
-                className="max-h-[68vh] w-auto max-w-full object-contain border-[0.5px] border-[#B69A68]/30 select-none"
+                className="max-h-[68vh] w-auto max-w-full object-contain border-[1.5px] border-[#C6AC7E]/60 select-none"
               />
             </motion.div>
           </AnimatePresence>
@@ -96,7 +96,7 @@ function EventPhotoGallery({ event, onOpenLightbox }) {
                 startIndex: idx,
               })
             }
-            className="absolute top-4 right-4 inline-flex items-center gap-1.5 px-3 py-1.5 bg-[#101010]/88 border-[0.75px] border-[#B69A68]/55 text-[10px] uppercase tracking-[0.2em] text-[#F5EFE5] hover:border-[#C6AC7E] transition-colors cursor-pointer"
+            className="absolute top-4 right-4 inline-flex items-center gap-1.5 px-3 py-1.5 bg-[#101010]/88 border-[1.5px] border-[#B69A68]/55 text-xs uppercase tracking-[0.2em] text-[#F5EFE5] hover:border-[#C6AC7E] transition-colors cursor-pointer"
           >
             <Expand className="w-3 h-3 text-[#C6AC7E]" />
             <span>Full Screen</span>
@@ -108,7 +108,7 @@ function EventPhotoGallery({ event, onOpenLightbox }) {
                 type="button"
                 onClick={prev}
                 aria-label="Previous photograph"
-                className="absolute left-3 sm:left-4 top-1/2 -translate-y-1/2 w-10 h-10 bg-[#101010]/85 border-[0.75px] border-[#B69A68]/50 text-[#F5EFE5] hover:border-[#C6AC7E] flex items-center justify-center cursor-pointer"
+                className="absolute left-3 sm:left-4 top-1/2 -translate-y-1/2 w-10 h-10 bg-[#101010]/85 border-[1.5px] border-[#C6AC7E]/80 text-[#F5EFE5] hover:border-[#C6AC7E] flex items-center justify-center cursor-pointer"
               >
                 <ChevronLeft className="w-4 h-4" />
               </button>
@@ -116,7 +116,7 @@ function EventPhotoGallery({ event, onOpenLightbox }) {
                 type="button"
                 onClick={next}
                 aria-label="Next photograph"
-                className="absolute right-3 sm:right-4 top-1/2 -translate-y-1/2 w-10 h-10 bg-[#101010]/85 border-[0.75px] border-[#B69A68]/50 text-[#F5EFE5] hover:border-[#C6AC7E] flex items-center justify-center cursor-pointer"
+                className="absolute right-3 sm:right-4 top-1/2 -translate-y-1/2 w-10 h-10 bg-[#101010]/85 border-[1.5px] border-[#C6AC7E]/80 text-[#F5EFE5] hover:border-[#C6AC7E] flex items-center justify-center cursor-pointer"
               >
                 <ChevronRight className="w-4 h-4" />
               </button>
@@ -124,8 +124,8 @@ function EventPhotoGallery({ event, onOpenLightbox }) {
           )}
         </div>
 
-        <div className="px-5 py-4 bg-[#191817] border-t border-[#B69A68]/25 flex flex-wrap items-center justify-between gap-3">
-          <p className="text-xs sm:text-sm text-[#F5EFE5]/82 leading-relaxed">
+        <div className="px-5 py-4 bg-[#191817] border-t border-[#C6AC7E]/55 flex flex-wrap items-center justify-between gap-3">
+          <p className="text-xs sm:text-sm text-[#F5EFE5] leading-relaxed">
             {current.caption || current.alt || event.title}
           </p>
           <span className="label-micro text-[#C6AC7E] shrink-0">
@@ -141,10 +141,10 @@ function EventPhotoGallery({ event, onOpenLightbox }) {
               key={`${img.src}-evthumb-${i}`}
               type="button"
               onClick={() => setIdx(i)}
-              className={`relative h-16 w-28 shrink-0 overflow-hidden bg-[#191817] border-[0.75px] transition-all cursor-pointer ${
+              className={`relative h-16 w-28 shrink-0 overflow-hidden bg-[#191817] border-[1.5px] transition-all cursor-pointer ${
                 i === idx
                   ? 'border-[#C6AC7E] opacity-100 shadow-[0_0_16px_rgba(198,172,126,0.22)]'
-                  : 'border-[#B69A68]/25 opacity-55 hover:opacity-90'
+                  : 'border-[#C6AC7E]/55 opacity-55 hover:opacity-90'
               }`}
               aria-label={`View image ${i + 1}`}
             >
@@ -205,12 +205,12 @@ export default function HackathonDetailModal({
         aria-label={`${event.title} — Event Archive Detail`}
       >
         {/* Sticky Top Bar */}
-        <div className="sticky top-0 z-40 bg-[#101010]/92 backdrop-blur-md border-b border-[#B69A68]/35">
+        <div className="sticky top-0 z-40 bg-[#101010]/92 backdrop-blur-md border-b border-[#C6AC7E]/65">
           <div className="max-w-5xl mx-auto px-5 sm:px-8 h-16 flex items-center justify-between gap-4">
             <button
               type="button"
               onClick={onClose}
-              className="inline-flex items-center gap-2.5 text-[11px] uppercase tracking-[0.22em] text-[#C6AC7E] hover:text-[#F5EFE5] transition-colors cursor-pointer"
+              className="inline-flex items-center gap-2.5 text-xs uppercase tracking-[0.22em] text-[#C6AC7E] hover:text-[#F5EFE5] transition-colors cursor-pointer"
             >
               <ArrowLeft className="w-4 h-4" />
               <span>Back to Achievements</span>
@@ -240,7 +240,7 @@ export default function HackathonDetailModal({
                       downloadUrl: event.certificate.src,
                     })
                   }
-                  className="inline-flex items-center gap-1.5 px-3 py-1.5 text-[10px] uppercase tracking-[0.2em] border-[0.75px] border-[#B69A68]/60 text-[#F5EFE5] hover:border-[#C6AC7E] hover:bg-[#B69A68]/12 transition-colors cursor-pointer"
+                  className="inline-flex items-center gap-1.5 px-3 py-1.5 text-xs uppercase tracking-[0.2em] border-[1.5px] border-[#B69A68]/60 text-[#F5EFE5] hover:border-[#C6AC7E] hover:bg-[#B69A68]/12 transition-colors cursor-pointer"
                 >
                   <FileCheck2 className="w-3.5 h-3.5 text-[#C6AC7E]" />
                   <span>View Certificate</span>
@@ -250,7 +250,7 @@ export default function HackathonDetailModal({
                   target="_blank"
                   rel="noreferrer"
                   aria-label="Open certificate in new tab"
-                  className="p-1.5 border-[0.75px] border-[#B69A68]/45 text-[#C6AC7E] hover:border-[#C6AC7E] transition-colors"
+                  className="p-1.5 border-[1.5px] border-[#C6AC7E]/75 text-[#C6AC7E] hover:border-[#C6AC7E] transition-colors"
                   title="Open in new tab"
                 >
                   <ExternalLink className="w-3.5 h-3.5" />
@@ -261,7 +261,7 @@ export default function HackathonDetailModal({
         </div>
 
         {/* BAND 1 — EVENT HERO (Warm Sand Beige Contrast Header) */}
-        <header className="bg-[#E9DFD0] text-[#101010] border-b border-[#B69A68]/40 py-14 sm:py-20">
+        <header className="bg-[#E9DFD0] text-[#101010] border-b border-[#C6AC7E]/70 py-14 sm:py-20">
           <div className="max-w-5xl mx-auto px-5 sm:px-8">
             <motion.div
               initial={{ opacity: 0, y: 16 }}
@@ -269,11 +269,11 @@ export default function HackathonDetailModal({
               transition={{ duration: 0.55, ease: EASE }}
             >
               <div className="flex flex-wrap items-center gap-3 mb-4">
-                <span className="inline-flex items-center gap-1.5 px-3 py-1 bg-[#101010] text-[#C6AC7E] text-[10px] uppercase tracking-[0.22em]">
+                <span className="inline-flex items-center gap-1.5 px-3 py-1 bg-[#101010] text-[#C6AC7E] text-xs uppercase tracking-[0.22em]">
                   <Trophy className="w-3 h-3" />
                   {event.recognition}
                 </span>
-                <span className="label-micro text-[#4B4035]">{event.year}</span>
+                <span className="label-micro text-[#2C251F]">{event.year}</span>
               </div>
 
               <h1 className="font-monument text-4xl sm:text-5xl lg:text-6xl font-normal text-[#101010] leading-[1.04]">
@@ -281,29 +281,29 @@ export default function HackathonDetailModal({
               </h1>
 
               {event.organizer && (
-                <p className="mt-3 text-xs sm:text-sm uppercase tracking-[0.2em] text-[#4B4035]">
+                <p className="mt-3 text-xs sm:text-sm uppercase tracking-[0.2em] text-[#2C251F]">
                   {event.organizer}
                 </p>
               )}
 
               {event.projectName && (
-                <p className="mt-4 font-editorial italic text-2xl sm:text-3xl text-[#4B4035]">
+                <p className="mt-4 font-editorial italic text-2xl sm:text-3xl text-[#2C251F]">
                   Project Presented: <span className="text-[#101010] not-italic">{event.projectName}</span>
                 </p>
               )}
 
-              <div className="w-24 h-[0.75px] bg-[#B69A68] my-7" />
+              <div className="w-24 h-[1.5px] bg-[#B69A68] my-7" />
 
-              <p className="text-base sm:text-lg text-[#4B4035] leading-[1.82] max-w-3xl">
+              <p className="text-base sm:text-lg text-[#2C251F] leading-[1.82] max-w-3xl">
                 {event.summary}
               </p>
 
               {/* Event Metadata Strip */}
-              <div className="mt-8 pt-6 border-t border-[#B69A68]/40 grid grid-cols-1 sm:grid-cols-3 gap-5">
+              <div className="mt-8 pt-6 border-t border-[#C6AC7E]/70 grid grid-cols-1 sm:grid-cols-3 gap-5">
                 <div className="flex items-center gap-3">
                   <Clock className="w-4 h-4 text-[#B69A68] shrink-0" />
                   <div>
-                    <span className="block text-[10px] uppercase tracking-[0.18em] text-[#4B4035]/70">
+                    <span className="block text-xs uppercase tracking-[0.18em] text-[#2C251F]">
                       Duration / Format
                     </span>
                     <span className="text-sm font-medium text-[#101010]">
@@ -316,7 +316,7 @@ export default function HackathonDetailModal({
                 <div className="flex items-center gap-3">
                   <MapPin className="w-4 h-4 text-[#B69A68] shrink-0" />
                   <div>
-                    <span className="block text-[10px] uppercase tracking-[0.18em] text-[#4B4035]/70">
+                    <span className="block text-xs uppercase tracking-[0.18em] text-[#2C251F]">
                       Location
                     </span>
                     <span className="text-sm font-medium text-[#101010]">{event.location}</span>
@@ -327,7 +327,7 @@ export default function HackathonDetailModal({
                   <div className="flex items-center gap-3">
                     <Users className="w-4 h-4 text-[#B69A68] shrink-0" />
                     <div>
-                      <span className="block text-[10px] uppercase tracking-[0.18em] text-[#4B4035]/70">
+                      <span className="block text-xs uppercase tracking-[0.18em] text-[#2C251F]">
                         Team
                       </span>
                       <span className="text-sm font-medium text-[#101010]">{event.team}</span>
@@ -358,11 +358,11 @@ export default function HackathonDetailModal({
           {event.progressSnapshot && (
             <section>
               <GoldCornerFrame dark cornerSize={12} className="bg-[#191817] p-6 sm:p-9 space-y-7">
-                <div className="flex flex-wrap items-center justify-between gap-2 pb-4 border-b border-[#B69A68]/25">
+                <div className="flex flex-wrap items-center justify-between gap-2 pb-4 border-b border-[#C6AC7E]/55">
                   <span className="label-micro text-[#C6AC7E]">
                     Historical Dashboard Progress Snapshot
                   </span>
-                  <span className="text-[10px] uppercase tracking-[0.2em] text-[#F5EFE5]/55">
+                  <span className="text-xs uppercase tracking-[0.2em] text-[#E3D6C4]">
                     Seed · Scale · Soar
                   </span>
                 </div>
@@ -371,7 +371,7 @@ export default function HackathonDetailModal({
                   {event.progressSnapshot.phases.map((phase) => (
                     <div
                       key={phase.name}
-                      className="p-4 bg-[#101010] border-[0.75px] border-[#B69A68]/45 flex items-center justify-between"
+                      className="p-4 bg-[#101010] border-[1.5px] border-[#C6AC7E]/75 flex items-center justify-between"
                     >
                       <div>
                         <p className="font-editorial text-2xl text-[#F5EFE5]">{phase.name}</p>
@@ -384,21 +384,21 @@ export default function HackathonDetailModal({
 
                 <div>
                   <div className="flex flex-wrap items-baseline justify-between gap-2 mb-2.5">
-                    <span className="label-micro text-[#F5EFE5]/75">Overall Progress to Gold</span>
+                    <span className="label-micro text-[#E3D6C4]">Overall Progress to Gold</span>
                     <span className="font-editorial text-2xl text-[#C6AC7E]">
                       {event.progressSnapshot.currentPoints}{' '}
-                      <span className="text-sm text-[#F5EFE5]/50">
+                      <span className="text-sm text-[#E3D6C4]">
                         / {event.progressSnapshot.targetPoints} points
                       </span>
                     </span>
                   </div>
-                  <div className="w-full h-2 bg-[#101010] border-[0.5px] border-[#B69A68]/40 overflow-hidden">
+                  <div className="w-full h-2 bg-[#101010] border-[1.5px] border-[#C6AC7E]/70 overflow-hidden">
                     <div
                       style={{ width: `${event.progressSnapshot.progressPercent}%` }}
                       className="h-full bg-gradient-to-r from-[#B69A68] to-[#C6AC7E]"
                     />
                   </div>
-                  <div className="mt-3 flex flex-wrap items-center justify-between gap-2 text-xs text-[#F5EFE5]/70">
+                  <div className="mt-3 flex flex-wrap items-center justify-between gap-2 text-xs text-[#E3D6C4]">
                     <span>Next milestone: {event.progressSnapshot.nextMilestone}</span>
                     <span className="text-[#C6AC7E]">
                       {event.progressSnapshot.remainingPoints} points remaining at snapshot time
@@ -408,7 +408,7 @@ export default function HackathonDetailModal({
 
                 <div className="p-4 bg-[#101010]/80 border-l-2 border-[#B69A68] flex items-start gap-3">
                   <Info className="w-4 h-4 text-[#C6AC7E] shrink-0 mt-0.5" />
-                  <p className="text-xs text-[#F5EFE5]/68 leading-relaxed">
+                  <p className="text-xs text-[#E3D6C4] leading-relaxed">
                     {event.progressSnapshot.disclaimer}
                   </p>
                 </div>
@@ -424,10 +424,10 @@ export default function HackathonDetailModal({
                 {event.highlights.map((h, i) => (
                   <div
                     key={i}
-                    className="p-5 bg-[#191817] border-[0.75px] border-[#B69A68]/35 flex items-start gap-3"
+                    className="p-5 bg-[#191817] border-[1.5px] border-[#C6AC7E]/65 flex items-start gap-3"
                   >
                     <DiamondSparkle className="w-2.5 h-2.5 text-[#C6AC7E] shrink-0 mt-1.5" />
-                    <p className="text-sm text-[#F5EFE5]/82 leading-relaxed">{h}</p>
+                    <p className="text-sm text-[#F5EFE5] leading-relaxed">{h}</p>
                   </div>
                 ))}
               </div>
@@ -435,13 +435,13 @@ export default function HackathonDetailModal({
           )}
 
           {/* Previous / Back / Next Event Navigation */}
-          <footer className="pt-10 border-t border-[#B69A68]/30 grid grid-cols-1 md:grid-cols-3 gap-4 items-stretch">
+          <footer className="pt-10 border-t border-[#C6AC7E]/60 grid grid-cols-1 md:grid-cols-3 gap-4 items-stretch">
             <button
               type="button"
               onClick={() => onSelectEvent?.(prevEvent)}
               className="text-left p-5 bg-[#191817] gold-border-dark flex flex-col justify-between cursor-pointer group"
             >
-              <span className="inline-flex items-center gap-1.5 text-[10px] uppercase tracking-[0.2em] text-[#C6AC7E]">
+              <span className="inline-flex items-center gap-1.5 text-xs uppercase tracking-[0.2em] text-[#C6AC7E]">
                 <ArrowLeft className="w-3.5 h-3.5 transition-transform group-hover:-translate-x-1" />
                 Previous ({prevEvent.index})
               </span>
@@ -454,7 +454,7 @@ export default function HackathonDetailModal({
               <button
                 type="button"
                 onClick={onClose}
-                className="w-full md:w-auto px-7 py-4 bg-[#E9DFD0] text-[#101010] text-[11px] uppercase tracking-[0.24em] font-medium hover:bg-[#C6AC7E] transition-colors cursor-pointer"
+                className="w-full md:w-auto px-7 py-4 text-xs uppercase tracking-[0.2em] btn-gold-primary cursor-pointer"
               >
                 Back to Achievements
               </button>
@@ -465,7 +465,7 @@ export default function HackathonDetailModal({
               onClick={() => onSelectEvent?.(nextEvent)}
               className="text-right p-5 bg-[#191817] gold-border-dark flex flex-col justify-between items-end cursor-pointer group"
             >
-              <span className="inline-flex items-center gap-1.5 text-[10px] uppercase tracking-[0.2em] text-[#C6AC7E]">
+              <span className="inline-flex items-center gap-1.5 text-xs uppercase tracking-[0.2em] text-[#C6AC7E]">
                 Next ({nextEvent.index})
                 <ArrowRight className="w-3.5 h-3.5 transition-transform group-hover:translate-x-1" />
               </span>

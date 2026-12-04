@@ -84,7 +84,7 @@ export default function CertificationsSection({ onPreviewDocument }) {
   return (
     <section
       id="certifications"
-      className="relative bg-[#101010] text-[#F5EFE5] py-24 sm:py-32 border-y border-[#B69A68]/35 overflow-x-clip"
+      className="relative bg-[#101010] text-[#F5EFE5] py-24 sm:py-32 border-y border-[#C6AC7E]/65 overflow-x-clip"
     >
       <div className="max-w-7xl mx-auto px-5 sm:px-8 lg:px-12">
         {/* =================================================================
@@ -115,7 +115,7 @@ export default function CertificationsSection({ onPreviewDocument }) {
               </h2>
             </div>
             <div className="lg:col-span-5">
-              <p className="text-sm sm:text-[15px] text-[#F5EFE5]/70 leading-[1.82] border-l-[0.75px] border-[#B69A68]/70 pl-5">
+              <p className="text-sm sm:text-[15px] text-[#E3D6C4] leading-[1.82] border-l-2 border-[#B69A68]/70 pl-5">
                 {CERTIFICATIONS_SECTION_META.introduction}
               </p>
             </div>
@@ -146,7 +146,7 @@ export default function CertificationsSection({ onPreviewDocument }) {
 
   return (
               <EditorialReveal key={group.id} delay={gIdx * 0.05}>
-                <div className="border-[0.75px] border-[#B69A68]/35 bg-[#191817]/75">
+                <div className="border-[1.5px] border-[#C6AC7E]/65 bg-[#191817]/75">
                   {/* Expandable Category Header */}
                   <button
                     type="button"
@@ -162,17 +162,17 @@ export default function CertificationsSection({ onPreviewDocument }) {
                         <h3 className="font-editorial text-2xl sm:text-3xl font-light text-[#F5EFE5] leading-snug">
                           {group.title}
                         </h3>
-                        <p className="mt-0.5 text-xs text-[#F5EFE5]/55 truncate">
+                        <p className="mt-0.5 text-xs text-[#E3D6C4] truncate">
                           {group.subtitle}
                         </p>
                       </div>
                     </div>
 
                     <div className="flex items-center gap-3 shrink-0">
-                      <span className="hidden sm:inline text-[10px] uppercase tracking-[0.2em] text-[#C6AC7E]/80">
+                      <span className="hidden sm:inline text-xs uppercase tracking-[0.2em] text-[#C6AC7E]/80">
                         {group.items.length} {group.items.length === 1 ? 'Credential' : 'Credentials'}
                       </span>
-                      <span className="w-8 h-8 flex items-center justify-center border-[0.75px] border-[#B69A68]/45 group-hover:border-[#C6AC7E] transition-colors">
+                      <span className="w-8 h-8 flex items-center justify-center border-[1.5px] border-[#C6AC7E]/75 group-hover:border-[#C6AC7E] transition-colors">
                         <ChevronDown
                           className={`w-4 h-4 text-[#C6AC7E] transition-transform duration-300 ${
                             isOpen ? 'rotate-180' : ''
@@ -192,7 +192,7 @@ export default function CertificationsSection({ onPreviewDocument }) {
                         transition={{ duration: 0.38, ease: EASE }}
                         className="overflow-hidden"
                       >
-                        <div className="px-5 sm:px-8 pb-8 pt-2 border-t border-[#B69A68]/20 grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-5">
+                        <div className="px-5 sm:px-8 pb-8 pt-2 border-t border-[#C6AC7E]/50 grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-5">
                           {group.items.map((item) => {
                             const hasFiles = item.files?.length > 0;
                             const firstFile = hasFiles ? item.files[0] : null;
@@ -235,8 +235,8 @@ export default function CertificationsSection({ onPreviewDocument }) {
                                 >
                                   <div>
                                     {/* Issuer & Year Strip */}
-                                    <div className="flex items-center justify-between gap-2 pb-3.5 border-b border-[#B69A68]/22">
-                                      <span className="inline-flex items-center gap-1.5 text-[10px] uppercase tracking-[0.2em] text-[#C6AC7E]">
+                                    <div className="flex items-center justify-between gap-2 pb-3.5 border-b border-[#C6AC7E]/50">
+                                      <span className="inline-flex items-center gap-1.5 text-xs uppercase tracking-[0.2em] text-[#C6AC7E]">
                                         {isBadge ? (
                                           <BadgeCheck className="w-3.5 h-3.5 stroke-[1.6]" />
                                         ) : (
@@ -244,7 +244,7 @@ export default function CertificationsSection({ onPreviewDocument }) {
                                         )}
                                         {item.issuer}
                                       </span>
-                                      <span className="text-[10px] uppercase tracking-[0.18em] text-[#F5EFE5]/55">
+                                      <span className="text-xs uppercase tracking-[0.18em] text-[#E3D6C4]">
                                         {item.year}
                                       </span>
                                     </div>
@@ -254,7 +254,7 @@ export default function CertificationsSection({ onPreviewDocument }) {
                                       <button
                                         type="button"
                                         onClick={() => openCredential(item, subtitle)}
-                                        className="mt-4 relative block w-full overflow-hidden border-[0.5px] border-[#B69A68]/35 bg-[#191817] cursor-pointer"
+                                        className="mt-4 relative block w-full overflow-hidden border-[1.5px] border-[#C6AC7E]/65 bg-[#191817] cursor-pointer"
                                         aria-label={`Preview ${item.title}`}
                                       >
                                         {isPdf ? (
@@ -280,7 +280,7 @@ export default function CertificationsSection({ onPreviewDocument }) {
                                         )}
 
                                         {item.files.length > 1 && (
-                                          <span className="absolute bottom-2 right-2 inline-flex items-center gap-1 px-2 py-0.5 bg-[#101010]/88 border-[0.5px] border-[#B69A68]/55 text-[9.5px] uppercase tracking-[0.16em] text-[#C6AC7E]">
+                                          <span className="absolute bottom-2 right-2 inline-flex items-center gap-1 px-2 py-0.5 bg-[#101010]/88 border-[1.5px] border-[#B69A68]/55 text-xs uppercase tracking-[0.16em] text-[#C6AC7E]">
                                             <Images className="w-3 h-3" />
                                             {item.files.length} Files
                                           </span>
@@ -291,7 +291,7 @@ export default function CertificationsSection({ onPreviewDocument }) {
                                     {/* Title & Credential Type Tag */}
                                     <div className="mt-4">
                                       {isBadge && (
-                                        <span className="inline-block mb-2 px-2.5 py-0.5 text-[9.5px] uppercase tracking-[0.2em] border-[0.5px] border-[#C6AC7E]/55 text-[#C6AC7E]">
+                                        <span className="inline-block mb-2 px-2.5 py-0.5 text-xs uppercase tracking-[0.2em] border-[1.5px] border-[#C6AC7E]/55 text-[#C6AC7E]">
                                           Verified Badge
                                         </span>
                                       )}
@@ -303,13 +303,13 @@ export default function CertificationsSection({ onPreviewDocument }) {
 
                                   {/* Action Footer: ONLY rendered when real file(s) exist */}
                                   {hasFiles ? (
-                                    <div className="mt-5 pt-4 border-t border-[#B69A68]/20 flex items-center justify-between gap-2">
+                                    <div className="mt-5 pt-4 border-t border-[#C6AC7E]/50 flex items-center justify-between gap-2.5">
                                       <button
                                         type="button"
                                         onClick={() => openCredential(item, subtitle)}
-                                        className="inline-flex items-center gap-2 text-[10.5px] uppercase tracking-[0.2em] text-[#C6AC7E] hover:text-[#F5EFE5] transition-colors cursor-pointer"
+                                        className="inline-flex items-center gap-2 px-4 py-2 text-xs uppercase tracking-[0.18em] btn-outline-dark cursor-pointer"
                                       >
-                                        <Eye className="w-3.5 h-3.5" />
+                                        <Eye className="w-3.5 h-3.5 text-[#C6AC7E]" />
                                         <span>{item.ctaLabel || 'View Certificate'}</span>
                                       </button>
 
@@ -318,14 +318,14 @@ export default function CertificationsSection({ onPreviewDocument }) {
                                         target="_blank"
                                         rel="noreferrer"
                                         aria-label={`Open ${item.title} in new tab`}
-                                        className="p-1.5 border-[0.5px] border-[#B69A68]/40 text-[#C6AC7E] hover:border-[#C6AC7E] transition-colors"
+                                        className="p-2 btn-outline-dark"
                                         title="Open original in new tab"
                                       >
-                                        <ExternalLink className="w-3 h-3" />
+                                        <ExternalLink className="w-3.5 h-3.5 text-[#C6AC7E]" />
                                       </a>
                                     </div>
                                   ) : (
-                                    <div className="mt-5 pt-4 border-t border-[#B69A68]/15 flex items-center justify-between text-[10px] uppercase tracking-[0.2em] text-[#F5EFE5]/40">
+                                    <div className="mt-5 pt-4 border-t border-[#C6AC7E]/45 flex items-center justify-between text-xs uppercase tracking-[0.2em] text-[#E3D6C4]">
                                       <span>Recorded Credential</span>
                                       <DiamondSparkle className="w-2 h-2 text-[#B69A68]/50" />
                                     </div>
@@ -340,15 +340,15 @@ export default function CertificationsSection({ onPreviewDocument }) {
                             GOOGLE MACHINE LEARNING CRASH COURSE BADGES */}
                         {group.id === 'ai-ml' && GOOGLE_ML_CRASH_COURSE.badges.length > 0 && (
                           <div className="px-5 sm:px-8 pb-8">
-                            <div className="mt-2 pt-8 border-t border-[#B69A68]/35 bg-[#101010] border-[0.75px] border-[#B69A68]/40 p-6 sm:p-8">
-                              <div className="flex flex-wrap items-center justify-between gap-3 pb-5 border-b border-[#B69A68]/25 mb-6">
+                            <div className="mt-2 pt-8 border-t border-[#C6AC7E]/65 bg-[#101010] border-[1.5px] border-[#C6AC7E]/70 p-6 sm:p-8">
+                              <div className="flex flex-wrap items-center justify-between gap-3 pb-5 border-b border-[#C6AC7E]/55 mb-6">
                                 <div className="flex items-center gap-2.5">
                                   <BadgeCheck className="w-4 h-4 text-[#C6AC7E] stroke-[1.5]" />
                                   <span className="label-micro text-[#C6AC7E]">
                                     {GOOGLE_ML_CRASH_COURSE.platform} · Module Achievement Badges
                                   </span>
                                 </div>
-                                <span className="text-[10px] uppercase tracking-[0.2em] text-[#F5EFE5]/55">
+                                <span className="text-xs uppercase tracking-[0.2em] text-[#E3D6C4]">
                                   {GOOGLE_ML_CRASH_COURSE.badges.length} Badges Earned
                                 </span>
                               </div>
@@ -360,7 +360,7 @@ export default function CertificationsSection({ onPreviewDocument }) {
                                 <p className="mt-2 font-editorial italic text-xl sm:text-2xl text-[#C6AC7E]">
                                   {GOOGLE_ML_CRASH_COURSE.supportingHeading}
                                 </p>
-                                <p className="mt-2.5 text-xs sm:text-sm text-[#F5EFE5]/65 leading-relaxed">
+                                <p className="mt-2.5 text-xs sm:text-sm text-[#E3D6C4] leading-relaxed">
                                   {GOOGLE_ML_CRASH_COURSE.recognition} — displayed individually as
                                   distinct learning credentials separate from NVIDIA and Google
                                   Generative AI certifications.
@@ -381,11 +381,11 @@ export default function CertificationsSection({ onPreviewDocument }) {
                                       className="h-full bg-[#191817] p-4 sm:p-5 flex flex-col justify-between group/mlcc"
                                     >
                                       <div>
-                                        <div className="flex items-center justify-between gap-2 pb-3 border-b border-[#B69A68]/20">
-                                          <span className="text-[9.5px] uppercase tracking-[0.2em] text-[#C6AC7E]">
+                                        <div className="flex items-center justify-between gap-2 pb-3 border-b border-[#C6AC7E]/50">
+                                          <span className="text-xs uppercase tracking-[0.2em] text-[#C6AC7E]">
                                             {badge.moduleName}
                                           </span>
-                                          <span className="text-[9.5px] tracking-[0.14em] text-[#F5EFE5]/50">
+                                          <span className="text-xs tracking-[0.14em] text-[#E3D6C4]">
                                             {badge.earnedDate}
                                           </span>
                                         </div>
@@ -394,7 +394,7 @@ export default function CertificationsSection({ onPreviewDocument }) {
                                         <button
                                           type="button"
                                           onClick={() => openMlccBadgeLightbox(bIdx)}
-                                          className="mt-4 block w-full overflow-hidden border-[0.5px] border-[#B69A68]/35 bg-[#101010] cursor-pointer"
+                                          className="mt-4 block w-full overflow-hidden border-[1.5px] border-[#C6AC7E]/65 bg-[#101010] cursor-pointer"
                                           aria-label={`Inspect ${badge.title} in lightbox`}
                                         >
                                           <div className="aspect-square w-full overflow-hidden bg-[#141312] flex items-center justify-center">
@@ -410,18 +410,18 @@ export default function CertificationsSection({ onPreviewDocument }) {
                                         <h5 className="mt-4 font-editorial text-xl sm:text-2xl font-light text-[#F5EFE5] leading-snug">
                                           {badge.title}
                                         </h5>
-                                        <p className="mt-1.5 text-xs text-[#F5EFE5]/65 leading-relaxed">
+                                        <p className="mt-1.5 text-xs text-[#E3D6C4] leading-relaxed">
                                           {badge.description}
                                         </p>
                                       </div>
 
-                                      <div className="mt-5 pt-3.5 border-t border-[#B69A68]/20 flex items-center justify-between gap-2">
+                                      <div className="mt-5 pt-3.5 border-t border-[#C6AC7E]/50 flex items-center justify-between gap-2">
                                         <button
                                           type="button"
                                           onClick={() => openMlccBadgeLightbox(bIdx)}
-                                          className="inline-flex items-center gap-1.5 text-[10px] uppercase tracking-[0.2em] text-[#C6AC7E] hover:text-[#F5EFE5] transition-colors cursor-pointer"
+                                          className="inline-flex items-center gap-2 px-4 py-2 text-xs uppercase tracking-[0.18em] btn-outline-dark cursor-pointer"
                                         >
-                                          <Eye className="w-3.5 h-3.5" />
+                                          <Eye className="w-3.5 h-3.5 text-[#C6AC7E]" />
                                           <span>View Badge</span>
                                         </button>
 
@@ -430,7 +430,7 @@ export default function CertificationsSection({ onPreviewDocument }) {
                                             href={badge.verificationUrl}
                                             target="_blank"
                                             rel="noreferrer"
-                                            className="inline-flex items-center gap-1 text-[10px] uppercase tracking-[0.18em] text-[#F5EFE5]/80 hover:text-[#C6AC7E] transition-colors"
+                                            className="inline-flex items-center gap-1 text-xs uppercase tracking-[0.18em] text-[#F5EFE5] hover:text-[#C6AC7E] transition-colors"
                                           >
                                             <span>View Achievement</span>
                                             <ExternalLink className="w-3 h-3" />
@@ -457,15 +457,15 @@ export default function CertificationsSection({ onPreviewDocument }) {
             PART 2 — VISUALLY DISTINCT SUBSECTION: WORKSHOPS & TECHNICAL LEARNING
            ================================================================= */}
         <EditorialReveal delay={0.08} className="mt-16 sm:mt-24">
-          <div className="bg-[#E9DFD0] text-[#101010] border-[0.75px] border-[#B69A68]/65 p-7 sm:p-10 lg:p-12">
-            <div className="flex flex-wrap items-center justify-between gap-3 pb-6 border-b border-[#B69A68]/40 mb-8">
+          <div className="bg-[#E9DFD0] text-[#101010] border-[1.5px] border-[#B69A68]/65 p-7 sm:p-10 lg:p-12">
+            <div className="flex flex-wrap items-center justify-between gap-3 pb-6 border-b border-[#C6AC7E]/70 mb-8">
               <div className="flex items-center gap-2.5">
                 <Sparkles className="w-4 h-4 text-[#B69A68] stroke-[1.5]" />
                 <span className="label-micro text-[#B69A68]">
                   Workshops &amp; Technical Learning
                 </span>
               </div>
-              <span className="text-[10px] uppercase tracking-[0.22em] text-[#4B4035]/75">
+              <span className="text-xs uppercase tracking-[0.22em] text-[#2C251F]">
                 Participation Record · Distinct from Professional Certifications
               </span>
             </div>
@@ -479,19 +479,19 @@ export default function CertificationsSection({ onPreviewDocument }) {
                   {/* Left: Workshop Details */}
                   <div className="lg:col-span-6 space-y-4">
                     <div className="flex flex-wrap items-center gap-3">
-                      <span className="px-3 py-1 bg-[#101010] text-[#C6AC7E] text-[10px] uppercase tracking-[0.2em]">
+                      <span className="px-3 py-1 bg-[#101010] text-[#C6AC7E] text-xs uppercase tracking-[0.2em]">
                         {ws.recognition}
                       </span>
-                      <span className="label-micro text-[#4B4035]">{ws.year}</span>
+                      <span className="label-micro text-[#2C251F]">{ws.year}</span>
                     </div>
 
                     <h3 className="font-monument uppercase text-3xl sm:text-4xl font-normal text-[#101010] leading-[1.08]">
                       {ws.title}
                     </h3>
 
-                    <div className="py-3.5 border-y border-[#B69A68]/35 grid grid-cols-1 sm:grid-cols-2 gap-4 text-xs">
+                    <div className="py-3.5 border-y border-[#C6AC7E]/65 grid grid-cols-1 sm:grid-cols-2 gap-4 text-xs">
                       <div>
-                        <span className="block uppercase tracking-[0.18em] text-[#4B4035]/70">
+                        <span className="block uppercase tracking-[0.18em] text-[#2C251F]">
                           Organized Under
                         </span>
                         <span className="mt-1 block font-medium text-[#101010]">
@@ -499,7 +499,7 @@ export default function CertificationsSection({ onPreviewDocument }) {
                         </span>
                       </div>
                       <div>
-                        <span className="block uppercase tracking-[0.18em] text-[#4B4035]/70">
+                        <span className="block uppercase tracking-[0.18em] text-[#2C251F]">
                           Organization
                         </span>
                         <span className="mt-1 block font-medium text-[#101010]">
@@ -508,7 +508,7 @@ export default function CertificationsSection({ onPreviewDocument }) {
                       </div>
                     </div>
 
-                    <p className="text-sm sm:text-[15px] text-[#4B4035] leading-[1.8]">
+                    <p className="text-sm sm:text-[15px] text-[#2C251F] leading-[1.8]">
                       {ws.description}
                     </p>
 
@@ -522,7 +522,7 @@ export default function CertificationsSection({ onPreviewDocument }) {
                               `${ws.organization} · ${ws.organizedUnder}`
                             )
                           }
-                          className="inline-flex items-center gap-2.5 px-5 py-3 bg-[#101010] text-[#F5EFE5] text-[10.5px] uppercase tracking-[0.22em] border-[0.75px] border-[#101010] hover:border-[#B69A68] transition-colors cursor-pointer"
+                          className="inline-flex items-center gap-2.5 px-5 py-3 text-xs uppercase tracking-[0.2em] btn-obsidian-primary cursor-pointer"
                         >
                           <Eye className="w-3.5 h-3.5 text-[#C6AC7E]" />
                           <span>View Certificate</span>
@@ -532,7 +532,7 @@ export default function CertificationsSection({ onPreviewDocument }) {
                           href={ws.files[0].src}
                           target="_blank"
                           rel="noreferrer"
-                          className="inline-flex items-center gap-2 px-4 py-3 text-[10.5px] uppercase tracking-[0.2em] text-[#101010] gold-border-fine bg-[#E3D6C4] hover:bg-[#101010] hover:text-[#F5EFE5]"
+                          className="inline-flex items-center gap-2 px-4 py-3 text-xs uppercase tracking-[0.2em] text-[#101010] gold-border-fine bg-[#E3D6C4] hover:bg-[#101010] hover:text-[#F5EFE5]"
                         >
                           <span>Open Original</span>
                           <ExternalLink className="w-3.5 h-3.5 text-[#B69A68]" />

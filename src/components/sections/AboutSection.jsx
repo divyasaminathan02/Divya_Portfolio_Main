@@ -47,7 +47,7 @@ export default function AboutSection({ onOpenLightbox }) {
   return (
     <section
       id="about"
-      className="relative bg-[#E3D6C4] text-[#101010] py-24 sm:py-32 overflow-x-clip border-t border-[#B69A68]/30"
+      className="relative bg-[#E3D6C4] text-[#101010] py-24 sm:py-32 overflow-x-clip border-t-[1.5px] border-[#A88955]"
     >
       {/* Subtle architectural paper grain */}
       <div
@@ -59,7 +59,7 @@ export default function AboutSection({ onOpenLightbox }) {
         {/* SECTION MASTHEAD STRIP */}
         <EditorialReveal>
           <div className="flex items-center gap-4 mb-12 sm:mb-16">
-            <span className="label-micro text-[#B69A68] shrink-0">
+            <span className="label-micro text-[#8C6D3B] shrink-0">
               02 — About Me &amp; Education
             </span>
             <motion.div
@@ -80,31 +80,31 @@ export default function AboutSection({ onOpenLightbox }) {
         <div className="grid grid-cols-1 lg:grid-cols-12 gap-12 lg:gap-12 items-start">
           {/* LEFT — EDITORIAL BIOGRAPHY (7 columns) */}
           <EditorialReveal className="lg:col-span-7">
-            <p className="label-micro text-[#4B4035]/80 mb-3">Biography</p>
+            <p className="label-micro text-[#8C6D3B] mb-3">Biography</p>
             <h2 className="font-monument uppercase text-4xl sm:text-5xl lg:text-[56px] font-normal tracking-[-0.015em] leading-[1.02] text-[#101010]">
               {PERSONAL_INFO.aboutHeading}
             </h2>
 
-            {/* Animated thin champagne-gold divider */}
+            {/* Animated champagne-gold divider */}
             <motion.div
               initial={{ scaleX: 0 }}
               whileInView={{ scaleX: 1 }}
               viewport={{ once: true, amount: 0.4 }}
               transition={{ duration: 0.85, delay: 0.1, ease: EASE_EDITORIAL }}
               style={{ transformOrigin: '0% 50%' }}
-              className="w-24 h-[0.75px] bg-gradient-to-r from-[#B69A68] via-[#C6AC7E] to-transparent my-7 sm:my-8"
+              className="w-28 h-[2px] bg-gradient-to-r from-[#A88955] via-[#C6AC7E] to-transparent shadow-[0_0_8px_rgba(198,172,126,0.28)] my-7 sm:my-8"
             />
 
             <div className="space-y-5 max-w-2xl">
-              <p className="font-editorial text-2xl sm:text-[27px] font-normal text-[#101010] leading-[1.42]">
+              <p className="font-editorial text-2xl sm:text-[28px] font-medium text-[#101010] leading-[1.42]">
                 {PERSONAL_INFO.aboutParagraphs[0]}
               </p>
 
-              <p className="text-[15px] sm:text-base text-[#4B4035] leading-[1.82]">
+              <p className="text-base sm:text-[17px] text-[#2C251F] leading-[1.82]">
                 {PERSONAL_INFO.aboutParagraphs[1]}
               </p>
 
-              <p className="pl-5 border-l-[0.75px] border-[#B69A68]/75 text-[15px] sm:text-base text-[#4B4035] leading-[1.82]">
+              <p className="pl-5 border-l-2 border-[#A88955] text-base sm:text-[17px] text-[#2C251F] leading-[1.82]">
                 {PERSONAL_INFO.aboutParagraphs[2]}
               </p>
             </div>
@@ -113,19 +113,19 @@ export default function AboutSection({ onOpenLightbox }) {
           {/* RIGHT — COMPACT SCHOOL EDUCATION: WHERE IT BEGAN (5 columns) */}
           <EditorialReveal className="lg:col-span-5" delay={0.12}>
             <div className="bg-[#E9DFD0] gold-border-fine p-6 sm:p-8">
-              <div className="flex items-center justify-between gap-3 pb-4 border-b border-[#B69A68]/35">
-                <span className="label-micro text-[#B69A68]">{school.eyebrow}</span>
-                <span className="text-[10px] uppercase tracking-[0.22em] text-[#4B4035]/70">
+              <div className="flex items-center justify-between gap-3 pb-4 border-b-[1.5px] border-[#A88955]/60">
+                <span className="label-micro text-[#8C6D3B]">{school.eyebrow}</span>
+                <span className="text-xs font-semibold uppercase tracking-[0.18em] text-[#2C251F]">
                   {school.label}
                 </span>
               </div>
 
-              <h3 className="mt-5 font-editorial text-2xl sm:text-[28px] font-normal uppercase tracking-[0.02em] text-[#101010] leading-[1.2]">
+              <h3 className="mt-5 font-editorial text-2xl sm:text-[28px] font-semibold uppercase tracking-[0.02em] text-[#101010] leading-[1.2]">
                 {school.institution}
               </h3>
 
               {/* Compact Academic Timeline */}
-              <div className="mt-6 relative pl-6 space-y-5 before:content-[''] before:absolute before:left-[4px] before:top-2 before:bottom-2 before:w-[0.75px] before:bg-[#B69A68]/55">
+              <div className="mt-6 relative pl-6 space-y-5 before:content-[''] before:absolute before:left-[5px] before:top-2 before:bottom-2 before:w-[1.5px] before:bg-[#A88955]">
                 {school.milestones.map((milestone, i) => (
                   <motion.div
                     key={milestone.period}
@@ -133,21 +133,21 @@ export default function AboutSection({ onOpenLightbox }) {
                     whileInView={{ opacity: 1, x: 0 }}
                     viewport={{ once: true, amount: 0.4 }}
                     transition={{ duration: 0.55, delay: 0.12 + i * 0.1, ease: EASE_EDITORIAL }}
-                    className="relative flex items-baseline justify-between gap-4 pb-4 border-b border-[#B69A68]/22 last:border-b-0 last:pb-0"
+                    className="relative flex items-baseline justify-between gap-4 pb-4 border-b border-[#A88955]/45 last:border-b-0 last:pb-0"
                   >
                     <span
                       aria-hidden="true"
-                      className="absolute -left-[24px] top-1.5 w-2.5 h-2.5 rotate-45 bg-[#E9DFD0] border-[0.75px] border-[#B69A68]"
+                      className="absolute -left-[24px] top-1.5 w-3 h-3 rotate-45 bg-[#E9DFD0] border-[1.5px] border-[#8C6D3B]"
                     />
-                    <span className="label-micro text-[#4B4035]">{milestone.period}</span>
-                    <span className="font-editorial text-3xl sm:text-[34px] font-normal text-[#101010] leading-none tracking-tight">
+                    <span className="label-micro text-[#2C251F]">{milestone.period}</span>
+                    <span className="font-editorial text-3xl sm:text-[36px] font-semibold text-[#101010] leading-none tracking-tight">
                       {milestone.score}
                     </span>
                   </motion.div>
                 ))}
               </div>
 
-              <p className="mt-5 pt-5 border-t border-[#B69A68]/30 text-xs sm:text-[13.5px] text-[#4B4035] leading-[1.75]">
+              <p className="mt-5 pt-5 border-t-[1.5px] border-[#A88955]/55 text-sm sm:text-[15px] text-[#2C251F] leading-[1.78]">
                 {school.reflection}
               </p>
 
@@ -187,14 +187,14 @@ export default function AboutSection({ onOpenLightbox }) {
             className="bg-[#101010] text-[#F5EFE5] p-7 sm:p-11 lg:p-14 shadow-[0_30px_80px_-34px_rgba(16,16,16,0.55)]"
           >
             {/* Top College Feature Header */}
-            <div className="flex flex-wrap items-center justify-between gap-4 pb-6 border-b border-[#B69A68]/30">
+            <div className="flex flex-wrap items-center justify-between gap-4 pb-6 border-b-[1.5px] border-[#C6AC7E]/45">
               <div className="flex items-center gap-3">
-                <DiamondSparkle className="w-2.5 h-2.5 text-[#C6AC7E]" />
+                <DiamondSparkle className="w-3 h-3 text-[#C6AC7E]" />
                 <span className="label-micro text-[#C6AC7E]">
                   {college.label} — {college.eyebrow}
                 </span>
               </div>
-              <span className="px-3.5 py-1 text-[10.5px] uppercase tracking-[0.24em] border-[0.75px] border-[#B69A68]/45 text-[#F5EFE5]/85">
+              <span className="px-4 py-1.5 text-xs font-semibold uppercase tracking-[0.22em] border-[1.5px] border-[#C6AC7E]/75 text-[#F5EFE5] bg-[#191817]">
                 {college.period}
               </span>
             </div>
@@ -208,40 +208,40 @@ export default function AboutSection({ onOpenLightbox }) {
                     {college.institution}
                   </h3>
 
-                  <div className="mt-3.5 flex flex-wrap items-center gap-x-4 gap-y-1.5 text-xs uppercase tracking-[0.2em] text-[#C6AC7E]">
+                  <div className="mt-3.5 flex flex-wrap items-center gap-x-4 gap-y-1.5 text-xs font-semibold uppercase tracking-[0.2em] text-[#C6AC7E]">
                     <span className="inline-flex items-center gap-1.5">
-                      <MapPin className="w-3.5 h-3.5 stroke-[1.5]" />
+                      <MapPin className="w-4 h-4 stroke-[1.7]" />
                       {college.location}
                     </span>
-                    <span aria-hidden="true" className="text-[#B69A68]/50">
+                    <span aria-hidden="true" className="text-[#C6AC7E]/60">
                       ·
                     </span>
-                    <span className="text-[#F5EFE5]/65">{college.period}</span>
+                    <span className="text-[#E3D6C4]">{college.period}</span>
                   </div>
 
-                  <p className="mt-5 font-editorial text-xl sm:text-2xl text-[#F5EFE5]/90 font-light leading-snug">
+                  <p className="mt-5 font-editorial text-2xl sm:text-[26px] text-[#F5EFE5] font-normal leading-snug">
                     {college.degree}
                   </p>
                 </div>
 
-                {/* Prominent Typographic CGPA Display (Never shown as a percentage) */}
-                <div className="my-8 py-7 border-y border-[#B69A68]/30 grid grid-cols-1 sm:grid-cols-12 gap-5 items-center">
+                {/* Prominent Typographic CGPA Display */}
+                <div className="my-8 py-7 border-y-[1.5px] border-[#C6AC7E]/45 grid grid-cols-1 sm:grid-cols-12 gap-5 items-center">
                   <div className="sm:col-span-5 flex items-baseline gap-3">
                     <span className="font-monument text-6xl sm:text-7xl lg:text-[82px] font-normal text-[#C6AC7E] leading-none tracking-[-0.02em]">
                       {college.cgpa}
                     </span>
-                    <span className="label-micro text-[#F5EFE5]/55">CGPA</span>
+                    <span className="label-micro text-[#E3D6C4]">CGPA</span>
                   </div>
 
-                  <div className="sm:col-span-7 sm:border-l sm:border-[#B69A68]/25 sm:pl-6">
+                  <div className="sm:col-span-7 sm:border-l-[1.5px] sm:border-[#C6AC7E]/45 sm:pl-6">
                     <p className="label-micro text-[#C6AC7E]">Academic Record</p>
-                    <p className="mt-2 text-sm text-[#F5EFE5]/78 leading-relaxed">
+                    <p className="mt-2 text-base text-[#F5EFE5] leading-relaxed">
                       {college.cgpaContext}.
                     </p>
                   </div>
                 </div>
 
-                <p className="text-sm sm:text-[15.5px] text-[#F5EFE5]/74 leading-[1.82] max-w-2xl">
+                <p className="text-base sm:text-[16.5px] text-[#E3D6C4] leading-[1.82] max-w-2xl">
                   {college.journeySummary}
                 </p>
               </div>
@@ -333,7 +333,7 @@ export default function AboutSection({ onOpenLightbox }) {
             </div>
           </EditorialReveal>
 
-          {/* Staggered Two-Column Asymmetric Editorial Grid (Not repetitive rounded cards) */}
+          {/* Staggered Two-Column Asymmetric Editorial Grid */}
           <div className="grid grid-cols-1 md:grid-cols-2 gap-x-12 lg:gap-x-16 gap-y-10">
             {college.editorialBlocks.map((block, idx) => {
               const isRightColumn = idx % 2 === 1;
@@ -343,20 +343,20 @@ export default function AboutSection({ onOpenLightbox }) {
                   delay={idx * 0.08}
                   className={isRightColumn ? 'md:mt-10' : ''}
                 >
-                  <div className="group pt-7 pb-6 border-t-[0.75px] border-[#B69A68]/55 hover:border-[#101010] transition-colors duration-400">
+                  <div className="group pt-7 pb-6 border-t-[1.5px] border-[#A88955] hover:border-[#101010] transition-colors duration-300">
                     <div className="flex items-start gap-5 sm:gap-7">
-                      <span className="font-editorial text-5xl sm:text-6xl font-light text-[#B69A68] group-hover:text-[#101010] transition-colors duration-400 leading-none shrink-0">
+                      <span className="font-editorial text-5xl sm:text-6xl font-medium text-[#8C6D3B] group-hover:text-[#101010] transition-colors duration-300 leading-none shrink-0">
                         {block.number}
                       </span>
 
                       <div className="pt-1">
                         <div className="flex items-center gap-2.5">
-                          <DiamondSparkle className="w-2 h-2 text-[#B69A68] shrink-0" />
-                          <h4 className="label-micro text-[#101010] tracking-[0.24em]">
+                          <DiamondSparkle className="w-2.5 h-2.5 text-[#8C6D3B] shrink-0" />
+                          <h4 className="label-micro text-[#101010] tracking-[0.22em]">
                             {block.title}
                           </h4>
                         </div>
-                        <p className="mt-3 font-editorial text-2xl sm:text-[26px] font-normal text-[#4B4035] group-hover:text-[#101010] transition-colors duration-400 leading-[1.35]">
+                        <p className="mt-3 font-editorial text-2xl sm:text-[26px] font-medium text-[#2C251F] group-hover:text-[#101010] transition-colors duration-300 leading-[1.38]">
                           {block.description}
                         </p>
                       </div>

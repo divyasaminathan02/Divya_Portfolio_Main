@@ -51,27 +51,27 @@ export default function HeroSection() {
           initial={{ opacity: 0, y: -8 }}
           animate={{ opacity: 1, y: 0 }}
           transition={{ duration: 0.7, ease: EASE_EDITORIAL }}
-          className="flex items-center justify-between gap-4 pb-3.5 relative"
+          className="flex items-center justify-between gap-4 pb-4 relative"
         >
-          <span className="label-micro text-[#4B4035] truncate">
+          <span className="label-micro text-[#2C251F] truncate">
             {PERSONAL_INFO.headlineTag}
           </span>
 
           <div className="flex items-center gap-2.5 shrink-0">
-            <DiamondSparkle className="w-2.5 h-2.5 text-[#B69A68]" />
-            <span className="label-micro text-[#4B4035]">
+            <DiamondSparkle className="w-3 h-3 text-[#8C6D3B]" />
+            <span className="label-micro text-[#2C251F]">
               PORTFOLIO / {PERSONAL_INFO.editionYear}
             </span>
           </div>
 
-          {/* Animated champagne-gold hairline rule */}
+          {/* Animated champagne-gold luminous rule */}
           <motion.span
             aria-hidden="true"
             initial={{ scaleX: 0 }}
             animate={{ scaleX: 1 }}
             transition={{ duration: 1.05, delay: 0.15, ease: EASE_EDITORIAL }}
             style={{ transformOrigin: '0% 50%' }}
-            className="absolute bottom-0 inset-x-0 h-[0.75px] bg-gradient-to-r from-[#B69A68]/65 via-[#C6AC7E]/45 to-[#B69A68]/15"
+            className="absolute bottom-0 inset-x-0 h-[1.5px] bg-gradient-to-r from-[#A88955] via-[#C6AC7E] to-[#A88955]/35 shadow-[0_0_8px_rgba(198,172,126,0.28)]"
           />
         </motion.div>
 
@@ -83,10 +83,10 @@ export default function HeroSection() {
               initial={{ opacity: 0, y: 10 }}
               animate={{ opacity: 1, y: 0 }}
               transition={{ duration: 0.65, delay: 0.1, ease: EASE_EDITORIAL }}
-              className="inline-flex items-center gap-2.5 mb-5"
+              className="inline-flex items-center gap-3 mb-5"
             >
-              <span className="w-7 h-[0.75px] bg-[#B69A68]" />
-              <span className="label-micro text-[#B69A68]">
+              <span className="w-9 h-[1.5px] bg-[#A88955]" />
+              <span className="label-micro text-[#8C6D3B]">
                 Personal Engineering Portfolio
               </span>
             </motion.div>
@@ -121,7 +121,7 @@ export default function HeroSection() {
               animate={{ scaleX: 1, opacity: 1 }}
               transition={{ duration: 0.9, delay: 0.36, ease: EASE_EDITORIAL }}
               style={{ transformOrigin: '0% 50%' }}
-              className="w-28 h-[0.75px] bg-gradient-to-r from-[#B69A68] via-[#C6AC7E] to-transparent my-6 sm:my-7"
+              className="w-32 h-[2px] bg-gradient-to-r from-[#A88955] via-[#C6AC7E] to-transparent shadow-[0_0_8px_rgba(198,172,126,0.28)] my-6 sm:my-7"
             />
 
             {/* Professional Domain */}
@@ -131,12 +131,12 @@ export default function HeroSection() {
               transition={{ duration: 0.72, delay: 0.42, ease: EASE_EDITORIAL }}
               className="space-y-1.5"
             >
-              <p className="font-sans text-sm sm:text-[15px] font-medium uppercase tracking-[0.28em] text-[#101010]">
+              <p className="font-sans text-[15px] sm:text-base font-semibold uppercase tracking-[0.26em] text-[#101010]">
                 AI ENGINEER
               </p>
-              <p className="font-sans text-xs sm:text-[13px] font-normal uppercase tracking-[0.22em] text-[#4B4035] flex flex-wrap items-center gap-x-3 gap-y-1">
+              <p className="font-sans text-[13px] sm:text-sm font-semibold uppercase tracking-[0.2em] text-[#2C251F] flex flex-wrap items-center gap-x-3 gap-y-1">
                 <span>GENERATIVE AI</span>
-                <span aria-hidden="true" className="text-[#B69A68]">
+                <span aria-hidden="true" className="text-[#8C6D3B] font-bold">
                   |
                 </span>
                 <span>FULL-STACK DEVELOPER</span>
@@ -148,9 +148,9 @@ export default function HeroSection() {
               initial={{ opacity: 0, y: 14 }}
               animate={{ opacity: 1, y: 0 }}
               transition={{ duration: 0.78, delay: 0.52, ease: EASE_EDITORIAL }}
-              className="mt-6 sm:mt-7 pl-5 border-l-[0.75px] border-[#B69A68]/75 max-w-xl"
+              className="mt-6 sm:mt-7 pl-5 border-l-2 border-[#A88955] max-w-xl"
             >
-              <p className="font-editorial italic text-xl sm:text-[23px] text-[#4B4035] leading-[1.45] font-normal">
+              <p className="font-editorial italic text-2xl sm:text-[26px] text-[#1E1A16] leading-[1.42] font-medium">
                 &ldquo;{PERSONAL_INFO.heroStatement}&rdquo;
               </p>
             </motion.blockquote>
@@ -160,15 +160,15 @@ export default function HeroSection() {
               initial={{ opacity: 0, y: 14 }}
               animate={{ opacity: 1, y: 0 }}
               transition={{ duration: 0.75, delay: 0.62, ease: EASE_EDITORIAL }}
-              className="mt-8 sm:mt-9 flex flex-wrap items-center gap-4 sm:gap-5"
+              className="mt-8 sm:mt-9 flex flex-wrap items-center gap-4"
             >
               <div className="inline-flex items-stretch">
                 <a
                   href={PERSONAL_INFO.resumeFile}
                   download={PERSONAL_INFO.resumeFileName}
-                  className="group relative inline-flex items-center gap-3 px-6 sm:px-7 py-3.5 bg-[#101010] text-[#F5EFE5] text-[11px] uppercase tracking-[0.24em] font-medium border-[0.75px] border-[#B69A68]/65 hover:border-[#C6AC7E] hover:shadow-[0_0_26px_rgba(182,154,104,0.24)] transition-all duration-400"
+                  className="group relative inline-flex items-center gap-3 px-6 sm:px-7 py-3.5 text-xs uppercase tracking-[0.22em] btn-obsidian-primary"
                 >
-                  <Download className="w-3.5 h-3.5 text-[#C6AC7E] transition-transform duration-300 group-hover:translate-y-0.5" />
+                  <Download className="w-4 h-4 text-[#C6AC7E] transition-transform duration-300 group-hover:translate-y-0.5" />
                   <span>Download Resume</span>
                 </a>
                 <a
@@ -177,18 +177,18 @@ export default function HeroSection() {
                   rel="noreferrer"
                   aria-label="Open Resume PDF in new tab"
                   title="Open Resume PDF in new tab"
-                  className="inline-flex items-center justify-center px-3.5 bg-[#191817] text-[#C6AC7E] border-y-[0.75px] border-r-[0.75px] border-[#B69A68]/65 hover:bg-[#B69A68]/20 hover:border-[#C6AC7E] transition-colors"
+                  className="inline-flex items-center justify-center px-3.5 bg-[#191817] text-[#C6AC7E] border-y-[1.5px] border-r-[1.5px] border-[#B69A68] hover:bg-[#C6AC7E] hover:text-[#101010] transition-colors"
                 >
-                  <ArrowUpRight className="w-3.5 h-3.5" />
+                  <ArrowUpRight className="w-4 h-4" />
                 </a>
               </div>
 
               <a
                 href="#projects"
-                className="group inline-flex items-center gap-2 px-5 py-3.5 text-[11px] uppercase tracking-[0.22em] text-[#101010] gold-border-fine hover:bg-[#101010]/[0.04]"
+                className="group inline-flex items-center gap-2.5 px-6 py-3.5 text-xs uppercase tracking-[0.2em] btn-outline-light"
               >
                 <span>Selected Works</span>
-                <ArrowDownRight className="w-3.5 h-3.5 text-[#B69A68] transition-transform duration-300 group-hover:translate-x-0.5 group-hover:translate-y-0.5" />
+                <ArrowDownRight className="w-4 h-4 text-[#8C6D3B] group-hover:text-[#C6AC7E] transition-transform duration-300 group-hover:translate-x-0.5 group-hover:translate-y-0.5" />
               </a>
             </motion.div>
 
@@ -197,7 +197,7 @@ export default function HeroSection() {
               initial={{ opacity: 0, y: 12 }}
               animate={{ opacity: 1, y: 0 }}
               transition={{ duration: 0.75, delay: 0.72, ease: EASE_EDITORIAL }}
-              className="mt-9 pt-6 border-t border-[#B69A68]/30 w-full max-w-lg flex flex-wrap items-center gap-x-6 gap-y-3"
+              className="mt-9 pt-6 border-t-[1.5px] border-[#A88955]/60 w-full max-w-lg flex flex-wrap items-center gap-x-6 gap-y-3"
             >
               {SOCIAL_LINKS.map(({ label, href, icon: Icon }) => (
                 <a
@@ -205,16 +205,16 @@ export default function HeroSection() {
                   href={href}
                   target="_blank"
                   rel="noreferrer"
-                  className="group inline-flex items-center gap-2.5 text-[11px] uppercase tracking-[0.2em] text-[#4B4035] hover:text-[#101010] transition-colors"
+                  className="group inline-flex items-center gap-2.5 text-xs font-semibold uppercase tracking-[0.18em] text-[#1E1A16] hover:text-[#8C6D3B] transition-colors"
                 >
-                  <span className="w-7 h-7 flex items-center justify-center border-[0.75px] border-[#B69A68]/55 text-[#4B4035] group-hover:border-[#B69A68] group-hover:bg-[#101010] group-hover:text-[#C6AC7E] group-hover:shadow-[0_0_16px_rgba(182,154,104,0.2)] transition-all duration-300">
-                    <Icon className="w-3.5 h-3.5 stroke-[1.5]" />
+                  <span className="w-8 h-8 flex items-center justify-center border-[1.5px] border-[#A88955] text-[#101010] bg-[#E3D6C4]/70 group-hover:bg-[#101010] group-hover:text-[#C6AC7E] group-hover:border-[#C6AC7E] group-hover:scale-105 group-hover:shadow-[0_0_12px_rgba(198,172,126,0.3)] transition-all duration-300">
+                    <Icon className="w-4 h-4 stroke-[1.75]" />
                   </span>
                   <span className="relative">
                     {label}
-                    <span className="block h-[0.75px] bg-[#B69A68] scale-x-0 group-hover:scale-x-100 origin-left transition-transform duration-300" />
+                    <span className="block h-[1.5px] bg-[#A88955] scale-x-0 group-hover:scale-x-100 origin-left transition-transform duration-300" />
                   </span>
-                  <ArrowUpRight className="w-3 h-3 text-[#B69A68] opacity-70 group-hover:opacity-100 group-hover:translate-x-0.5 group-hover:-translate-y-0.5 transition-all" />
+                  <ArrowUpRight className="w-3.5 h-3.5 text-[#8C6D3B] group-hover:translate-x-0.5 group-hover:-translate-y-0.5 transition-all" />
                 </a>
               ))}
             </motion.div>
@@ -231,14 +231,14 @@ export default function HeroSection() {
               {/* Delicate offset architectural gold hairline frame behind portrait */}
               <div
                 aria-hidden="true"
-                className="pointer-events-none hidden sm:block absolute -top-3.5 -right-3.5 bottom-3.5 left-3.5 border-[0.75px] border-[#B69A68]/35"
+                className="pointer-events-none hidden sm:block absolute -top-3.5 -right-3.5 bottom-3.5 left-3.5 border-[1.5px] border-[#A88955]/70"
               />
 
-              {/* Main Portrait Frame with Luminous Fine Champagne-Gold Border & Corner Ticks */}
+              {/* Main Portrait Frame with Luminous Champagne-Gold Border & Corner Ticks */}
               <GoldCornerFrame
                 dark={false}
-                cornerSize={14}
-                className="relative bg-[#E9DFD0] p-2.5 sm:p-3 shadow-[0_26px_65px_-28px_rgba(16,16,16,0.28)]"
+                cornerSize={16}
+                className="relative bg-[#E9DFD0] p-2.5 sm:p-3 shadow-[0_26px_65px_-28px_rgba(16,16,16,0.32)] group"
               >
                 <div className="relative aspect-[15/16] w-full overflow-hidden bg-[#E9DFD0]">
                   <motion.img
@@ -247,7 +247,7 @@ export default function HeroSection() {
                     initial={{ scale: 1.045, opacity: 0.85 }}
                     animate={{ scale: 1, opacity: 1 }}
                     transition={{ duration: 1.15, delay: 0.32, ease: EASE_EDITORIAL }}
-                    className="w-full h-full object-cover object-top select-none"
+                    className="w-full h-full object-cover object-top select-none transition-transform duration-700 group-hover:scale-[1.025]"
                   />
 
                   {/* Subtle perimeter blending into warm sand beige without altering facial clarity */}
@@ -269,18 +269,18 @@ export default function HeroSection() {
                 </div>
 
                 {/* Understated Editorial Frame Footer Strip */}
-                <div className="pt-3 pb-0.5 px-1 flex items-center justify-between gap-2 text-[10px] uppercase tracking-[0.22em] text-[#4B4035]">
+                <div className="pt-3 pb-0.5 px-1 flex items-center justify-between gap-2 text-xs font-semibold uppercase tracking-[0.18em] text-[#2C251F]">
                   <span>{PERSONAL_INFO.shortName}</span>
-                  <span className="text-[#B69A68]">{PERSONAL_INFO.timeline}</span>
+                  <span className="text-[#8C6D3B]">{PERSONAL_INFO.timeline}</span>
                 </div>
               </GoldCornerFrame>
 
-              {/* Editorial Circular Monogram Seal (anchored artfully outside portrait face area) */}
+              {/* Editorial Circular Monogram Seal */}
               <motion.div
                 initial={{ opacity: 0, scale: 0.88 }}
                 animate={{ opacity: 1, scale: 1 }}
                 transition={{ duration: 0.9, delay: 0.58, ease: EASE_EDITORIAL }}
-                className="hidden sm:block absolute -bottom-11 -left-11 z-20 rounded-full bg-[#E9DFD0]/88 backdrop-blur-[2px] p-1 border-[0.5px] border-[#B69A68]/35"
+                className="hidden sm:block absolute -bottom-11 -left-11 z-20 rounded-full bg-[#E9DFD0]/95 backdrop-blur-[2px] p-1 border-[1.5px] border-[#A88955]"
               >
                 <CircularSeal
                   monogram="SD"
@@ -296,23 +296,23 @@ export default function HeroSection() {
           initial={{ opacity: 0 }}
           animate={{ opacity: 1 }}
           transition={{ duration: 0.8, delay: 0.85 }}
-          className="pt-5 border-t border-[#B69A68]/30 flex items-center justify-between gap-4"
+          className="pt-5 border-t-[1.5px] border-[#A88955]/65 flex items-center justify-between gap-4"
         >
-          <span className="label-micro text-[#4B4035]/80">
+          <span className="label-micro text-[#2C251F]">
             {PERSONAL_INFO.location}
           </span>
 
           <a
             href="#about"
-            className="group inline-flex items-center gap-3 label-micro text-[#4B4035] hover:text-[#101010] transition-colors"
+            className="group inline-flex items-center gap-3 label-micro text-[#101010] hover:text-[#8C6D3B] transition-colors"
             aria-label="Scroll down to About Me section"
           >
             <span>Scroll to Explore</span>
-            <span className="relative flex items-center justify-center w-5 h-7 border-[0.75px] border-[#B69A68]/65 rounded-full overflow-hidden">
+            <span className="relative flex items-center justify-center w-6 h-8 border-[1.5px] border-[#A88955] rounded-full overflow-hidden">
               <motion.span
-                animate={{ y: [-4, 5, -4], opacity: [0.35, 1, 0.35] }}
+                animate={{ y: [-4, 5, -4], opacity: [0.45, 1, 0.45] }}
                 transition={{ duration: 2.2, repeat: Infinity, ease: 'easeInOut' }}
-                className="w-[1.5px] h-2 bg-[#B69A68] rounded-full"
+                className="w-[2px] h-2.5 bg-[#8C6D3B] rounded-full"
               />
             </span>
           </a>

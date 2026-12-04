@@ -19,39 +19,41 @@ export function GoldCornerFrame({
   children,
   className = '',
   dark = false,
-  cornerSize = 10,
+  cornerSize = 12,
   hoverGlow = true,
 }) {
   const borderClass = dark
     ? hoverGlow
       ? 'gold-border-dark'
-      : 'border-[0.75px] border-[#B69A68]/35'
+      : 'border-[1.5px] border-[#C6AC7E]/65'
     : hoverGlow
       ? 'gold-border-fine'
-      : 'border-[0.75px] border-[#B69A68]/45';
+      : 'border-[1.5px] border-[#A88955]';
+
+  const tickColor = dark ? 'border-[#C6AC7E]' : 'border-[#8C6D3B]';
 
   return (
     <div className={`relative ${borderClass} ${className}`}>
-      {/* Fine champagne-gold corner ticks */}
+      {/* Clearly visible champagne-gold corner accents */}
       <span
         aria-hidden="true"
         style={{ width: cornerSize, height: cornerSize }}
-        className="pointer-events-none absolute -top-px -left-px border-t border-l border-[#C6AC7E]"
+        className={`pointer-events-none absolute -top-[1.5px] -left-[1.5px] border-t-2 border-l-2 ${tickColor}`}
       />
       <span
         aria-hidden="true"
         style={{ width: cornerSize, height: cornerSize }}
-        className="pointer-events-none absolute -top-px -right-px border-t border-r border-[#C6AC7E]"
+        className={`pointer-events-none absolute -top-[1.5px] -right-[1.5px] border-t-2 border-r-2 ${tickColor}`}
       />
       <span
         aria-hidden="true"
         style={{ width: cornerSize, height: cornerSize }}
-        className="pointer-events-none absolute -bottom-px -left-px border-b border-l border-[#C6AC7E]"
+        className={`pointer-events-none absolute -bottom-[1.5px] -left-[1.5px] border-b-2 border-l-2 ${tickColor}`}
       />
       <span
         aria-hidden="true"
         style={{ width: cornerSize, height: cornerSize }}
-        className="pointer-events-none absolute -bottom-px -right-px border-b border-r border-[#C6AC7E]"
+        className={`pointer-events-none absolute -bottom-[1.5px] -right-[1.5px] border-b-2 border-r-2 ${tickColor}`}
       />
       {children}
     </div>
@@ -112,10 +114,10 @@ export function CircularSeal({ monogram = 'SD', ringText = 'AI ENGINEER • FULL
           />
         </defs>
         <text
-          fill="#4B4035"
-          fontSize="7.4"
-          fontWeight="500"
-          letterSpacing="2.35"
+          fill="#2C251F"
+          fontSize="7.6"
+          fontWeight="600"
+          letterSpacing="2.3"
           className="uppercase font-sans"
         >
           <textPath href="#sealCirclePath" startOffset="0%">
@@ -124,7 +126,7 @@ export function CircularSeal({ monogram = 'SD', ringText = 'AI ENGINEER • FULL
         </text>
       </svg>
       <div className="absolute inset-0 flex items-center justify-center">
-        <span className="font-editorial text-3xl sm:text-4xl font-light tracking-wider text-[#B69A68]">
+        <span className="font-editorial text-3xl sm:text-4xl font-semibold tracking-wider text-[#8C6D3B]">
           {monogram}
         </span>
       </div>
@@ -315,16 +317,16 @@ export function AssetViewerModal({ modalState, onClose }) {
             animate={{ opacity: 1, scale: 1, y: 0 }}
             exit={{ opacity: 0, scale: 0.96, y: 12 }}
             transition={{ duration: 0.3, ease: [0.22, 1, 0.36, 1] }}
-            className="relative w-full max-w-5xl bg-[#191817] border-[0.75px] border-[#B69A68]/50 p-5 sm:p-7 max-h-[90vh] flex flex-col"
+            className="relative w-full max-w-5xl bg-[#191817] border-[1.5px] border-[#C6AC7E]/80 shadow-[0_0_24px_rgba(198,172,126,0.2)] p-5 sm:p-7 max-h-[90vh] flex flex-col"
             onClick={(e) => e.stopPropagation()}
           >
             {/* Header */}
-            <div className="flex items-start justify-between gap-4 pb-4 border-b border-[#B69A68]/25">
+            <div className="flex items-start justify-between gap-4 pb-4 border-b border-[#C6AC7E]/40">
               <div>
                 {modalState.subtitle && (
-                  <p className="label-micro text-[#B69A68] mb-1">{modalState.subtitle}</p>
+                  <p className="label-micro text-[#C6AC7E] mb-1">{modalState.subtitle}</p>
                 )}
-                <h3 className="font-editorial text-2xl sm:text-3xl text-[#F5EFE5] font-light">
+                <h3 className="font-editorial text-2xl sm:text-3xl text-[#F5EFE5] font-normal">
                   {modalState.title || 'Preview'}
                 </h3>
               </div>
@@ -333,16 +335,16 @@ export function AssetViewerModal({ modalState, onClose }) {
                   <a
                     href={modalState.downloadUrl}
                     download={modalState.downloadName || true}
-                    className="inline-flex items-center gap-2 px-3.5 py-2 text-xs uppercase tracking-[0.18em] text-[#F5EFE5] border-[0.75px] border-[#B69A68]/60 hover:border-[#C6AC7E] hover:bg-[#B69A68]/15 transition-colors"
+                    className="inline-flex items-center gap-2 px-4 py-2 text-xs uppercase tracking-[0.18em] btn-gold-primary"
                   >
-                    <Download className="w-3.5 h-3.5 text-[#C6AC7E]" />
+                    <Download className="w-3.5 h-3.5" />
                     <span>Download</span>
                   </a>
                 )}
                 <button
                   type="button"
                   onClick={onClose}
-                  className="p-2 text-[#F5EFE5]/70 hover:text-[#F5EFE5] border-[0.75px] border-[#B69A68]/35 hover:border-[#C6AC7E] transition-colors cursor-pointer"
+                  className="p-2 text-[#F5EFE5] btn-outline-dark cursor-pointer"
                   aria-label="Close preview"
                 >
                   <X className="w-4 h-4" />

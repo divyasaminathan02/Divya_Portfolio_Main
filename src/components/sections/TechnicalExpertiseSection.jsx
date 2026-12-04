@@ -56,7 +56,7 @@ export default function TechnicalExpertiseSection() {
         <EditorialReveal>
           <div className="flex flex-wrap items-center justify-between gap-4 mb-6">
             <div className="flex items-center gap-4 flex-1 min-w-[200px]">
-              <span className="label-micro text-[#B69A68] shrink-0">
+              <span className="label-micro text-[#8C6D3B] shrink-0">
                 06 — {SKILLS_SECTION_META.eyebrow}
               </span>
               <motion.div
@@ -78,7 +78,7 @@ export default function TechnicalExpertiseSection() {
               </h2>
             </div>
             <div className="lg:col-span-5">
-              <p className="text-sm sm:text-[15px] text-[#4B4035] leading-[1.82] border-l-[0.75px] border-[#B69A68]/75 pl-5">
+              <p className="text-sm sm:text-[15px] text-[#2C251F] leading-[1.82] border-l-2 border-[#B69A68]/75 pl-5">
                 {SKILLS_SECTION_META.introduction}
               </p>
             </div>
@@ -89,10 +89,10 @@ export default function TechnicalExpertiseSection() {
             MONUMENTAL TYPOGRAPHIC RIBBON — PROGRAMMING LANGUAGES
            ================================================================= */}
         <EditorialReveal delay={0.04} className="mb-12 sm:mb-16">
-          <div className="py-7 sm:py-9 border-y border-[#B69A68]/45">
+          <div className="py-7 sm:py-9 border-y border-[#C6AC7E]/75">
             <div className="flex items-center justify-between gap-3 mb-5">
-              <span className="label-micro text-[#B69A68]">Core Programming Languages</span>
-              <span className="text-[10px] uppercase tracking-[0.2em] text-[#4B4035]/70">
+              <span className="label-micro text-[#8C6D3B]">Core Programming Languages</span>
+              <span className="text-xs uppercase tracking-[0.2em] text-[#2C251F]">
                 Foundation
               </span>
             </div>
@@ -127,7 +127,7 @@ export default function TechnicalExpertiseSection() {
             className="bg-[#101010] text-[#F5EFE5] p-6 sm:p-10 lg:p-12 shadow-[0_30px_85px_-34px_rgba(16,16,16,0.55)]"
           >
             {/* Stage Top Control Row */}
-            <div className="flex flex-wrap items-center justify-between gap-4 pb-6 border-b border-[#B69A68]/28 mb-8">
+            <div className="flex flex-wrap items-center justify-between gap-4 pb-6 border-b border-[#C6AC7E]/55 mb-8">
               <div className="flex items-center gap-2.5">
                 <Sparkles className="w-4 h-4 text-[#C6AC7E] stroke-[1.5]" />
                 <span className="label-micro text-[#C6AC7E]">
@@ -138,7 +138,7 @@ export default function TechnicalExpertiseSection() {
               <button
                 type="button"
                 onClick={() => setShowFullMatrix((prev) => !prev)}
-                className="inline-flex items-center gap-2 px-3.5 py-1.5 text-[10.5px] uppercase tracking-[0.2em] border-[0.75px] border-[#B69A68]/45 text-[#F5EFE5]/85 hover:border-[#C6AC7E] hover:text-[#C6AC7E] transition-colors cursor-pointer"
+                className="inline-flex items-center gap-2 px-4 py-2 text-xs uppercase tracking-[0.18em] btn-outline-dark cursor-pointer"
               >
                 <Grid className="w-3.5 h-3.5 text-[#C6AC7E]" />
                 <span>{showFullMatrix ? 'Interactive Explorer' : 'View Complete Index'}</span>
@@ -148,7 +148,7 @@ export default function TechnicalExpertiseSection() {
             {!showFullMatrix ? (
               <div className="grid grid-cols-1 lg:grid-cols-12 gap-8 lg:gap-10 items-start">
                 {/* Left 5 Cols: Elegant Category Navigation */}
-                <div className="lg:col-span-5 divide-y divide-[#B69A68]/20 border-y border-[#B69A68]/20">
+                <div className="lg:col-span-5 divide-y divide-[#C6AC7E]/45 border-y border-[#C6AC7E]/50">
                   {TECHNICAL_EXPERTISE.map((cat) => {
                     const isActive = cat.id === activeId;
                     const Icon = ICON_MAP[cat.iconKey] || Code2;
@@ -179,19 +179,19 @@ export default function TechnicalExpertiseSection() {
                           </span>
                           <Icon
                             className={`w-4 h-4 shrink-0 stroke-[1.5] ${
-                              isActive ? 'text-[#C6AC7E]' : 'text-[#F5EFE5]/40 group-hover:text-[#C6AC7E]'
+                              isActive ? 'text-[#C6AC7E]' : 'text-[#E3D6C4] group-hover:text-[#C6AC7E]'
                             }`}
                           />
                           <span
                             className={`text-xs sm:text-[13px] uppercase tracking-[0.15em] truncate ${
-                              isActive ? 'text-[#F5EFE5] font-medium' : 'text-[#F5EFE5]/68 group-hover:text-[#F5EFE5]'
+                              isActive ? 'text-[#F5EFE5] font-medium' : 'text-[#E3D6C4] group-hover:text-[#F5EFE5]'
                             }`}
                           >
                             {cat.category}
                           </span>
                         </div>
 
-                        <span className="text-[10px] tracking-[0.16em] text-[#C6AC7E]/75 shrink-0">
+                        <span className="text-xs tracking-[0.16em] text-[#C6AC7E]/75 shrink-0">
                           {String(cat.items.length).padStart(2, '0')}
                         </span>
                       </button>
@@ -208,19 +208,19 @@ export default function TechnicalExpertiseSection() {
                       animate={{ opacity: 1, y: 0 }}
                       exit={{ opacity: 0, y: -10 }}
                       transition={{ duration: 0.36, ease: EASE }}
-                      className="h-full flex flex-col justify-between bg-[#191817] border-[0.75px] border-[#B69A68]/35 p-6 sm:p-9"
+                      className="h-full flex flex-col justify-between bg-[#191817] border-[1.5px] border-[#C6AC7E]/65 p-6 sm:p-9"
                     >
                       <div>
-                        <div className="flex items-center justify-between gap-3 pb-5 border-b border-[#B69A68]/25">
+                        <div className="flex items-center justify-between gap-3 pb-5 border-b border-[#C6AC7E]/55">
                           <div className="flex items-center gap-3">
-                            <span className="w-9 h-9 flex items-center justify-center border-[0.75px] border-[#C6AC7E]/55 bg-[#101010] text-[#C6AC7E]">
+                            <span className="w-9 h-9 flex items-center justify-center border-[1.5px] border-[#C6AC7E]/55 bg-[#101010] text-[#C6AC7E]">
                               <ActiveIcon className="w-4 h-4 stroke-[1.5]" />
                             </span>
                             <span className="label-micro text-[#C6AC7E]">
                               Domain {activeCategory.index}
                             </span>
                           </div>
-                          <span className="text-[10px] uppercase tracking-[0.2em] text-[#F5EFE5]/50">
+                          <span className="text-xs uppercase tracking-[0.2em] text-[#E3D6C4]">
                             {activeCategory.items.length} Technologies
                           </span>
                         </div>
@@ -228,7 +228,7 @@ export default function TechnicalExpertiseSection() {
                         <h3 className="mt-6 font-editorial text-3xl sm:text-4xl font-light text-[#F5EFE5] leading-tight">
                           {activeCategory.category}
                         </h3>
-                        <p className="mt-2.5 text-sm text-[#F5EFE5]/66 leading-relaxed max-w-xl">
+                        <p className="mt-2.5 text-sm text-[#E3D6C4] leading-relaxed max-w-xl">
                           {activeCategory.tagline}
                         </p>
 
@@ -253,7 +253,7 @@ export default function TechnicalExpertiseSection() {
                         </div>
                       </div>
 
-                      <div className="mt-9 pt-5 border-t border-[#B69A68]/20 flex items-center justify-between text-[10.5px] uppercase tracking-[0.2em] text-[#F5EFE5]/50">
+                      <div className="mt-9 pt-5 border-t border-[#C6AC7E]/50 flex items-center justify-between text-xs uppercase tracking-[0.2em] text-[#E3D6C4]">
                         <span>Verified from Latest Resume &amp; Projects</span>
                         <DiamondSparkle className="w-2.5 h-2.5 text-[#C6AC7E]" />
                       </div>
@@ -263,7 +263,7 @@ export default function TechnicalExpertiseSection() {
               </div>
             ) : (
               /* Full 8-Domain Editorial Index Matrix */
-              <div className="divide-y divide-[#B69A68]/22">
+              <div className="divide-y divide-[#C6AC7E]/45">
                 {TECHNICAL_EXPERTISE.map((domain) => (
                   <div
                     key={domain.id}
@@ -277,7 +277,7 @@ export default function TechnicalExpertiseSection() {
                         <h3 className="font-editorial text-2xl text-[#F5EFE5] font-light">
                           {domain.category}
                         </h3>
-                        <p className="text-xs text-[#F5EFE5]/55 mt-1">{domain.tagline}</p>
+                        <p className="text-xs text-[#E3D6C4] mt-1">{domain.tagline}</p>
                       </div>
                     </div>
 
@@ -285,7 +285,7 @@ export default function TechnicalExpertiseSection() {
                       {domain.items.map((skill) => (
                         <span
                           key={skill}
-                          className="px-3 py-1.5 text-[11px] uppercase tracking-[0.13em] text-[#F5EFE5]/88 bg-[#191817] border-[0.75px] border-[#B69A68]/35"
+                          className="px-3 py-1.5 text-xs uppercase tracking-[0.13em] text-[#F5EFE5] bg-[#191817] border-[1.5px] border-[#C6AC7E]/65"
                         >
                           {skill}
                         </span>

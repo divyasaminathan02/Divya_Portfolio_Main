@@ -49,7 +49,7 @@ function ProjectGallery({ project, dark = true, onOpenLightbox }) {
         </p>
         <p
           className={`mt-2 text-xs sm:text-sm max-w-lg mx-auto leading-relaxed ${
-            dark ? 'text-[#F5EFE5]/62' : 'text-[#4B4035]'
+            dark ? 'text-[#E3D6C4]' : 'text-[#2C251F]'
           }`}
         >
           Add unlimited screenshots to{' '}
@@ -99,7 +99,7 @@ function ProjectGallery({ project, dark = true, onOpenLightbox }) {
                 src={current.src}
                 alt={current.alt || `${project.title} screenshot ${slideIdx + 1}`}
                 loading="lazy"
-                className="max-h-[70vh] w-auto max-w-full object-contain border-[0.5px] border-[#B69A68]/30 select-none"
+                className="max-h-[70vh] w-auto max-w-full object-contain border-[1.5px] border-[#C6AC7E]/60 select-none"
               />
             </motion.div>
           </AnimatePresence>
@@ -116,7 +116,7 @@ function ProjectGallery({ project, dark = true, onOpenLightbox }) {
                 startIndex: slideIdx,
               })
             }
-            className="absolute top-4 right-4 inline-flex items-center gap-1.5 px-3 py-1.5 bg-[#101010]/88 backdrop-blur-xs border-[0.75px] border-[#B69A68]/55 text-[10px] uppercase tracking-[0.2em] text-[#F5EFE5] hover:border-[#C6AC7E] transition-colors cursor-pointer"
+            className="absolute top-4 right-4 inline-flex items-center gap-1.5 px-3 py-1.5 bg-[#101010]/88 backdrop-blur-xs border-[1.5px] border-[#B69A68]/55 text-xs uppercase tracking-[0.2em] text-[#F5EFE5] hover:border-[#C6AC7E] transition-colors cursor-pointer"
             aria-label="Open full-screen lightbox"
           >
             <Expand className="w-3 h-3 text-[#C6AC7E]" />
@@ -129,7 +129,7 @@ function ProjectGallery({ project, dark = true, onOpenLightbox }) {
                 type="button"
                 onClick={prev}
                 aria-label="Previous screenshot"
-                className="absolute left-3 sm:left-4 top-1/2 -translate-y-1/2 w-10 h-10 bg-[#101010]/85 border-[0.75px] border-[#B69A68]/50 text-[#F5EFE5] hover:border-[#C6AC7E] flex items-center justify-center transition-colors cursor-pointer"
+                className="absolute left-3 sm:left-4 top-1/2 -translate-y-1/2 w-10 h-10 bg-[#101010]/85 border-[1.5px] border-[#C6AC7E]/80 text-[#F5EFE5] hover:border-[#C6AC7E] flex items-center justify-center transition-colors cursor-pointer"
               >
                 <ChevronLeft className="w-4 h-4" />
               </button>
@@ -137,7 +137,7 @@ function ProjectGallery({ project, dark = true, onOpenLightbox }) {
                 type="button"
                 onClick={next}
                 aria-label="Next screenshot"
-                className="absolute right-3 sm:right-4 top-1/2 -translate-y-1/2 w-10 h-10 bg-[#101010]/85 border-[0.75px] border-[#B69A68]/50 text-[#F5EFE5] hover:border-[#C6AC7E] flex items-center justify-center transition-colors cursor-pointer"
+                className="absolute right-3 sm:right-4 top-1/2 -translate-y-1/2 w-10 h-10 bg-[#101010]/85 border-[1.5px] border-[#C6AC7E]/80 text-[#F5EFE5] hover:border-[#C6AC7E] flex items-center justify-center transition-colors cursor-pointer"
               >
                 <ChevronRight className="w-4 h-4" />
               </button>
@@ -146,14 +146,14 @@ function ProjectGallery({ project, dark = true, onOpenLightbox }) {
         </div>
 
         {/* Caption & Slide Counter */}
-        <div className="px-5 py-4 bg-[#191817] border-t border-[#B69A68]/25 flex flex-wrap items-center justify-between gap-3">
+        <div className="px-5 py-4 bg-[#191817] border-t border-[#C6AC7E]/55 flex flex-wrap items-center justify-between gap-3">
           <div>
             {current.featureContext && (
-              <span className="block text-[10px] uppercase tracking-[0.2em] text-[#C6AC7E] mb-0.5">
+              <span className="block text-xs uppercase tracking-[0.2em] text-[#C6AC7E] mb-0.5">
                 {current.featureContext}
               </span>
             )}
-            <p className="text-xs sm:text-sm text-[#F5EFE5]/82 leading-relaxed">
+            <p className="text-xs sm:text-sm text-[#F5EFE5] leading-relaxed">
               {current.caption || current.alt || `${project.title} — Screen ${slideIdx + 1}`}
             </p>
           </div>
@@ -170,10 +170,10 @@ function ProjectGallery({ project, dark = true, onOpenLightbox }) {
               key={`${img.src}-thumb-${i}`}
               type="button"
               onClick={() => setSlideIdx(i)}
-              className={`relative h-16 w-28 shrink-0 overflow-hidden bg-[#191817] border-[0.75px] transition-all cursor-pointer ${
+              className={`relative h-16 w-28 shrink-0 overflow-hidden bg-[#191817] border-[1.5px] transition-all cursor-pointer ${
                 i === slideIdx
                   ? 'border-[#C6AC7E] opacity-100 shadow-[0_0_16px_rgba(198,172,126,0.22)]'
-                  : 'border-[#B69A68]/25 opacity-55 hover:opacity-90'
+                  : 'border-[#C6AC7E]/55 opacity-55 hover:opacity-90'
               }`}
               aria-label={`Select screenshot ${i + 1}`}
             >
@@ -247,19 +247,19 @@ export default function ProjectDetailPage({
             STICKY EDITORIAL CASE-STUDY HEADER BAR
            ================================================================= */}
         <div
-          className={`sticky top-0 z-40 backdrop-blur-md border-b border-[#B69A68]/35 ${
+          className={`sticky top-0 z-40 backdrop-blur-md border-b-[1.5px] border-[#C6AC7E]/65 ${
             isLightHero
-              ? 'bg-[#E9DFD0]/92 text-[#101010]'
-              : 'bg-[#101010]/92 text-[#F5EFE5]'
+              ? 'bg-[#E9DFD0]/96 text-[#101010]'
+              : 'bg-[#101010]/96 text-[#F5EFE5]'
           }`}
         >
           <div className="max-w-6xl mx-auto px-5 sm:px-8 h-16 flex items-center justify-between gap-4">
             <button
               type="button"
               onClick={onClose}
-              className={`inline-flex items-center gap-2.5 text-[11px] uppercase tracking-[0.22em] transition-colors cursor-pointer ${
+              className={`inline-flex items-center gap-2.5 text-xs font-semibold uppercase tracking-[0.2em] transition-colors cursor-pointer ${
                 isLightHero
-                  ? 'text-[#101010] hover:text-[#B69A68]'
+                  ? 'text-[#101010] hover:text-[#8C6D3B]'
                   : 'text-[#C6AC7E] hover:text-[#F5EFE5]'
               }`}
             >
@@ -268,9 +268,13 @@ export default function ProjectDetailPage({
             </button>
 
             <div className="hidden md:flex items-center gap-3">
-              <span className="label-micro text-[#B69A68]">Case Study {project.index} / 06</span>
-              <span className="text-[#B69A68]/45">·</span>
-              <span className="font-editorial text-xl tracking-wide">{project.title}</span>
+              <span className={`label-micro ${isLightHero ? 'text-[#8C6D3B]' : 'text-[#C6AC7E]'}`}>
+                Case Study {project.index} / 06
+              </span>
+              <span className="text-[#B69A68]">·</span>
+              <span className="font-editorial text-xl font-medium tracking-wide">
+                {project.title}
+              </span>
             </div>
 
             <div className="flex items-center gap-2.5">
@@ -279,13 +283,11 @@ export default function ProjectDetailPage({
                   href={project.githubUrl}
                   target="_blank"
                   rel="noreferrer"
-                  className={`inline-flex items-center gap-1.5 px-3.5 py-1.5 text-[10px] uppercase tracking-[0.2em] border-[0.75px] transition-colors ${
-                    isLightHero
-                      ? 'border-[#101010] bg-[#101010] text-[#F5EFE5] hover:border-[#B69A68]'
-                      : 'border-[#B69A68]/60 text-[#F5EFE5] hover:border-[#C6AC7E] hover:bg-[#B69A68]/12'
+                  className={`inline-flex items-center gap-1.5 px-4 py-2 text-xs uppercase tracking-[0.18em] ${
+                    isLightHero ? 'btn-obsidian-primary' : 'btn-outline-dark'
                   }`}
                 >
-                  <Github className="w-3.5 h-3.5 text-[#C6AC7E]" />
+                  <Github className="w-3.5 h-3.5" />
                   <span>View GitHub</span>
                 </a>
               )}
@@ -295,10 +297,10 @@ export default function ProjectDetailPage({
                   href={project.liveUrl}
                   target="_blank"
                   rel="noreferrer"
-                  className="inline-flex items-center gap-1.5 px-3.5 py-1.5 text-[10px] uppercase tracking-[0.2em] bg-[#C6AC7E] text-[#101010] font-medium hover:bg-[#E9DFD0] transition-colors"
+                  className="inline-flex items-center gap-1.5 px-4 py-2 text-xs uppercase tracking-[0.18em] btn-gold-primary"
                 >
                   <span>Live Demo</span>
-                  <ExternalLink className="w-3 h-3" />
+                  <ExternalLink className="w-3.5 h-3.5" />
                 </a>
               )}
             </div>
@@ -309,7 +311,7 @@ export default function ProjectDetailPage({
             BAND 01 — PROJECT HERO, TITLE, CATEGORY, TAGLINE & LEAD VISUAL
            ================================================================= */}
         <header
-          className={`border-b border-[#B69A68]/35 py-14 sm:py-20 ${
+          className={`border-b border-[#C6AC7E]/65 py-14 sm:py-20 ${
             isWarmPersonal
               ? 'bg-[#E3D6C4] text-[#101010]'
               : isLightHero
@@ -331,7 +333,7 @@ export default function ProjectDetailPage({
                 <span className="text-[#B69A68]/45">/</span>
                 <span
                   className={`label-micro ${
-                    isLightHero ? 'text-[#4B4035]' : 'text-[#F5EFE5]/72'
+                    isLightHero ? 'text-[#2C251F]' : 'text-[#E3D6C4]'
                   }`}
                 >
                   {project.category}
@@ -339,7 +341,7 @@ export default function ProjectDetailPage({
 
                 {project.specialLabel && (
                   <span
-                    className={`inline-flex items-center gap-1.5 px-3 py-1 text-[10px] uppercase tracking-[0.2em] border-[0.75px] ${
+                    className={`inline-flex items-center gap-1.5 px-3 py-1 text-xs uppercase tracking-[0.2em] border-[1.5px] ${
                       isWarmPersonal
                         ? 'bg-[#101010] text-[#C6AC7E] border-[#101010]'
                         : 'bg-[#B69A68]/15 text-[#C6AC7E] border-[#C6AC7E]/65'
@@ -360,13 +362,13 @@ export default function ProjectDetailPage({
               {project.tagline ? (
                 <p
                   className={`mt-5 font-editorial italic text-2xl sm:text-3xl font-light max-w-3xl leading-[1.35] ${
-                    isLightHero ? 'text-[#4B4035]' : 'text-[#C6AC7E]'
+                    isLightHero ? 'text-[#2C251F]' : 'text-[#C6AC7E]'
                   }`}
                 >
                   &ldquo;{project.tagline}&rdquo;
                 </p>
               ) : (
-                <p className="mt-4 text-sm text-[#F5EFE5]/55 italic">
+                <p className="mt-4 text-sm text-[#E3D6C4] italic">
                   Configurable project tagline — editable in{' '}
                   <code className="text-[#C6AC7E]">src/data/projects.js</code>
                 </p>
@@ -377,7 +379,7 @@ export default function ProjectDetailPage({
                 animate={{ scaleX: 1 }}
                 transition={{ duration: 0.85, delay: 0.12, ease: EASE }}
                 style={{ transformOrigin: '0% 50%' }}
-                className="w-28 h-[0.75px] bg-gradient-to-r from-[#B69A68] via-[#C6AC7E] to-transparent my-7"
+                className="w-28 h-[1.5px] bg-gradient-to-r from-[#B69A68] via-[#C6AC7E] to-transparent my-7"
               />
 
               {/* Asymmetric Lead Visual + Action Strip when a real screenshot exists */}
@@ -410,7 +412,7 @@ export default function ProjectDetailPage({
                         alt={heroLeadImage.alt || project.title}
                         className="w-full max-h-[64vh] object-contain transition-transform duration-700 group-hover:scale-[1.015]"
                       />
-                      <span className="absolute bottom-3.5 right-3.5 inline-flex items-center gap-1.5 px-3 py-1.5 bg-[#101010]/85 border-[0.5px] border-[#B69A68]/55 text-[10px] uppercase tracking-[0.2em] text-[#F5EFE5]">
+                      <span className="absolute bottom-3.5 right-3.5 inline-flex items-center gap-1.5 px-3 py-1.5 bg-[#101010]/85 border-[1.5px] border-[#B69A68]/55 text-xs uppercase tracking-[0.2em] text-[#F5EFE5]">
                         <Expand className="w-3 h-3 text-[#C6AC7E]" />
                         <span>Inspect Full Screen</span>
                       </span>
@@ -419,7 +421,7 @@ export default function ProjectDetailPage({
                   {heroLeadImage.caption && (
                     <p
                       className={`mt-3 text-xs tracking-wide ${
-                        isLightHero ? 'text-[#4B4035]/85' : 'text-[#F5EFE5]/60'
+                        isLightHero ? 'text-[#2C251F]' : 'text-[#E3D6C4]'
                       }`}
                     >
                       {heroLeadImage.caption}
@@ -430,12 +432,12 @@ export default function ProjectDetailPage({
 
               {/* Special Warm Personal Reflection Banner for Pawtopia */}
               {isWarmPersonal && project.personalReflection && (
-                <div className="mt-10 p-6 sm:p-9 bg-[#101010] text-[#F5EFE5] border-[0.75px] border-[#B69A68]/65">
+                <div className="mt-10 p-6 sm:p-9 bg-[#101010] text-[#F5EFE5] border-[1.5px] border-[#B69A68]/65">
                   <div className="flex items-center gap-2 label-micro text-[#C6AC7E] mb-3">
                     <Heart className="w-3.5 h-3.5" />
                     <span>Early Full-Stack Milestone · My First MERN Project</span>
                   </div>
-                  <p className="font-editorial italic text-xl sm:text-2xl text-[#F5EFE5]/92 leading-relaxed">
+                  <p className="font-editorial italic text-xl sm:text-2xl text-[#F5EFE5] leading-relaxed">
                     &ldquo;{project.personalReflection}&rdquo;
                   </p>
                 </div>
@@ -448,29 +450,29 @@ export default function ProjectDetailPage({
             BAND 02 — OVERVIEW, PROBLEM STATEMENT & PROPOSED SOLUTION
             (Alternating Warm Beige Band for Dark Heroes / Soft Sand for Warm)
            ================================================================= */}
-        <section className="bg-[#E9DFD0] text-[#101010] py-16 sm:py-24 border-b border-[#B69A68]/35">
+        <section className="bg-[#E9DFD0] text-[#101010] py-16 sm:py-24 border-b border-[#C6AC7E]/65">
           <div className="max-w-6xl mx-auto px-5 sm:px-8 space-y-12">
             {/* 03. Project Overview */}
             <div className="grid grid-cols-1 lg:grid-cols-12 gap-8 items-start">
               <div className="lg:col-span-4">
                 <span className="label-micro text-[#B69A68]">03 — Project Overview</span>
                 <h2 className="mt-2 font-editorial text-3xl sm:text-4xl font-light text-[#101010]">
-                  Context &amp; <span className="italic text-[#4B4035]">Purpose</span>
+                  Context &amp; <span className="italic text-[#2C251F]">Purpose</span>
                 </h2>
               </div>
 
               <div className="lg:col-span-8">
                 {project.overview ? (
-                  <p className="text-[15.5px] sm:text-base text-[#4B4035] leading-[1.85]">
+                  <p className="text-base sm:text-[17px] text-[#2C251F] leading-[1.85]">
                     {project.overview}
                   </p>
                 ) : (
-                  <div className="p-6 bg-[#E3D6C4] border-[0.75px] border-dashed border-[#B69A68]/60">
+                  <div className="p-6 bg-[#E3D6C4] border-[1.5px] border-dashed border-[#A88955]">
                     <div className="flex items-start gap-3">
                       <Edit3 className="w-4 h-4 text-[#B69A68] shrink-0 mt-1" />
                       <div>
                         <p className="label-micro text-[#101010]">Editable Case Study</p>
-                        <p className="mt-2 text-sm text-[#4B4035] leading-relaxed">
+                        <p className="mt-2 text-sm text-[#2C251F] leading-relaxed">
                           {project.editableHint}
                         </p>
                         {project.editableFields?.length > 0 && (
@@ -478,7 +480,7 @@ export default function ProjectDetailPage({
                             {project.editableFields.map((field) => (
                               <span
                                 key={field}
-                                className="px-2.5 py-1 text-[10px] uppercase tracking-[0.14em] bg-[#E9DFD0] border-[0.5px] border-[#B69A68]/50 text-[#4B4035]"
+                                className="px-2.5 py-1 text-xs uppercase tracking-[0.14em] bg-[#E9DFD0] border-[1.5px] border-[#C6AC7E]/80 text-[#2C251F]"
                               >
                                 {field}
                               </span>
@@ -494,26 +496,26 @@ export default function ProjectDetailPage({
 
             {/* 04 & 05. Problem Statement + Proposed Solution */}
             {(project.problemStatement || project.proposedSolution) && (
-              <div className="pt-10 border-t border-[#B69A68]/35 grid grid-cols-1 lg:grid-cols-2 gap-8">
+              <div className="pt-10 border-t border-[#C6AC7E]/65 grid grid-cols-1 lg:grid-cols-2 gap-8">
                 {project.problemStatement && (
                   <div className="p-7 sm:p-9 bg-[#E3D6C4]/85 gold-border-fine">
                     <span className="label-micro text-[#B69A68]">04 — Problem Statement</span>
                     <h3 className="mt-2 font-editorial text-2xl sm:text-3xl font-normal text-[#101010]">
                       The Challenge
                     </h3>
-                    <p className="mt-4 text-sm sm:text-[15px] text-[#4B4035] leading-[1.82]">
+                    <p className="mt-4 text-sm sm:text-[15px] text-[#2C251F] leading-[1.82]">
                       {project.problemStatement}
                     </p>
                   </div>
                 )}
 
                 {project.proposedSolution && (
-                  <div className="p-7 sm:p-9 bg-[#101010] text-[#F5EFE5] border-[0.75px] border-[#B69A68]/55">
+                  <div className="p-7 sm:p-9 bg-[#101010] text-[#F5EFE5] border-[1.5px] border-[#B69A68]/55">
                     <span className="label-micro text-[#C6AC7E]">05 — Proposed Solution</span>
                     <h3 className="mt-2 font-editorial text-2xl sm:text-3xl font-light text-[#F5EFE5]">
                       Designed Direction
                     </h3>
-                    <p className="mt-4 text-sm sm:text-[15px] text-[#F5EFE5]/80 leading-[1.82]">
+                    <p className="mt-4 text-sm sm:text-[15px] text-[#F5EFE5] leading-[1.82]">
                       {project.proposedSolution}
                     </p>
                   </div>
@@ -526,7 +528,7 @@ export default function ProjectDetailPage({
         {/* =================================================================
             BAND 03 — KEY FEATURES & ARCHITECTURE WORKFLOW (DEEP BLACK BAND)
            ================================================================= */}
-        <section className="bg-[#101010] text-[#F5EFE5] py-16 sm:py-24 border-b border-[#B69A68]/35">
+        <section className="bg-[#101010] text-[#F5EFE5] py-16 sm:py-24 border-b border-[#C6AC7E]/65">
           <div className="max-w-6xl mx-auto px-5 sm:px-8 space-y-16 sm:space-y-20">
             {/* 06. Key Features (+ Contextual Feature Visual Pairing for Multi-Screen Projects) */}
             {(project.keyFeatures?.length > 0 || project.plannedModules?.length > 0) && (
@@ -564,7 +566,7 @@ export default function ProjectDetailPage({
                         {project.keyFeatures.map((feat, i) => (
                           <li
                             key={i}
-                            className="flex items-start gap-3.5 text-sm sm:text-[15px] text-[#F5EFE5]/84 leading-relaxed"
+                            className="flex items-start gap-3.5 text-sm sm:text-[15px] text-[#F5EFE5] leading-relaxed"
                           >
                             <CheckCircle2 className="w-4 h-4 text-[#C6AC7E] shrink-0 mt-1 stroke-[1.5]" />
                             <span>{feat}</span>
@@ -576,7 +578,7 @@ export default function ProjectDetailPage({
 
                   {/* Either Planned Modules (DealFlow360 / FinSight AI) OR Second Real Screenshot Paired with Feature Explanation (AccessAI / Pawtopia) */}
                   {project.plannedModules?.length > 0 ? (
-                    <div className="lg:col-span-6 p-7 sm:p-9 bg-[#141312] border-[0.75px] border-dashed border-[#B69A68]/45">
+                    <div className="lg:col-span-6 p-7 sm:p-9 bg-[#141312] border-[1.5px] border-dashed border-[#C6AC7E]/75">
                       <p className="label-micro text-[#B69A68] mb-5">
                         Planned / Proposed Modules
                       </p>
@@ -584,7 +586,7 @@ export default function ProjectDetailPage({
                         {project.plannedModules.map((mod, i) => (
                           <li
                             key={i}
-                            className="flex items-start gap-3.5 text-sm sm:text-[15px] text-[#F5EFE5]/70 leading-relaxed"
+                            className="flex items-start gap-3.5 text-sm sm:text-[15px] text-[#E3D6C4] leading-relaxed"
                           >
                             <Compass className="w-4 h-4 text-[#B69A68]/80 shrink-0 mt-1 stroke-[1.5]" />
                             <span>{mod}</span>
@@ -621,11 +623,11 @@ export default function ProjectDetailPage({
                           </div>
                           <div className="pt-3 px-1.5">
                             {project.images[1].featureContext && (
-                              <p className="text-[10px] uppercase tracking-[0.2em] text-[#C6AC7E]">
+                              <p className="text-xs uppercase tracking-[0.2em] text-[#C6AC7E]">
                                 {project.images[1].featureContext}
                               </p>
                             )}
-                            <p className="mt-1 text-xs text-[#F5EFE5]/72 leading-relaxed">
+                            <p className="mt-1 text-xs text-[#E3D6C4] leading-relaxed">
                               {project.images[1].caption}
                             </p>
                           </div>
@@ -652,7 +654,7 @@ export default function ProjectDetailPage({
               {project.scopeNote && (
                 <div className="mt-6 p-4 sm:p-5 bg-[#191817] border-l-2 border-[#B69A68] flex items-start gap-3">
                   <Info className="w-4 h-4 text-[#C6AC7E] shrink-0 mt-0.5" />
-                  <p className="text-xs sm:text-sm text-[#F5EFE5]/72 leading-relaxed">
+                  <p className="text-xs sm:text-sm text-[#E3D6C4] leading-relaxed">
                     {project.scopeNote}
                   </p>
                 </div>
@@ -665,7 +667,7 @@ export default function ProjectDetailPage({
             BAND 04 — TECHNOLOGY STACK & MY IMPLEMENTATION / CONTRIBUTIONS
             (Alternating Soft Beige Band)
            ================================================================= */}
-        <section className="bg-[#E3D6C4] text-[#101010] py-16 sm:py-24 border-b border-[#B69A68]/35">
+        <section className="bg-[#E3D6C4] text-[#101010] py-16 sm:py-24 border-b border-[#C6AC7E]/65">
           <div className="max-w-6xl mx-auto px-5 sm:px-8 grid grid-cols-1 lg:grid-cols-12 gap-10">
             {/* 08. Technology Stack */}
             <div className="lg:col-span-5">
@@ -689,7 +691,7 @@ export default function ProjectDetailPage({
                   ))}
                 </div>
               ) : (
-                <p className="p-4 text-xs text-[#4B4035] border-[0.75px] border-dashed border-[#B69A68]/60 bg-[#E9DFD0]/70 leading-relaxed">
+                <p className="p-4 text-xs text-[#2C251F] border-[1.5px] border-dashed border-[#B69A68]/60 bg-[#E9DFD0]/70 leading-relaxed">
                   {project.techStackEditableNote ||
                     `Technology stack for ${project.title} is kept editable in src/data/projects.js until verified repository details are provided.`}
                 </p>
@@ -697,7 +699,7 @@ export default function ProjectDetailPage({
             </div>
 
             {/* 09. My Implementation & Contributions */}
-            <div className="lg:col-span-7 lg:border-l lg:border-[#B69A68]/35 lg:pl-10">
+            <div className="lg:col-span-7 lg:border-l lg:border-[#C6AC7E]/65 lg:pl-10">
               <p className="label-micro text-[#B69A68] mb-3 flex items-center gap-2">
                 <UserCheck className="w-3.5 h-3.5" />
                 <span>09 — My Implementation &amp; Contributions</span>
@@ -706,11 +708,11 @@ export default function ProjectDetailPage({
                 Engineering Ownership
               </h2>
               {project.contribution ? (
-                <p className="text-sm sm:text-base text-[#4B4035] leading-[1.85]">
+                <p className="text-sm sm:text-base text-[#2C251F] leading-[1.85]">
                   {project.contribution}
                 </p>
               ) : (
-                <p className="text-sm text-[#4B4035]/75 italic">
+                <p className="text-sm text-[#2C251F] italic">
                   Configurable contribution summary — editable in{' '}
                   <code className="text-[#101010]">src/data/projects.js</code>.
                 </p>
@@ -718,13 +720,13 @@ export default function ProjectDetailPage({
 
               {/* 11 & 12. Verified Repository & Deployment Links */}
               {(project.githubUrl || project.liveUrl) && (
-                <div className="mt-7 pt-6 border-t border-[#B69A68]/35 flex flex-wrap gap-3">
+                <div className="mt-7 pt-6 border-t border-[#C6AC7E]/65 flex flex-wrap gap-3">
                   {project.githubUrl && (
                     <a
                       href={project.githubUrl}
                       target="_blank"
                       rel="noreferrer"
-                      className="inline-flex items-center gap-2.5 px-5 py-3 bg-[#101010] text-[#F5EFE5] text-[11px] uppercase tracking-[0.22em] border-[0.75px] border-[#101010] hover:border-[#B69A68] transition-colors"
+                      className="inline-flex items-center gap-2.5 px-5 py-3 text-xs uppercase tracking-[0.2em] btn-obsidian-primary"
                     >
                       <Github className="w-4 h-4 text-[#C6AC7E]" />
                       <span>View GitHub Repository</span>
@@ -736,7 +738,7 @@ export default function ProjectDetailPage({
                       href={project.liveUrl}
                       target="_blank"
                       rel="noreferrer"
-                      className="inline-flex items-center gap-2.5 px-5 py-3 bg-[#E9DFD0] text-[#101010] text-[11px] uppercase tracking-[0.22em] gold-border-fine hover:bg-[#101010] hover:text-[#F5EFE5]"
+                      className="inline-flex items-center gap-2.5 px-5 py-3 bg-[#E9DFD0] text-[#101010] text-xs uppercase tracking-[0.22em] gold-border-fine hover:bg-[#101010] hover:text-[#F5EFE5]"
                     >
                       <span>Open Live Deployment</span>
                       <ExternalLink className="w-3.5 h-3.5 text-[#B69A68]" />
@@ -771,7 +773,7 @@ export default function ProjectDetailPage({
             </div>
 
             {/* 13. Exact-Order Previous / Back / Next Project Navigation */}
-            <footer className="pt-12 border-t border-[#B69A68]/30">
+            <footer className="pt-12 border-t border-[#C6AC7E]/60">
               <p className="label-micro text-[#B69A68] text-center mb-6">
                 Continue Exploring Selected Works
               </p>
@@ -782,48 +784,48 @@ export default function ProjectDetailPage({
                   onClick={() => onSelectProject?.(prevProject)}
                   className="text-left p-5 bg-[#191817] gold-border-dark flex flex-col justify-between cursor-pointer group"
                 >
-                  <span className="inline-flex items-center gap-1.5 text-[10px] uppercase tracking-[0.22em] text-[#C6AC7E]">
+                  <span className="inline-flex items-center gap-1.5 text-xs uppercase tracking-[0.22em] text-[#C6AC7E]">
                     <ArrowLeft className="w-3.5 h-3.5 transition-transform group-hover:-translate-x-1" />
                     Previous Project · {prevProject.index}
                   </span>
                   <p className="mt-2 font-editorial text-2xl sm:text-3xl font-light text-[#F5EFE5]">
                     {prevProject.title}
                   </p>
-                  <span className="mt-1 text-[10.5px] uppercase tracking-[0.16em] text-[#F5EFE5]/50 truncate">
+                  <span className="mt-1 text-xs uppercase tracking-[0.16em] text-[#E3D6C4] truncate">
                     {prevProject.category}
                   </span>
                 </button>
 
-                <div className="flex items-center justify-center">
-                  <button
-                    type="button"
-                    onClick={onClose}
-                    className="w-full md:w-auto px-7 py-4 bg-[#E9DFD0] text-[#101010] text-[11px] uppercase tracking-[0.24em] font-medium hover:bg-[#C6AC7E] transition-colors cursor-pointer"
-                  >
-                    Back to All Projects
-                  </button>
-                </div>
+                  <div className="flex items-center justify-center">
+                    <button
+                      type="button"
+                      onClick={onClose}
+                      className="w-full md:w-auto px-8 py-4 text-xs uppercase tracking-[0.22em] btn-gold-primary cursor-pointer"
+                    >
+                      Back to All Projects
+                    </button>
+                  </div>
 
                 <button
                   type="button"
                   onClick={() => onSelectProject?.(nextProject)}
                   className="text-right p-5 bg-[#191817] gold-border-dark flex flex-col justify-between items-end cursor-pointer group"
                 >
-                  <span className="inline-flex items-center gap-1.5 text-[10px] uppercase tracking-[0.22em] text-[#C6AC7E]">
+                  <span className="inline-flex items-center gap-1.5 text-xs uppercase tracking-[0.22em] text-[#C6AC7E]">
                     Next Project · {nextProject.index}
                     <ArrowRight className="w-3.5 h-3.5 transition-transform group-hover:translate-x-1" />
                   </span>
                   <p className="mt-2 font-editorial text-2xl sm:text-3xl font-light text-[#F5EFE5]">
                     {nextProject.title}
                   </p>
-                  <span className="mt-1 text-[10.5px] uppercase tracking-[0.16em] text-[#F5EFE5]/50 truncate max-w-full">
+                  <span className="mt-1 text-xs uppercase tracking-[0.16em] text-[#E3D6C4] truncate max-w-full">
                     {nextProject.category}
                   </span>
                 </button>
               </div>
 
               {isEditableCaseStudy && (
-                <p className="mt-8 text-center text-[11px] text-[#F5EFE5]/45">
+                <p className="mt-8 text-center text-xs text-[#E3D6C4]">
                   All six project case studies follow the sequence: AccessAI → DealFlow360 → ASCENDRA → FinSight AI → Sentinel AI → Pawtopia.
                 </p>
               )}

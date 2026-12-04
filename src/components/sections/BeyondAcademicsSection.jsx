@@ -38,13 +38,13 @@ function EditorialChessComposition() {
 
   return (
     <GoldCornerFrame dark cornerSize={14} className="bg-[#191817] p-5 sm:p-7">
-      <div className="flex items-center justify-between text-[10px] uppercase tracking-[0.24em] text-[#C6AC7E] pb-4 mb-4 border-b border-[#B69A68]/25">
+      <div className="flex items-center justify-between text-xs uppercase tracking-[0.24em] text-[#C6AC7E] pb-4 mb-4 border-b border-[#C6AC7E]/55">
         <span>64 Squares · Foresight</span>
         <span>State-Level Competitor</span>
       </div>
 
-      <div className="relative aspect-square w-full max-w-[400px] mx-auto border-[0.75px] border-[#B69A68]/55 p-2 bg-[#101010]">
-        <div className="grid grid-cols-6 grid-rows-6 w-full h-full border-[0.5px] border-[#B69A68]/35">
+      <div className="relative aspect-square w-full max-w-[400px] mx-auto border-[1.5px] border-[#B69A68]/55 p-2 bg-[#101010]">
+        <div className="grid grid-cols-6 grid-rows-6 w-full h-full border-[1.5px] border-[#C6AC7E]/65">
           {ranks.map((rank, rIdx) =>
             files.map((file, fIdx) => {
               const isLight = (rIdx + fIdx) % 2 === 0;
@@ -63,7 +63,7 @@ function EditorialChessComposition() {
                   {rIdx === 5 && (
                     <span
                       className={`absolute bottom-0.5 right-1 text-[8px] font-sans opacity-45 ${
-                        isLight ? 'text-[#4B4035]' : 'text-[#C6AC7E]'
+                        isLight ? 'text-[#2C251F]' : 'text-[#C6AC7E]'
                       }`}
                     >
                       {file}
@@ -72,7 +72,7 @@ function EditorialChessComposition() {
                   {fIdx === 0 && (
                     <span
                       className={`absolute top-0.5 left-1 text-[8px] font-sans opacity-45 ${
-                        isLight ? 'text-[#4B4035]' : 'text-[#C6AC7E]'
+                        isLight ? 'text-[#2C251F]' : 'text-[#C6AC7E]'
                       }`}
                     >
                       {rank}
@@ -99,7 +99,7 @@ function EditorialChessComposition() {
         </div>
       </div>
 
-      <div className="mt-4 pt-3.5 border-t border-[#B69A68]/20 flex items-center justify-between text-[10px] uppercase tracking-[0.2em] text-[#F5EFE5]/50">
+      <div className="mt-4 pt-3.5 border-t border-[#C6AC7E]/50 flex items-center justify-between text-xs uppercase tracking-[0.2em] text-[#E3D6C4]">
         <span>Analytical Reasoning</span>
         <DiamondSparkle className="w-2.5 h-2.5 text-[#C6AC7E]" />
         <span>Measured Precision</span>
@@ -156,22 +156,22 @@ function SpeakersClubMedia({ images = [], videos = [], onOpenLightbox }) {
         cornerSize={12}
         className="bg-[#101010] p-8 sm:p-10 text-center flex flex-col items-center justify-center min-h-[280px]"
       >
-        <div className="w-14 h-14 rounded-full border-[0.75px] border-[#C6AC7E]/60 flex items-center justify-center mb-5">
+        <div className="w-14 h-14 rounded-full border-[1.5px] border-[#C6AC7E]/60 flex items-center justify-center mb-5">
           <Mic className="w-5 h-5 text-[#C6AC7E] stroke-[1.4]" />
         </div>
         <p className="font-editorial text-2xl sm:text-3xl font-light text-[#F5EFE5]">
           Stage &amp; Media Archive
         </p>
-        <p className="mt-2.5 text-xs sm:text-sm text-[#F5EFE5]/62 max-w-md leading-relaxed">
+        <p className="mt-2.5 text-xs sm:text-sm text-[#E3D6C4] max-w-md leading-relaxed">
           Event photographs and speech recordings will appear automatically here once added to{' '}
           <code className="text-[#C6AC7E]">public/assets/beyond-academics/speakers-club/</code>.
         </p>
-        <div className="mt-5 flex flex-wrap justify-center gap-3 text-[10px] uppercase tracking-[0.2em] text-[#C6AC7E]/75">
-          <span className="inline-flex items-center gap-1.5 px-3 py-1 border-[0.5px] border-[#B69A68]/35">
+        <div className="mt-5 flex flex-wrap justify-center gap-3 text-xs uppercase tracking-[0.2em] text-[#C6AC7E]/75">
+          <span className="inline-flex items-center gap-1.5 px-3 py-1 border-[1.5px] border-[#C6AC7E]/65">
             <Images className="w-3 h-3" />
             Photo Gallery Ready
           </span>
-          <span className="inline-flex items-center gap-1.5 px-3 py-1 border-[0.5px] border-[#B69A68]/35">
+          <span className="inline-flex items-center gap-1.5 px-3 py-1 border-[1.5px] border-[#C6AC7E]/65">
             <Film className="w-3 h-3" />
             Multi-Video Player Ready
           </span>
@@ -200,13 +200,13 @@ function SpeakersClubMedia({ images = [], videos = [], onOpenLightbox }) {
               />
             </div>
 
-            <div className="px-5 py-3.5 bg-[#191817] border-t border-[#B69A68]/25 flex flex-wrap items-center justify-between gap-3">
+            <div className="px-5 py-3.5 bg-[#191817] border-t border-[#C6AC7E]/55 flex flex-wrap items-center justify-between gap-3">
               <div>
                 <p className="font-editorial text-xl text-[#F5EFE5] leading-tight">
                   {currentVideo.title}
                 </p>
                 {currentVideo.caption && (
-                  <p className="text-xs text-[#F5EFE5]/60 mt-0.5">{currentVideo.caption}</p>
+                  <p className="text-xs text-[#E3D6C4] mt-0.5">{currentVideo.caption}</p>
                 )}
               </div>
               <div className="flex items-center gap-2">
@@ -214,7 +214,7 @@ function SpeakersClubMedia({ images = [], videos = [], onOpenLightbox }) {
                   type="button"
                   onClick={togglePlay}
                   aria-label={isPlaying ? 'Pause video' : 'Play video'}
-                  className="p-2 border-[0.75px] border-[#B69A68]/45 text-[#C6AC7E] hover:border-[#C6AC7E] cursor-pointer"
+                  className="p-2 border-[1.5px] border-[#C6AC7E]/75 text-[#C6AC7E] hover:border-[#C6AC7E] cursor-pointer"
                 >
                   {isPlaying ? <Pause className="w-3.5 h-3.5" /> : <Play className="w-3.5 h-3.5" />}
                 </button>
@@ -222,7 +222,7 @@ function SpeakersClubMedia({ images = [], videos = [], onOpenLightbox }) {
                   type="button"
                   onClick={toggleMute}
                   aria-label={isMuted ? 'Unmute video' : 'Mute video'}
-                  className="p-2 border-[0.75px] border-[#B69A68]/45 text-[#C6AC7E] hover:border-[#C6AC7E] cursor-pointer"
+                  className="p-2 border-[1.5px] border-[#C6AC7E]/75 text-[#C6AC7E] hover:border-[#C6AC7E] cursor-pointer"
                 >
                   {isMuted ? <VolumeX className="w-3.5 h-3.5" /> : <Volume2 className="w-3.5 h-3.5" />}
                 </button>
@@ -230,7 +230,7 @@ function SpeakersClubMedia({ images = [], videos = [], onOpenLightbox }) {
                   type="button"
                   onClick={handleFullscreen}
                   aria-label="Fullscreen video"
-                  className="p-2 border-[0.75px] border-[#B69A68]/45 text-[#C6AC7E] hover:border-[#C6AC7E] cursor-pointer"
+                  className="p-2 border-[1.5px] border-[#C6AC7E]/75 text-[#C6AC7E] hover:border-[#C6AC7E] cursor-pointer"
                 >
                   <Maximize2 className="w-3.5 h-3.5" />
                 </button>
@@ -248,10 +248,10 @@ function SpeakersClubMedia({ images = [], videos = [], onOpenLightbox }) {
                     setSelectedVideoIdx(i);
                     setIsPlaying(false);
                   }}
-                  className={`px-3.5 py-2 text-[10px] uppercase tracking-[0.18em] border-[0.75px] transition-colors cursor-pointer ${
+                  className={`px-3.5 py-2 text-xs uppercase tracking-[0.18em] border-[1.5px] transition-colors cursor-pointer ${
                     i === selectedVideoIdx
                       ? 'bg-[#E9DFD0] text-[#101010] border-[#E9DFD0]'
-                      : 'bg-transparent text-[#F5EFE5]/70 border-[#B69A68]/35 hover:border-[#C6AC7E]'
+                      : 'bg-transparent text-[#E3D6C4] border-[#C6AC7E]/65 hover:border-[#C6AC7E]'
                   }`}
                 >
                   {String(i + 1).padStart(2, '0')} · {v.title}
@@ -293,7 +293,7 @@ function SpeakersClubMedia({ images = [], videos = [], onOpenLightbox }) {
                 />
               </div>
               {img.caption && (
-                <p className="mt-2 px-1 text-left text-xs text-[#F5EFE5]/75">{img.caption}</p>
+                <p className="mt-2 px-1 text-left text-xs text-[#E3D6C4]">{img.caption}</p>
               )}
             </button>
           ))}
@@ -321,12 +321,12 @@ export default function BeyondAcademicsSection({ onOpenLightbox }) {
   return (
     <section
       id="beyond-academics"
-      className="relative bg-[#E9DFD0] text-[#101010] overflow-x-clip border-t border-[#B69A68]/35"
+      className="relative bg-[#E9DFD0] text-[#101010] overflow-x-clip border-t border-[#C6AC7E]/65"
     >
       {/* ===================================================================
           CHAPTER I — CHESS: BEYOND CODE — THE STRATEGIC MIND (DEEP BLACK BAND)
          =================================================================== */}
-      <div className="bg-[#101010] text-[#F5EFE5] py-24 sm:py-32 border-b border-[#B69A68]/35">
+      <div className="bg-[#101010] text-[#F5EFE5] py-24 sm:py-32 border-b border-[#C6AC7E]/65">
         <div className="max-w-7xl mx-auto px-5 sm:px-8 lg:px-12">
           <EditorialReveal>
             <div className="flex flex-wrap items-center justify-between gap-4 mb-10">
@@ -349,7 +349,7 @@ export default function BeyondAcademicsSection({ onOpenLightbox }) {
 
           <div className="grid grid-cols-1 lg:grid-cols-12 gap-10 lg:gap-14 items-center">
             <EditorialReveal className="lg:col-span-6 space-y-6">
-              <span className="inline-block px-3.5 py-1 border-[0.75px] border-[#C6AC7E]/65 text-[10px] uppercase tracking-[0.22em] text-[#C6AC7E]">
+              <span className="inline-block px-3.5 py-1 border-[1.5px] border-[#C6AC7E]/65 text-xs uppercase tracking-[0.22em] text-[#C6AC7E]">
                 {chess.roleLabel}
               </span>
 
@@ -357,9 +357,9 @@ export default function BeyondAcademicsSection({ onOpenLightbox }) {
                 {chess.heading}
               </h2>
 
-              <div className="w-20 h-[0.75px] bg-[#B69A68]" />
+              <div className="w-20 h-[1.5px] bg-[#B69A68]" />
 
-              <p className="text-base sm:text-[17px] text-[#F5EFE5]/78 leading-[1.85] max-w-xl">
+              <p className="text-base sm:text-[17px] text-[#E3D6C4] leading-[1.85] max-w-xl">
                 {chess.description}
               </p>
 
@@ -367,7 +367,7 @@ export default function BeyondAcademicsSection({ onOpenLightbox }) {
                 {chess.traits.map((trait) => (
                   <span
                     key={trait}
-                    className="px-3.5 py-1.5 text-[10.5px] uppercase tracking-[0.18em] bg-[#191817] border-[0.75px] border-[#B69A68]/40 text-[#F5EFE5]/88"
+                    className="px-3.5 py-1.5 text-xs uppercase tracking-[0.18em] bg-[#191817] border-[1.5px] border-[#C6AC7E]/70 text-[#F5EFE5]"
                   >
                     {trait}
                   </span>
@@ -401,7 +401,7 @@ export default function BeyondAcademicsSection({ onOpenLightbox }) {
                           onClick={() =>
                             openGallery(chess.heading, chess.roleLabel, chess.images, idx + 1)
                           }
-                          className="aspect-[4/3] overflow-hidden border-[0.5px] border-[#B69A68]/40 cursor-pointer"
+                          className="aspect-[4/3] overflow-hidden border-[1.5px] border-[#C6AC7E]/70 cursor-pointer"
                         >
                           <img
                             src={img.src}
@@ -424,7 +424,7 @@ export default function BeyondAcademicsSection({ onOpenLightbox }) {
       {/* ===================================================================
           CHAPTER II — ART & CREATIVE EXPRESSION (WARM BEIGE EXHIBITION)
          =================================================================== */}
-      <div className="bg-[#E9DFD0] text-[#101010] py-24 sm:py-32 border-b border-[#B69A68]/35">
+      <div className="bg-[#E9DFD0] text-[#101010] py-24 sm:py-32 border-b border-[#C6AC7E]/65">
         <div className="max-w-7xl mx-auto px-5 sm:px-8 lg:px-12">
           <EditorialReveal>
             <div className="flex flex-wrap items-center justify-between gap-4 mb-6">
@@ -434,7 +434,7 @@ export default function BeyondAcademicsSection({ onOpenLightbox }) {
                 </span>
                 <div className="gold-hairline-left flex-1" />
               </div>
-              <span className="label-micro text-[#4B4035]/75">{art.roleLabel}</span>
+              <span className="label-micro text-[#2C251F]">{art.roleLabel}</span>
             </div>
 
             <div className="grid grid-cols-1 lg:grid-cols-12 gap-6 lg:gap-10 items-end mb-14">
@@ -444,7 +444,7 @@ export default function BeyondAcademicsSection({ onOpenLightbox }) {
                 </h2>
               </div>
               <div className="lg:col-span-5">
-                <p className="text-sm sm:text-[15.5px] text-[#4B4035] leading-[1.82] border-l-[0.75px] border-[#B69A68]/75 pl-5">
+                <p className="text-sm sm:text-[15.5px] text-[#2C251F] leading-[1.82] border-l-2 border-[#B69A68]/75 pl-5">
                   {art.description}
                 </p>
               </div>
@@ -472,7 +472,7 @@ export default function BeyondAcademicsSection({ onOpenLightbox }) {
                         className="w-full h-full object-cover transition-transform duration-700 ease-out group-hover:scale-[1.035]"
                       />
                     </div>
-                    <div className="pt-3.5 px-1 flex items-center justify-between gap-2 text-[#F5EFE5]/80">
+                    <div className="pt-3.5 px-1 flex items-center justify-between gap-2 text-[#F5EFE5]">
                       <span className="label-micro text-[#C6AC7E]">
                         {primaryArt[0].caption || 'Plate 01'}
                       </span>
@@ -501,7 +501,7 @@ export default function BeyondAcademicsSection({ onOpenLightbox }) {
                           className="w-full h-full object-cover transition-transform duration-700 ease-out group-hover:scale-[1.035]"
                         />
                       </div>
-                      <div className="pt-3.5 px-1 flex items-center justify-between gap-2 text-[#F5EFE5]/80">
+                      <div className="pt-3.5 px-1 flex items-center justify-between gap-2 text-[#F5EFE5]">
                         <span className="label-micro text-[#C6AC7E]">
                           {primaryArt[1].caption || 'Plate 02'}
                         </span>
@@ -528,7 +528,7 @@ export default function BeyondAcademicsSection({ onOpenLightbox }) {
                           className="w-full h-full object-cover transition-transform duration-700 ease-out group-hover:scale-[1.035]"
                         />
                       </div>
-                      <div className="pt-3.5 px-1 flex items-center justify-between gap-2 text-[#4B4035]">
+                      <div className="pt-3.5 px-1 flex items-center justify-between gap-2 text-[#2C251F]">
                         <span className="label-micro text-[#B69A68]">
                           {primaryArt[2].caption || 'Plate 03'}
                         </span>
@@ -575,7 +575,7 @@ export default function BeyondAcademicsSection({ onOpenLightbox }) {
       {/* ===================================================================
           CHAPTER III — STUDENT MENTORING (SOFT BEIGE EDITORIAL SPREAD)
          =================================================================== */}
-      <div className="bg-[#E3D6C4] text-[#101010] py-24 sm:py-32 border-b border-[#B69A68]/35">
+      <div className="bg-[#E3D6C4] text-[#101010] py-24 sm:py-32 border-b border-[#C6AC7E]/65">
         <div className="max-w-7xl mx-auto px-5 sm:px-8 lg:px-12">
           <EditorialReveal>
             <div className="flex flex-wrap items-center justify-between gap-4 mb-6">
@@ -585,7 +585,7 @@ export default function BeyondAcademicsSection({ onOpenLightbox }) {
                 </span>
                 <div className="gold-hairline-left flex-1" />
               </div>
-              <span className="label-micro text-[#4B4035]/75">{mentoring.roleLabel}</span>
+              <span className="label-micro text-[#2C251F]">{mentoring.roleLabel}</span>
             </div>
 
             <div className="grid grid-cols-1 lg:grid-cols-12 gap-8 lg:gap-12 items-end mb-12">
@@ -595,7 +595,7 @@ export default function BeyondAcademicsSection({ onOpenLightbox }) {
                 </h2>
               </div>
               <div className="lg:col-span-5">
-                <p className="text-sm sm:text-[15.5px] text-[#4B4035] leading-[1.82] border-l-[0.75px] border-[#B69A68]/75 pl-5">
+                <p className="text-sm sm:text-[15.5px] text-[#2C251F] leading-[1.82] border-l-2 border-[#B69A68]/75 pl-5">
                   {mentoring.description}
                 </p>
               </div>
@@ -623,7 +623,7 @@ export default function BeyondAcademicsSection({ onOpenLightbox }) {
                       className="w-full h-full object-cover transition-transform duration-700 group-hover:scale-[1.03]"
                     />
                   </div>
-                  <div className="pt-3 px-1 flex items-center justify-between text-xs text-[#4B4035]">
+                  <div className="pt-3 px-1 flex items-center justify-between text-xs text-[#2C251F]">
                     <span className="label-micro text-[#B69A68]">Mentoring Session · 01</span>
                     <Expand className="w-3.5 h-3.5 text-[#B69A68]" />
                   </div>
@@ -649,7 +649,7 @@ export default function BeyondAcademicsSection({ onOpenLightbox }) {
                         className="w-full h-full object-cover transition-transform duration-700 group-hover:scale-[1.03]"
                       />
                     </div>
-                    <div className="pt-3 px-1 flex items-center justify-between text-xs text-[#4B4035]">
+                    <div className="pt-3 px-1 flex items-center justify-between text-xs text-[#2C251F]">
                       <span className="label-micro text-[#B69A68]">Mentoring Session · 02</span>
                       <Expand className="w-3.5 h-3.5 text-[#B69A68]" />
                     </div>
@@ -704,9 +704,9 @@ export default function BeyondAcademicsSection({ onOpenLightbox }) {
                 {speakersClub.heading}
               </h2>
 
-              <div className="w-20 h-[0.75px] bg-[#B69A68]" />
+              <div className="w-20 h-[1.5px] bg-[#B69A68]" />
 
-              <p className="text-base text-[#F5EFE5]/78 leading-[1.85]">
+              <p className="text-base text-[#E3D6C4] leading-[1.85]">
                 {speakersClub.description}
               </p>
 
