@@ -177,7 +177,7 @@ export default function HeroSection() {
                   rel="noreferrer"
                   aria-label="Open Resume PDF in new tab"
                   title="Open Resume PDF in new tab"
-                  className="inline-flex items-center justify-center px-3.5 rounded-[4px] bg-[#E9DFD0]/55 text-[#542638] border-[1.5px] border-[#542638] hover:border-[#C6AC7E] hover:bg-[#C6AC7E]/25 hover:-translate-y-0.5 transition-all duration-300"
+                  className="inline-flex items-center justify-center px-3.5 rounded-[4px] bg-transparent text-[#542638] border-[1.5px] border-[#542638] hover:border-[#C6AC7E] hover:bg-[#C6AC7E]/20 hover:-translate-y-0.5 transition-all duration-300"
                 >
                   <ArrowUpRight className="w-4 h-4" />
                 </a>
