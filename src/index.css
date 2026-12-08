@@ -1,25 +1,28 @@
 @import "tailwindcss";
 
 @theme {
-  /* Royal Noir Primary Backgrounds */
-  --color-noir: #121110;
-  --color-charcoal: #201C19;
-  --color-charcoal-sec: #29231F;
+  /* Royal Noir Refined Obsidian & Espresso Backgrounds */
+  --color-noir: #171412;
+  --color-charcoal: #201B18;
+  --color-charcoal-sec: #29211D;
 
-  /* Supporting Warm Dark Tones */
+  /* Dimensional Smoky Bronze & Wine Gradient Tones */
   --color-espresso: #382B25;
+  --color-bronze: #49352D;
+  --color-mocha: #604536;
   --color-burgundy: #542638;
   --color-burgundy-muted: #713B4C;
 
-  /* Metallic Gold Palette */
-  --color-gold-antique: #9E8050;
-  --color-gold-champagne: #D6B875;
-  --color-gold-luminous: #E5CA8A;
+  /* Luminous Metallic Champagne Gold Palette */
+  --color-gold-antique: #B08A4D;
+  --color-gold-champagne: #D8BD83;
+  --color-gold-metallic: #E4C77E;
+  --color-gold-luminous: #F0DDA7;
 
-  /* High-Contrast Text Shades */
-  --color-ivory: #F5F0E8;
-  --color-shimmer: #F1E6D2;
-  --color-warm-muted: #C9BBA8;
+  /* High-Contrast Warm Ivory Typography */
+  --color-ivory: #F4EBD9;
+  --color-shimmer: #E8D9B8;
+  --color-warm-muted: #CDBFA9;
 
   --font-serif: "Cormorant Garamond", "Bodoni Moda", Georgia, serif;
   --font-display: "Bodoni Moda", "Cormorant Garamond", Georgia, serif;
@@ -27,46 +30,50 @@
 }
 
 :root {
-  --bg-noir: #121110;
-  --bg-charcoal: #201C19;
-  --bg-charcoal-sec: #29231F;
-  --bg-espresso: #382B25;
-  --bg-burgundy: #542638;
-  --bg-burgundy-muted: #713B4C;
+  --bg-obsidian: #171412;
+  --bg-charcoal: #201B18;
+  --bg-smoky-espresso: #29211D;
 
-  --gold-antique: #9E8050;
-  --gold-champagne: #D6B875;
-  --gold-luminous: #E5CA8A;
+  --surface-espresso: #382B25;
+  --surface-bronze: #49352D;
+  --surface-mocha: #604536;
+  --surface-wine: #542638;
+  --surface-wine-muted: #713B4C;
 
-  --text-ivory: #F5F0E8;
-  --text-shimmer: #F1E6D2;
-  --text-secondary: #C9BBA8;
+  --gold-antique: #B08A4D;
+  --gold-champagne: #D8BD83;
+  --gold-metallic: #E4C77E;
+  --gold-luminous: #F0DDA7;
+
+  --text-ivory: #F4EBD9;
+  --text-champagne: #E8D9B8;
+  --text-secondary: #CDBFA9;
 }
 
 @layer base {
   html {
-    background-color: #121110;
-    color: #F5F0E8;
+    background-color: #171412;
+    color: #F4EBD9;
     font-family: var(--font-sans);
     scroll-behavior: smooth;
     scroll-padding-top: 4.75rem;
   }
 
   body {
-    background-color: #121110;
-    color: #F5F0E8;
+    background-color: #171412;
+    color: #F4EBD9;
     font-size: 16px;
     line-height: 1.72;
     overflow-x: hidden;
   }
 
   ::selection {
-    background-color: rgba(214, 184, 117, 0.3);
-    color: #F5F0E8;
+    background-color: rgba(216, 189, 131, 0.32);
+    color: #F4EBD9;
   }
 
   :focus-visible {
-    outline: 2px solid #D6B875;
+    outline: 2px solid #E4C77E;
     outline-offset: 3px;
   }
 }
@@ -89,12 +96,100 @@
   font-weight: 600;
 }
 
-/* Royal Noir Champagne-Gold Card Borders with Soft Illumination on Hover */
+/* =========================================================================
+   DIMENSIONAL SMOKY BRONZE, ESPRESSO & WINE-GRADIENT SURFACES
+   (Replaces all flat solid burgundy and flat medium-brown blocks)
+   ========================================================================= */
+
+/* 1. Primary Smoky Espresso-to-Bronze Surface */
+.surface-espresso {
+  background:
+    radial-gradient(ellipse 85% 65% at 100% 0%, rgba(216, 189, 131, 0.08) 0%, transparent 58%),
+    linear-gradient(135deg, #29211D 0%, #382B25 55%, #49352D 100%);
+}
+
+/* 2. Layered Wine Burgundy-to-Smoky Espresso Surface */
+.surface-burgundy-bronze {
+  background:
+    radial-gradient(ellipse 80% 60% at 12% 10%, rgba(113, 59, 76, 0.34) 0%, transparent 60%),
+    linear-gradient(135deg, #542638 0%, #49312F 50%, #29211D 100%);
+}
+
+/* 3. Smoky Bronze-to-Warm Mocha Depth Surface */
+.surface-smoky-bronze {
+  background:
+    radial-gradient(ellipse 75% 58% at 92% 14%, rgba(228, 199, 126, 0.09) 0%, transparent 56%),
+    linear-gradient(135deg, #201B18 0%, #382B25 55%, #604536 100%);
+}
+
+/* 4. Dark Obsidian Luxury Surface */
+.surface-obsidian-luxury {
+  background:
+    radial-gradient(ellipse 70% 55% at 88% 12%, rgba(73, 53, 45, 0.28) 0%, transparent 62%),
+    linear-gradient(145deg, #171412 0%, #29211D 60%, #382B25 100%);
+}
+
+/* 5. Elevated Charcoal-Espresso Surface (subtle depth for cards & forms) */
+.surface-charcoal-bronze {
+  background:
+    radial-gradient(ellipse 75% 55% at 10% 0%, rgba(96, 69, 54, 0.18) 0%, transparent 60%),
+    linear-gradient(150deg, #201B18 0%, #29211D 54%, #382B25 100%);
+}
+
+/* 6. Deep Wine-Charcoal Surface (subtle velvet wine warmth without flat fill) */
+.surface-wine-charcoal {
+  background:
+    radial-gradient(ellipse 78% 60% at 85% 15%, rgba(113, 59, 76, 0.26) 0%, transparent 62%),
+    linear-gradient(140deg, #3D1F2B 0%, #322423 52%, #201B18 100%);
+}
+
+/* Section Canvas Backdrops (layered dark alternation) */
+.section-obsidian {
+  background-color: #171412;
+  background-image:
+    radial-gradient(ellipse 58% 40% at 82% 12%, rgba(73, 53, 45, 0.22) 0%, transparent 68%),
+    radial-gradient(ellipse 46% 36% at 14% 88%, rgba(84, 38, 56, 0.14) 0%, transparent 66%),
+    linear-gradient(180deg, #171412 0%, #1D1815 55%, #171412 100%);
+}
+
+.section-charcoal {
+  background-color: #201B18;
+  background-image:
+    radial-gradient(ellipse 58% 42% at 16% 14%, rgba(84, 38, 56, 0.16) 0%, transparent 66%),
+    radial-gradient(ellipse 52% 38% at 86% 84%, rgba(96, 69, 54, 0.16) 0%, transparent 68%),
+    linear-gradient(180deg, #201B18 0%, #251F1B 52%, #1C1815 100%);
+}
+
+/* Dramatic Royal Noir Hero Canvas with Smoky Bronze & Deep Wine Illumination */
+.hero-noir-canvas {
+  background-color: #171412;
+  background-image:
+    radial-gradient(ellipse 60% 52% at 76% 24%, rgba(84, 38, 56, 0.34) 0%, rgba(73, 53, 45, 0.22) 44%, rgba(23, 20, 18, 0) 76%),
+    radial-gradient(ellipse 48% 44% at 18% 82%, rgba(176, 138, 77, 0.14) 0%, rgba(56, 43, 37, 0.12) 42%, rgba(23, 20, 18, 0) 72%),
+    linear-gradient(135deg, #171412 0%, #201B18 48%, #29211D 100%);
+}
+
+/* =========================================================================
+   POLISHED LUMINOUS METALLIC CHAMPAGNE-GOLD TYPOGRAPHY, BORDERS & ACCENTS
+   ========================================================================= */
+
+/* Luminous Metallic Champagne Gold Gradient Text */
+.text-gold-metallic {
+  background: linear-gradient(110deg, #B08A4D 0%, #D8BD83 32%, #F0DDA7 54%, #E4C77E 76%, #B08A4D 100%);
+  -webkit-background-clip: text;
+  background-clip: text;
+  color: transparent;
+}
+
+/* Polished Champagne Metallic Border & Hover Sheen */
 .gold-border-fine,
 .gold-border-dark {
-  border: 1.5px solid rgba(158, 128, 80, 0.65);
+  position: relative;
+  border: 1.25px solid rgba(216, 189, 131, 0.48);
   border-radius: 6px;
-  box-shadow: 0 12px 30px -18px rgba(0, 0, 0, 0.7);
+  box-shadow:
+    inset 0 1px 0 rgba(240, 221, 167, 0.22),
+    0 14px 34px -18px rgba(0, 0, 0, 0.82);
   transition: border-color 280ms cubic-bezier(0.22, 1, 0.36, 1),
     box-shadow 280ms cubic-bezier(0.22, 1, 0.36, 1),
     transform 280ms cubic-bezier(0.22, 1, 0.36, 1);
@@ -102,30 +197,42 @@
 
 .gold-border-fine:hover,
 .gold-border-dark:hover {
-  border-color: #D6B875;
-  box-shadow: 0 0 16px rgba(214, 184, 117, 0.2), 0 18px 36px -18px rgba(0, 0, 0, 0.8);
+  border-color: #E4C77E;
+  box-shadow:
+    inset 0 1px 0 rgba(240, 221, 167, 0.42),
+    0 0 20px rgba(228, 199, 126, 0.22),
+    0 18px 40px -18px rgba(0, 0, 0, 0.88);
 }
 
+/* Metallic Gradient Frame for Featured Portrait & Hero Elements */
 .gold-glow-frame {
-  border: 1.5px solid #D6B875;
+  border: 1.5px solid #E4C77E;
   border-radius: 6px;
-  box-shadow: 0 0 14px rgba(214, 184, 117, 0.18), 0 18px 40px -20px rgba(0, 0, 0, 0.78);
+  box-shadow:
+    inset 0 1px 0 rgba(240, 221, 167, 0.38),
+    0 0 18px rgba(216, 189, 131, 0.22),
+    0 20px 44px -20px rgba(0, 0, 0, 0.85);
   transition: border-color 280ms ease, box-shadow 280ms ease, transform 280ms ease;
 }
 
 .gold-glow-frame:hover {
-  border-color: #E5CA8A;
-  box-shadow: 0 0 20px rgba(229, 202, 138, 0.28), 0 22px 44px -20px rgba(0, 0, 0, 0.85);
+  border-color: #F0DDA7;
+  box-shadow:
+    inset 0 1px 0 rgba(240, 221, 167, 0.55),
+    0 0 26px rgba(240, 221, 167, 0.3),
+    0 24px 48px -20px rgba(0, 0, 0, 0.9);
 }
 
-/* Metallic Champagne-Gold Section Divider Lines */
+/* Shimmering Champagne-Gold Section Divider Lines */
 .gold-hairline-h {
   height: 1px;
   background: linear-gradient(
     90deg,
-    rgba(158, 128, 80, 0.12) 0%,
-    #D6B875 50%,
-    rgba(158, 128, 80, 0.12) 100%
+    rgba(176, 138, 77, 0.14) 0%,
+    #D8BD83 32%,
+    #F0DDA7 50%,
+    #B08A4D 68%,
+    rgba(176, 138, 77, 0.14) 100%
   );
 }
 
@@ -133,9 +240,10 @@
   height: 1.5px;
   background: linear-gradient(
     90deg,
-    #D6B875 0%,
-    rgba(158, 128, 80, 0.55) 55%,
-    rgba(158, 128, 80, 0.08) 100%
+    #F0DDA7 0%,
+    #E4C77E 28%,
+    #B08A4D 62%,
+    rgba(176, 138, 77, 0.1) 100%
   );
 }
 
@@ -143,102 +251,111 @@
   width: 1px;
   background: linear-gradient(
     180deg,
-    rgba(158, 128, 80, 0.12) 0%,
-    #D6B875 50%,
-    rgba(158, 128, 80, 0.12) 100%
+    rgba(176, 138, 77, 0.14) 0%,
+    #D8BD83 35%,
+    #F0DDA7 50%,
+    #B08A4D 68%,
+    rgba(176, 138, 77, 0.14) 100%
   );
 }
 
-/* Royal Noir Luxury Button Primitives */
+/* Metallic Champagne Pill / Badge */
+.badge-champagne {
+  background: linear-gradient(125deg, rgba(176, 138, 77, 0.22) 0%, rgba(216, 189, 131, 0.12) 55%, rgba(41, 33, 29, 0.65) 100%);
+  border: 1px solid rgba(228, 199, 126, 0.55);
+  color: #F0DDA7;
+}
+
+/* =========================================================================
+   POLISHED METALLIC BUTTON PRIMITIVES
+   ========================================================================= */
+
 .btn-gold-primary {
-  background-color: #D6B875;
-  color: #121110;
-  border: 1.5px solid #D6B875;
+  background: linear-gradient(110deg, #9E7942 0%, #D8BD83 35%, #F0DDA7 55%, #B08A4D 100%);
+  color: #171412;
+  border: 1.25px solid #F0DDA7;
   border-radius: 4px;
   font-weight: 600;
-  box-shadow: 0 8px 22px -12px rgba(214, 184, 117, 0.45);
-  transition: background-color 260ms ease, border-color 260ms ease,
+  box-shadow:
+    inset 0 1px 0 rgba(255, 248, 228, 0.55),
+    0 10px 26px -12px rgba(216, 189, 131, 0.5);
+  transition: filter 260ms ease, border-color 260ms ease,
     box-shadow 260ms ease, transform 260ms ease;
 }
 
 .btn-gold-primary:hover {
-  background-color: #E5CA8A;
-  border-color: #E5CA8A;
-  box-shadow: 0 0 18px rgba(229, 202, 138, 0.34);
+  filter: brightness(1.07);
+  border-color: #F4EBD9;
+  box-shadow:
+    inset 0 1px 0 rgba(255, 250, 236, 0.72),
+    0 0 22px rgba(240, 221, 167, 0.36);
   transform: translateY(-2px);
 }
 
 .btn-maroon-primary,
 .btn-obsidian-primary {
-  background-color: #542638;
-  color: #F5F0E8;
-  border: 1.5px solid #9E8050;
+  background: linear-gradient(135deg, #542638 0%, #49312F 55%, #29211D 100%);
+  color: #F4EBD9;
+  border: 1.25px solid rgba(216, 189, 131, 0.65);
   border-radius: 4px;
   font-weight: 600;
-  box-shadow: 0 10px 24px -14px rgba(0, 0, 0, 0.65);
-  transition: background-color 260ms ease, border-color 260ms ease,
+  box-shadow:
+    inset 0 1px 0 rgba(240, 221, 167, 0.2),
+    0 10px 24px -14px rgba(0, 0, 0, 0.72);
+  transition: background 260ms ease, border-color 260ms ease,
     box-shadow 260ms ease, transform 260ms ease;
 }
 
 .btn-maroon-primary:hover,
 .btn-obsidian-primary:hover {
-  background-color: #713B4C;
-  border-color: #D6B875;
-  box-shadow: 0 0 14px rgba(214, 184, 117, 0.24);
+  background: linear-gradient(135deg, #713B4C 0%, #542638 52%, #382B25 100%);
+  border-color: #F0DDA7;
+  box-shadow: 0 0 18px rgba(228, 199, 126, 0.26);
   transform: translateY(-2px);
 }
 
 .btn-outline-dark,
 .btn-outline-light {
-  background-color: rgba(18, 17, 16, 0.65);
-  color: #F5F0E8;
-  border: 1.5px solid #9E8050;
+  background: linear-gradient(145deg, rgba(23, 20, 18, 0.82) 0%, rgba(41, 33, 29, 0.7) 100%);
+  color: #F4EBD9;
+  border: 1.25px solid rgba(216, 189, 131, 0.65);
   border-radius: 4px;
   font-weight: 600;
-  transition: background-color 260ms ease, border-color 260ms ease,
+  transition: background 260ms ease, border-color 260ms ease,
     color 260ms ease, box-shadow 260ms ease, transform 260ms ease;
 }
 
 .btn-outline-dark:hover,
 .btn-outline-light:hover {
-  background-color: #382B25;
-  border-color: #D6B875;
-  color: #E5CA8A;
-  box-shadow: 0 0 14px rgba(214, 184, 117, 0.2);
+  background: linear-gradient(135deg, #29211D 0%, #382B25 55%, #49352D 100%);
+  border-color: #F0DDA7;
+  color: #F0DDA7;
+  box-shadow: 0 0 16px rgba(228, 199, 126, 0.22);
   transform: translateY(-2px);
-}
-
-/* Dramatic Royal Noir Hero Canvas with Subtle Espresso & Burgundy Tonal Warmth */
-.hero-noir-canvas {
-  background-color: #121110;
-  background-image:
-    radial-gradient(ellipse 62% 54% at 76% 24%, rgba(84, 38, 56, 0.34) 0%, rgba(56, 43, 37, 0.16) 45%, rgba(18, 17, 16, 0) 76%),
-    radial-gradient(ellipse 48% 46% at 18% 82%, rgba(158, 128, 80, 0.12) 0%, rgba(18, 17, 16, 0) 70%),
-    linear-gradient(135deg, #121110 0%, #1B1715 52%, #201C19 100%);
 }
 
 /* Subtle Metallic Noir Grain Texture */
 .editorial-grain {
-  background-image: radial-gradient(rgba(214, 184, 117, 0.045) 0.5px, transparent 0.5px);
+  background-image: radial-gradient(rgba(228, 199, 126, 0.05) 0.5px, transparent 0.5px);
   background-size: 22px 22px;
 }
 
-/* Custom Royal Noir & Antique Gold Scrollbar */
+/* Custom Obsidian & Metallic Gold Scrollbar */
 ::-webkit-scrollbar {
   width: 8px;
   height: 8px;
 }
 
 ::-webkit-scrollbar-track {
-  background: #121110;
+  background: #171412;
 }
 
 ::-webkit-scrollbar-thumb {
-  background: #9E8050;
+  background: linear-gradient(180deg, #B08A4D 0%, #D8BD83 50%, #9E7942 100%);
 }
 
 ::-webkit-scrollbar-thumb:hover {
-  background: #D6B875;
+  background: linear-gradient(180deg, #D8BD83 0%, #F0DDA7 50%, #B08A4D 100%);
 }
 
 /* Slow Seal Rotation */

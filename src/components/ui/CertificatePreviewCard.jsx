@@ -32,7 +32,7 @@ export default function CertificatePreviewCard({
     <GoldCornerFrame
       showCorners
       cornerSize={10}
-      className={`overflow-hidden bg-[#29231F] text-[#F5F0E8] ${
+      className={`overflow-hidden surface-espresso text-[#F4EBD9] ${
         compact ? 'p-4' : 'p-5 sm:p-6'
       }`}
     >
@@ -41,16 +41,16 @@ export default function CertificatePreviewCard({
         <button
           type="button"
           onClick={handlePreview}
-          className="sm:col-span-5 group relative block w-full overflow-hidden rounded-[4px] border-[1.5px] border-[#9E8050] hover:border-[#D6B875] bg-[#121110] cursor-pointer transition-colors"
+          className="sm:col-span-5 group relative block w-full overflow-hidden rounded-[4px] border-[1.25px] border-[#D8BD83]/75 hover:border-[#F0DDA7] bg-[#171412] cursor-pointer transition-colors"
           aria-label={`Preview ${certificate.title}`}
         >
           {isPdf ? (
             <div className="aspect-[16/11] flex flex-col items-center justify-center p-4 text-center">
-              <FileText className="w-7 h-7 text-[#D6B875] mb-2 stroke-[1.5]" />
-              <span className="label-micro text-[#D6B875]">Original PDF</span>
+              <FileText className="w-7 h-7 text-[#E4C77E] mb-2 stroke-[1.5]" />
+              <span className="label-micro text-[#E4C77E]">Original PDF</span>
             </div>
           ) : (
-            <div className="aspect-[16/11] overflow-hidden bg-[#121110]">
+            <div className="aspect-[16/11] overflow-hidden bg-[#171412]">
               <img
                 src={certificate.src}
                 alt={certificate.title || `${organization} certificate`}
@@ -64,13 +64,13 @@ export default function CertificatePreviewCard({
         {/* Organization, Role & Actions */}
         <div className="sm:col-span-7 flex flex-col justify-between gap-3">
           <div>
-            <p className="label-micro text-[#D6B875]">
+            <p className="label-micro text-[#E4C77E]">
               Verified Internship Certificate
             </p>
-            <h4 className="mt-1.5 font-editorial text-2xl sm:text-3xl font-medium text-[#F5F0E8] leading-snug">
+            <h4 className="mt-1.5 font-editorial text-2xl sm:text-3xl font-medium text-[#F4EBD9] leading-snug">
               {organization || certificate.organization}
             </h4>
-            <p className="mt-1 text-xs uppercase tracking-[0.18em] font-medium text-[#C9BBA8]">
+            <p className="mt-1 text-xs uppercase tracking-[0.18em] font-medium text-[#CDBFA9]">
               {role || certificate.role}
             </p>
           </div>

@@ -165,7 +165,7 @@ export default function App() {
 
   return (
     <MotionConfig reducedMotion="user">
-      <div className="min-h-screen bg-[#121110] text-[#F5F0E8]">
+      <div className="min-h-screen bg-[#171412] text-[#F4EBD9]">
       <Navbar activeSection={activeSection} />
 
       <main>

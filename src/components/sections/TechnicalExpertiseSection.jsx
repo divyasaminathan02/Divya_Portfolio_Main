@@ -92,7 +92,7 @@ export default function TechnicalExpertiseSection() {
   return (
     <section
       id="expertise"
-      className="relative bg-[#201C19] text-[#F5F0E8] py-24 sm:py-28 border-b border-[#9E8050]/55 overflow-x-clip"
+      className="relative section-charcoal text-[#F4EBD9] py-24 sm:py-28 border-b border-[#D8BD83]/35 overflow-x-clip"
     >
       <div className="max-w-7xl mx-auto px-5 sm:px-8 lg:px-12">
         {/* =================================================================
@@ -100,7 +100,7 @@ export default function TechnicalExpertiseSection() {
            ================================================================= */}
         <EditorialReveal>
           <div className="flex items-center gap-4 mb-6">
-            <span className="label-micro text-[#D6B875] shrink-0">
+            <span className="label-micro text-[#E4C77E] shrink-0">
               06 — {SKILLS_SECTION_META.eyebrow}
             </span>
             <motion.div
@@ -111,15 +111,15 @@ export default function TechnicalExpertiseSection() {
               style={{ transformOrigin: '0% 50%' }}
               className="gold-hairline-left flex-1"
             />
-            <DiamondSparkle className="w-2.5 h-2.5 text-[#D6B875] shrink-0" />
+            <DiamondSparkle className="w-2.5 h-2.5 text-[#F0DDA7] shrink-0" />
           </div>
 
           <div className="grid grid-cols-1 lg:grid-cols-12 gap-8 lg:gap-12 items-center mb-14 sm:mb-16">
             <div className="lg:col-span-7">
-              <h2 className="font-monument text-4xl sm:text-5xl lg:text-[56px] font-normal tracking-[-0.015em] leading-[1.04] text-[#F5F0E8]">
+              <h2 className="font-monument text-4xl sm:text-5xl lg:text-[56px] font-normal tracking-[-0.015em] leading-[1.04] text-[#F4EBD9]">
                 {SKILLS_SECTION_META.heading}
               </h2>
-              <p className="mt-5 text-base sm:text-[17px] text-[#C9BBA8] leading-[1.82] max-w-2xl border-l-2 border-[#D6B875] pl-5">
+              <p className="mt-5 text-base sm:text-[17px] text-[#CDBFA9] leading-[1.82] max-w-2xl border-l-2 border-[#E4C77E] pl-5">
                 {SKILLS_SECTION_META.introduction}
               </p>
             </div>
@@ -129,41 +129,41 @@ export default function TechnicalExpertiseSection() {
               <GoldCornerFrame
                 showCorners
                 cornerSize={12}
-                className="relative overflow-hidden bg-gradient-to-br from-[#542638] via-[#29231F] to-[#121110] text-[#F5F0E8] p-6 sm:p-7"
+                className="relative overflow-hidden surface-burgundy-bronze text-[#F4EBD9] p-6 sm:p-7"
               >
                 <div
                   aria-hidden="true"
-                  className="pointer-events-none absolute top-0 right-0 w-36 h-36 border-b border-l border-[#D6B875]/25 rounded-bl-[80px]"
+                  className="pointer-events-none absolute top-0 right-0 w-36 h-36 border-b border-l border-[#E4C77E]/30 rounded-bl-[80px]"
                 />
                 <div
                   aria-hidden="true"
-                  className="pointer-events-none absolute bottom-4 right-5 flex items-center gap-1.5 opacity-55"
+                  className="pointer-events-none absolute bottom-4 right-5 flex items-center gap-1.5 opacity-65"
                 >
-                  <span className="w-1.5 h-1.5 rounded-full bg-[#D6B875]" />
-                  <span className="w-8 h-[1px] bg-[#9E8050]" />
-                  <span className="w-1.5 h-1.5 rotate-45 bg-[#E5CA8A]" />
+                  <span className="w-1.5 h-1.5 rounded-full bg-[#F0DDA7]" />
+                  <span className="w-8 h-[1px] bg-[#D8BD83]" />
+                  <span className="w-1.5 h-1.5 rotate-45 bg-[#F0DDA7]" />
                 </div>
 
                 <div className="relative z-10">
-                  <div className="flex items-center gap-2 text-xs font-semibold uppercase tracking-[0.2em] text-[#D6B875] pb-4 border-b border-[#9E8050]/45">
-                    <Layers className="w-4 h-4 shrink-0" />
+                  <div className="flex items-center gap-2 text-xs font-semibold uppercase tracking-[0.2em] text-[#E4C77E] pb-4 border-b border-[#D8BD83]/40">
+                    <Layers className="w-4 h-4 shrink-0 text-[#F0DDA7]" />
                     <span>Toolkit Overview</span>
                   </div>
 
                   <div className="mt-5 grid grid-cols-2 gap-5">
                     <div>
-                      <span className="font-monument text-4xl sm:text-5xl text-[#D6B875] leading-none block">
+                      <span className="font-monument text-4xl sm:text-5xl text-gold-metallic leading-none block">
                         {String(totalCategories).padStart(2, '0')}
                       </span>
-                      <span className="mt-1.5 block text-xs uppercase tracking-[0.16em] text-[#F1E6D2]">
+                      <span className="mt-1.5 block text-xs uppercase tracking-[0.16em] text-[#E8D9B8]">
                         Knowledge Domains
                       </span>
                     </div>
-                    <div className="border-l border-[#9E8050]/45 pl-5">
-                      <span className="font-monument text-4xl sm:text-5xl text-[#F5F0E8] leading-none block">
+                    <div className="border-l border-[#D8BD83]/40 pl-5">
+                      <span className="font-monument text-4xl sm:text-5xl text-[#F4EBD9] leading-none block">
                         {totalUniqueSkills}
                       </span>
-                      <span className="mt-1.5 block text-xs uppercase tracking-[0.16em] text-[#F1E6D2]">
+                      <span className="mt-1.5 block text-xs uppercase tracking-[0.16em] text-[#E8D9B8]">
                         Verified Skills
                       </span>
                     </div>
@@ -175,20 +175,20 @@ export default function TechnicalExpertiseSection() {
         </EditorialReveal>
 
         {/* =================================================================
-            B. FEATURED TECHNOLOGIES SHOWCASE (ESPRESSO & BURGUNDY CARDS)
+            B. FEATURED TECHNOLOGIES SHOWCASE (LAYERED BRONZE & WINE GRADIENTS)
            ================================================================= */}
         <EditorialReveal delay={0.04} className="mb-14 sm:mb-16">
           <div className="flex flex-wrap items-end justify-between gap-3 mb-6">
             <div>
-              <span className="label-micro text-[#D6B875] flex items-center gap-2">
-                <Sparkles className="w-3.5 h-3.5 text-[#D6B875]" />
+              <span className="label-micro text-[#E4C77E] flex items-center gap-2">
+                <Sparkles className="w-3.5 h-3.5 text-[#F0DDA7]" />
                 <span>Core Stack Highlights</span>
               </span>
-              <h3 className="mt-1.5 font-editorial text-3xl sm:text-[34px] font-medium text-[#F5F0E8] leading-tight">
+              <h3 className="mt-1.5 font-editorial text-3xl sm:text-[34px] font-medium text-[#F4EBD9] leading-tight">
                 Featured Technologies
               </h3>
             </div>
-            <span className="text-xs font-semibold uppercase tracking-[0.16em] text-[#C9BBA8]">
+            <span className="text-xs font-semibold uppercase tracking-[0.16em] text-[#CDBFA9]">
               {featuredTechnologies.length} Core Technologies · Click any card for details
             </span>
           </div>
@@ -197,7 +197,13 @@ export default function TechnicalExpertiseSection() {
             {featuredTechnologies.map((tech, idx) => {
               const isSelected =
                 inspectedSkill?.name === tech.name && inspectedSkill?.source === 'featured';
-              const isBurgundyAccent = idx < 2;
+              const surfaceClass = isSelected
+                ? 'surface-burgundy-bronze border-[#F0DDA7] shadow-[0_0_20px_rgba(240,221,167,0.28)]'
+                : idx < 2
+                  ? 'surface-burgundy-bronze border-[#D8BD83]/55 hover:border-[#F0DDA7] hover:shadow-[0_0_18px_rgba(228,199,126,0.22)]'
+                  : idx % 2 === 0
+                    ? 'surface-espresso border-[#D8BD83]/45 hover:border-[#E4C77E] hover:shadow-[0_0_16px_rgba(228,199,126,0.2)]'
+                    : 'surface-charcoal-bronze border-[#D8BD83]/45 hover:border-[#E4C77E] hover:shadow-[0_0_16px_rgba(228,199,126,0.2)]';
               return (
                 <motion.button
                   key={tech.name}
@@ -210,30 +216,24 @@ export default function TechnicalExpertiseSection() {
                     );
                     setActiveCategoryId(tech.categoryId);
                   }}
-                  className={`group text-left rounded-[6px] p-5 border-[1.5px] transition-all duration-300 cursor-pointer flex flex-col justify-between ${
-                    isSelected
-                      ? 'bg-[#542638] text-[#F5F0E8] border-[#E5CA8A] shadow-[0_0_16px_rgba(214,184,117,0.24)]'
-                      : isBurgundyAccent
-                        ? 'bg-[#542638]/90 text-[#F5F0E8] border-[#9E8050] hover:border-[#D6B875] hover:shadow-[0_0_14px_rgba(214,184,117,0.2)]'
-                        : 'bg-[#382B25] text-[#F5F0E8] border-[#9E8050]/70 hover:border-[#D6B875] hover:shadow-[0_0_14px_rgba(214,184,117,0.18)]'
-                  }`}
+                  className={`group text-left rounded-[6px] p-5 border-[1.25px] text-[#F4EBD9] transition-all duration-300 cursor-pointer flex flex-col justify-between ${surfaceClass}`}
                 >
                   <div>
                     <div className="flex items-start justify-between gap-3">
-                      <span className="w-11 h-11 shrink-0 rounded-[5px] flex items-center justify-center border border-[#9E8050] bg-[#121110] text-[#D6B875] group-hover:border-[#E5CA8A] group-hover:text-[#E5CA8A] transition-colors duration-300">
+                      <span className="w-11 h-11 shrink-0 rounded-[5px] flex items-center justify-center border border-[#D8BD83]/60 surface-obsidian-luxury text-[#F0DDA7] group-hover:border-[#F0DDA7] group-hover:shadow-[0_0_12px_rgba(240,221,167,0.25)] transition-all duration-300">
                         <TechIcon name={tech.name} className="w-5 h-5" />
                       </span>
 
-                      <span className="text-[10.5px] font-semibold uppercase tracking-[0.15em] px-2.5 py-1 rounded-[4px] border border-[#9E8050]/60 bg-[#201C19] text-[#D6B875]">
+                      <span className="text-[10.5px] font-semibold uppercase tracking-[0.15em] px-2.5 py-1 rounded-[4px] badge-champagne">
                         {tech.categoryLabel.split(' ')[0]}
                       </span>
                     </div>
 
-                    <h4 className="mt-4 font-editorial text-2xl font-medium text-[#F5F0E8] group-hover:text-[#E5CA8A] transition-colors leading-snug">
+                    <h4 className="mt-4 font-editorial text-2xl font-medium text-[#F4EBD9] group-hover:text-[#F0DDA7] transition-colors leading-snug">
                       {tech.name}
                     </h4>
 
-                    <p className="mt-1.5 text-sm leading-relaxed text-[#C9BBA8]">
+                    <p className="mt-1.5 text-sm leading-relaxed text-[#CDBFA9]">
                       {tech.description}
                     </p>
                   </div>
@@ -247,15 +247,15 @@ export default function TechnicalExpertiseSection() {
             C & D. INTERACTIVE CATEGORY NAVIGATION + FILTERED TECHNOLOGY GRID
            ================================================================= */}
         <EditorialReveal delay={0.07}>
-          <div className="bg-[#121110] rounded-[8px] border-[1.5px] border-[#9E8050]/75 p-6 sm:p-8 lg:p-10 shadow-[0_18px_40px_-20px_rgba(0,0,0,0.85)]">
+          <div className="surface-obsidian-luxury rounded-[8px] border-[1.25px] border-[#D8BD83]/45 p-6 sm:p-8 lg:p-10 shadow-[0_18px_40px_-20px_rgba(0,0,0,0.88)]">
             <div className="flex flex-wrap items-end justify-between gap-3 mb-6">
               <div>
-                <span className="label-micro text-[#D6B875]">Explore by Domain</span>
-                <h3 className="mt-1 font-editorial text-3xl font-medium text-[#F5F0E8]">
+                <span className="label-micro text-[#E4C77E]">Explore by Domain</span>
+                <h3 className="mt-1 font-editorial text-3xl font-medium text-[#F4EBD9]">
                   Complete Skillset Directory
                 </h3>
               </div>
-              <span className="text-xs font-semibold uppercase tracking-[0.16em] text-[#C9BBA8]">
+              <span className="text-xs font-semibold uppercase tracking-[0.16em] text-[#CDBFA9]">
                 Select any category to inspect every verified skill
               </span>
             </div>
@@ -264,7 +264,7 @@ export default function TechnicalExpertiseSection() {
             <div
               role="tablist"
               aria-label="Technical skill categories"
-              className="flex items-center gap-2.5 overflow-x-auto pb-3 lg:flex-wrap lg:overflow-visible border-b border-[#9E8050]/45 mb-8"
+              className="flex items-center gap-2.5 overflow-x-auto pb-3 lg:flex-wrap lg:overflow-visible border-b border-[#D8BD83]/35 mb-8"
             >
               {TECHNICAL_EXPERTISE.map((cat) => {
                 const isActive = cat.id === activeCategoryId;
@@ -281,25 +281,19 @@ export default function TechnicalExpertiseSection() {
                       setActiveCategoryId(cat.id);
                       setInspectedSkill(null);
                     }}
-                    className={`relative shrink-0 inline-flex items-center gap-2.5 px-4 py-2.5 rounded-full text-xs font-semibold uppercase tracking-[0.13em] border-[1.5px] transition-all duration-300 cursor-pointer ${
+                    className={`relative shrink-0 inline-flex items-center gap-2.5 px-4 py-2.5 rounded-full text-xs font-semibold uppercase tracking-[0.13em] border-[1.25px] transition-all duration-300 cursor-pointer ${
                       isActive
-                        ? 'bg-[#542638] text-[#F5F0E8] border-[#D6B875] shadow-[0_0_12px_rgba(214,184,117,0.24)]'
-                        : 'bg-[#29231F] text-[#F1E6D2] border-[#9E8050]/55 hover:border-[#D6B875] hover:bg-[#382B25]'
+                        ? 'surface-burgundy-bronze text-[#F4EBD9] border-[#F0DDA7] shadow-[0_0_16px_rgba(240,221,167,0.24)]'
+                        : 'surface-charcoal-bronze text-[#E8D9B8] border-[#D8BD83]/40 hover:border-[#E4C77E] hover:text-[#F4EBD9]'
                     }`}
                   >
                     <Icon
                       className={`w-3.5 h-3.5 shrink-0 ${
-                        isActive ? 'text-[#E5CA8A]' : 'text-[#D6B875]'
+                        isActive ? 'text-[#F0DDA7]' : 'text-[#E4C77E]'
                       }`}
                     />
                     <span>{label}</span>
-                    <span
-                      className={`px-1.5 py-0.5 rounded-full text-[11px] leading-none ${
-                        isActive
-                          ? 'bg-[#121110] text-[#E5CA8A]'
-                          : 'bg-[#121110] text-[#D6B875]'
-                      }`}
-                    >
+                    <span className="px-1.5 py-0.5 rounded-full text-[11px] leading-none bg-[#171412]/80 text-[#F0DDA7]">
                       {cat.items.length}
                     </span>
 
@@ -307,7 +301,7 @@ export default function TechnicalExpertiseSection() {
                       <motion.span
                         layoutId="activeTechCategoryUnderline"
                         transition={{ type: 'spring', stiffness: 340, damping: 32 }}
-                        className="absolute -bottom-[13px] left-4 right-4 h-[2px] bg-[#D6B875] hidden lg:block"
+                        className="absolute -bottom-[13px] left-4 right-4 h-[2px] bg-gradient-to-r from-[#B08A4D] via-[#F0DDA7] to-[#D8BD83] hidden lg:block"
                       />
                     )}
                   </button>
@@ -315,7 +309,7 @@ export default function TechnicalExpertiseSection() {
               })}
             </div>
 
-            {/* Active Category Header + Interactive Espresso Technology Cards */}
+            {/* Active Category Header + Layered Dark Espresso & Charcoal Technology Cards */}
             <AnimatePresence mode="wait">
               <motion.div
                 key={activeCategory.id}
@@ -326,19 +320,19 @@ export default function TechnicalExpertiseSection() {
               >
                 <div className="flex flex-wrap items-center justify-between gap-4 mb-6">
                   <div className="flex items-center gap-3.5">
-                    <span className="w-10 h-10 shrink-0 rounded-[5px] bg-[#542638] border border-[#D6B875] text-[#D6B875] flex items-center justify-center">
+                    <span className="w-10 h-10 shrink-0 rounded-[5px] surface-burgundy-bronze border border-[#E4C77E] text-[#F0DDA7] flex items-center justify-center">
                       <ActiveCategoryIcon className="w-5 h-5 stroke-[1.6]" />
                     </span>
                     <div>
-                      <h4 className="font-editorial text-2xl sm:text-3xl font-medium text-[#F5F0E8] leading-tight">
+                      <h4 className="font-editorial text-2xl sm:text-3xl font-medium text-[#F4EBD9] leading-tight">
                         {activeCategoryLabel}
                       </h4>
-                      <p className="text-sm text-[#C9BBA8] mt-0.5">
+                      <p className="text-sm text-[#CDBFA9] mt-0.5">
                         {activeCategory.tagline}
                       </p>
                     </div>
                   </div>
-                  <span className="px-3.5 py-1.5 rounded-[4px] bg-[#29231F] border border-[#9E8050] text-xs font-semibold uppercase tracking-[0.16em] text-[#D6B875]">
+                  <span className="px-3.5 py-1.5 rounded-[4px] badge-champagne text-xs font-semibold uppercase tracking-[0.16em]">
                     {activeCategory.items.length}{' '}
                     {activeCategory.items.length === 1 ? 'Technology' : 'Technologies'}
                   </span>
@@ -373,28 +367,30 @@ export default function TechnicalExpertiseSection() {
                                 }
                           )
                         }
-                        className={`group text-left rounded-[6px] p-5 border-[1.5px] transition-all duration-300 cursor-pointer flex flex-col justify-between ${
+                        className={`group text-left rounded-[6px] p-5 border-[1.25px] text-[#F4EBD9] transition-all duration-300 cursor-pointer flex flex-col justify-between ${
                           isDetailOpen
-                            ? 'bg-[#542638] text-[#F5F0E8] border-[#E5CA8A] shadow-[0_0_16px_rgba(214,184,117,0.24)]'
-                            : 'bg-[#382B25] text-[#F5F0E8] border-[#9E8050]/70 hover:border-[#D6B875] hover:shadow-[0_0_14px_rgba(214,184,117,0.18)]'
+                            ? 'surface-burgundy-bronze border-[#F0DDA7] shadow-[0_0_20px_rgba(240,221,167,0.28)]'
+                            : idx % 2 === 0
+                              ? 'surface-espresso border-[#D8BD83]/45 hover:border-[#F0DDA7] hover:shadow-[0_0_16px_rgba(228,199,126,0.22)]'
+                              : 'surface-charcoal-bronze border-[#D8BD83]/45 hover:border-[#F0DDA7] hover:shadow-[0_0_16px_rgba(228,199,126,0.22)]'
                         }`}
                       >
                         <div>
                           <div className="flex items-center justify-between gap-3">
-                            <span className="w-10 h-10 shrink-0 rounded-[5px] flex items-center justify-center border border-[#9E8050] bg-[#201C19] text-[#D6B875] group-hover:border-[#E5CA8A] group-hover:text-[#E5CA8A] transition-colors duration-300">
+                            <span className="w-10 h-10 shrink-0 rounded-[5px] flex items-center justify-center border border-[#D8BD83]/55 surface-obsidian-luxury text-[#F0DDA7] group-hover:border-[#F0DDA7] transition-colors duration-300">
                               <TechIcon name={skill} className="w-5 h-5" />
                             </span>
 
-                            <span className="text-[10.5px] font-semibold uppercase tracking-[0.16em] text-[#D6B875]">
+                            <span className="text-[10.5px] font-semibold uppercase tracking-[0.16em] text-[#E4C77E]">
                               {activeCategory.shortLabel}
                             </span>
                           </div>
 
-                          <h5 className="mt-4 font-editorial text-2xl font-medium text-[#F5F0E8] group-hover:text-[#E5CA8A] transition-colors leading-snug">
+                          <h5 className="mt-4 font-editorial text-2xl font-medium text-[#F4EBD9] group-hover:text-[#F0DDA7] transition-colors leading-snug">
                             {skill}
                           </h5>
 
-                          <p className="mt-1.5 text-sm leading-relaxed text-[#C9BBA8]">
+                          <p className="mt-1.5 text-sm leading-relaxed text-[#CDBFA9]">
                             {desc}
                           </p>
                         </div>
@@ -413,20 +409,20 @@ export default function TechnicalExpertiseSection() {
                   animate={{ opacity: 1, y: 0 }}
                   exit={{ opacity: 0, y: 6 }}
                   transition={{ duration: 0.24, ease: EASE }}
-                  className="mt-6 p-5 rounded-[6px] bg-[#29231F] text-[#F5F0E8] border border-[#D6B875] flex flex-wrap items-start justify-between gap-4"
+                  className="mt-6 p-5 rounded-[6px] surface-smoky-bronze text-[#F4EBD9] border border-[#E4C77E] flex flex-wrap items-start justify-between gap-4"
                 >
                   <div className="flex items-start gap-3.5 max-w-3xl">
-                    <span className="w-10 h-10 shrink-0 rounded-[5px] bg-[#542638] border border-[#D6B875] text-[#E5CA8A] flex items-center justify-center mt-0.5">
+                    <span className="w-10 h-10 shrink-0 rounded-[5px] surface-burgundy-bronze border border-[#F0DDA7] text-[#F0DDA7] flex items-center justify-center mt-0.5">
                       <TechIcon name={inspectedSkill.name} className="w-5 h-5" />
                     </span>
                     <div>
-                      <span className="label-micro text-[#D6B875] block">
+                      <span className="label-micro text-[#E4C77E] block">
                         {inspectedSkill.categoryLabel}
                       </span>
-                      <p className="mt-1 font-editorial text-2xl text-[#F5F0E8]">
+                      <p className="mt-1 font-editorial text-2xl text-[#F4EBD9]">
                         {inspectedSkill.name}
                       </p>
-                      <p className="mt-1 text-sm text-[#F1E6D2] leading-relaxed">
+                      <p className="mt-1 text-sm text-[#E8D9B8] leading-relaxed">
                         {inspectedSkill.description}
                       </p>
                     </div>
@@ -449,12 +445,12 @@ export default function TechnicalExpertiseSection() {
             E. COMPACT CLOSING STATEMENT
            ================================================================= */}
         <EditorialReveal delay={0.08}>
-          <div className="mt-12 pt-8 border-t border-[#9E8050]/45 flex flex-wrap items-center justify-center gap-3 text-center">
-            <DiamondSparkle className="w-2.5 h-2.5 text-[#D6B875] shrink-0" />
-            <p className="font-editorial italic text-2xl sm:text-[26px] text-[#F1E6D2]">
+          <div className="mt-12 pt-8 border-t border-[#D8BD83]/35 flex flex-wrap items-center justify-center gap-3 text-center">
+            <DiamondSparkle className="w-2.5 h-2.5 text-[#F0DDA7] shrink-0" />
+            <p className="font-editorial italic text-2xl sm:text-[26px] text-[#E8D9B8]">
               {SKILLS_SECTION_META.closingStatement}
             </p>
-            <DiamondSparkle className="w-2.5 h-2.5 text-[#D6B875] shrink-0" />
+            <DiamondSparkle className="w-2.5 h-2.5 text-[#F0DDA7] shrink-0" />
           </div>
         </EditorialReveal>
       </div>

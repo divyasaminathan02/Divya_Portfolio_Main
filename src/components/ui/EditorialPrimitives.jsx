@@ -2,7 +2,7 @@ import { useEffect, useState } from 'react';
 import { motion, AnimatePresence } from 'framer-motion';
 import { X, ChevronLeft, ChevronRight, Download, FileText, Image as ImageIcon } from 'lucide-react';
 
-export function DiamondSparkle({ className = 'w-3 h-3 text-[#D6B875]' }) {
+export function DiamondSparkle({ className = 'w-3 h-3 text-[#E4C77E]' }) {
   return (
     <svg
       viewBox="0 0 16 16"
@@ -83,10 +83,10 @@ export function EditorialWatermark({ text = 'SD', dark = true, className = '' })
 export function FolioTag({ index = '01', total = '10', dark = true }) {
   return (
     <span
-      className={`inline-flex items-center gap-2 px-3 py-1 text-[11px] font-semibold uppercase tracking-[0.22em] border ${
+      className={`inline-flex items-center gap-2 px-3 py-1 rounded-[4px] text-[11px] font-semibold uppercase tracking-[0.22em] border ${
         dark
-          ? 'border-[#9E8050]/75 bg-[#201C19]/90 text-[#D6B875]'
-          : 'border-[#9E8050]/75 bg-[#29231F]/90 text-[#F1E6D2]'
+          ? 'border-[#D8BD83]/55 surface-obsidian-luxury text-[#F0DDA7]'
+          : 'border-[#D8BD83]/55 surface-charcoal-bronze text-[#E8D9B8]'
       }`}
     >
       <span>Folio {index}</span>
@@ -105,31 +105,36 @@ export function GoldCornerFrame({
 }) {
   const borderClass = hoverGlow
     ? 'gold-border-dark'
-    : 'border-[1.5px] border-[#9E8050]/65 rounded-[6px]';
+    : 'border-[1.25px] border-[#D8BD83]/50 rounded-[6px]';
 
   return (
     <div className={`relative ${borderClass} ${className}`}>
+      {/* Fine Top Metallic Champagne Specular Edge */}
+      <span
+        aria-hidden="true"
+        className="pointer-events-none absolute inset-x-4 top-0 h-[1px] bg-gradient-to-r from-transparent via-[#F0DDA7]/55 to-transparent"
+      />
       {showCorners && (
         <>
           <span
             aria-hidden="true"
             style={{ width: cornerSize, height: cornerSize }}
-            className="pointer-events-none absolute -top-[1.5px] -left-[1.5px] border-t-2 border-l-2 border-[#D6B875] rounded-tl-[4px]"
+            className="pointer-events-none absolute -top-[1.5px] -left-[1.5px] border-t-2 border-l-2 border-[#F0DDA7] rounded-tl-[4px]"
           />
           <span
             aria-hidden="true"
             style={{ width: cornerSize, height: cornerSize }}
-            className="pointer-events-none absolute -top-[1.5px] -right-[1.5px] border-t-2 border-r-2 border-[#D6B875] rounded-tr-[4px]"
+            className="pointer-events-none absolute -top-[1.5px] -right-[1.5px] border-t-2 border-r-2 border-[#E4C77E] rounded-tr-[4px]"
           />
           <span
             aria-hidden="true"
             style={{ width: cornerSize, height: cornerSize }}
-            className="pointer-events-none absolute -bottom-[1.5px] -left-[1.5px] border-b-2 border-l-2 border-[#D6B875] rounded-bl-[4px]"
+            className="pointer-events-none absolute -bottom-[1.5px] -left-[1.5px] border-b-2 border-l-2 border-[#E4C77E] rounded-bl-[4px]"
           />
           <span
             aria-hidden="true"
             style={{ width: cornerSize, height: cornerSize }}
-            className="pointer-events-none absolute -bottom-[1.5px] -right-[1.5px] border-b-2 border-r-2 border-[#D6B875] rounded-br-[4px]"
+            className="pointer-events-none absolute -bottom-[1.5px] -right-[1.5px] border-b-2 border-r-2 border-[#F0DDA7] rounded-br-[4px]"
           />
         </>
       )}
@@ -299,7 +304,7 @@ export function MediaGalleryFrame({
   return (
     <GoldCornerFrame
       dark={dark}
-      className="relative w-full overflow-hidden flex flex-col items-center justify-center p-6 text-center bg-[#201C19]"
+      className="relative w-full overflow-hidden flex flex-col items-center justify-center p-6 text-center surface-charcoal-bronze"
     >
       <div className={`relative ${aspectClass} w-full flex flex-col items-center justify-center`}>
         <div
@@ -367,7 +372,7 @@ export function AssetViewerModal({ modalState, onClose }) {
           animate={{ opacity: 1 }}
           exit={{ opacity: 0 }}
           transition={{ duration: 0.25 }}
-          className="fixed inset-0 z-[60] bg-[#121110]/94 backdrop-blur-md flex items-center justify-center p-4 sm:p-8"
+          className="fixed inset-0 z-[60] bg-[#171412]/94 backdrop-blur-md flex items-center justify-center p-4 sm:p-8"
           onClick={onClose}
           role="dialog"
           aria-modal="true"
@@ -377,7 +382,7 @@ export function AssetViewerModal({ modalState, onClose }) {
             animate={{ opacity: 1, scale: 1, y: 0 }}
             exit={{ opacity: 0, scale: 0.96, y: 12 }}
             transition={{ duration: 0.3, ease: [0.22, 1, 0.36, 1] }}
-            className="relative w-full max-w-5xl rounded-[6px] bg-[#201C19] border-[1.5px] border-[#D6B875] shadow-[0_24px_64px_-16px_rgba(0,0,0,0.85)] p-5 sm:p-7 max-h-[90vh] flex flex-col"
+            className="relative w-full max-w-5xl rounded-[6px] surface-charcoal-bronze border-[1.5px] border-[#E4C77E] shadow-[0_24px_64px_-16px_rgba(0,0,0,0.88)] p-5 sm:p-7 max-h-[90vh] flex flex-col"
             onClick={(e) => e.stopPropagation()}
           >
             {/* Header */}
