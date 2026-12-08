@@ -2,15 +2,13 @@ import { Eye, ExternalLink, Download, FileText } from 'lucide-react';
 import { GoldCornerFrame } from './EditorialPrimitives';
 
 /**
- * Reusable editorial certificate display component.
+ * Reusable Royal Noir editorial certificate display component.
  * Renders ONLY when a real uploaded certificate (image or PDF) is provided.
- * Never fabricates or displays a fake certificate button.
  */
 export default function CertificatePreviewCard({
   certificate,
   organization,
   role,
-  dark = false,
   compact = false,
   onViewCertificate,
 }) {
@@ -32,29 +30,27 @@ export default function CertificatePreviewCard({
 
   return (
     <GoldCornerFrame
-      dark={dark}
+      showCorners
       cornerSize={10}
-      className={`overflow-hidden ${
-        dark ? 'bg-[#40202E] text-[#F5EFE5]' : 'bg-[#F5EFE5] text-[#382B29]'
-      } ${compact ? 'p-4' : 'p-5 sm:p-6'}`}
+      className={`overflow-hidden bg-[#29231F] text-[#F5F0E8] ${
+        compact ? 'p-4' : 'p-5 sm:p-6'
+      }`}
     >
       <div className="grid grid-cols-1 sm:grid-cols-12 gap-5 items-center">
-        {/* Original Certificate Preview */}
+        {/* Original Unmodified Certificate Preview */}
         <button
           type="button"
           onClick={handlePreview}
-          className={`sm:col-span-5 group relative block w-full overflow-hidden border-[1.5px] ${
-            dark ? 'border-[#C6AC7E]/85 bg-[#542638]' : 'border-[#C6AC7E] bg-[#E9DFD0]'
-          } cursor-pointer`}
+          className="sm:col-span-5 group relative block w-full overflow-hidden rounded-[4px] border-[1.5px] border-[#9E8050] hover:border-[#D6B875] bg-[#121110] cursor-pointer transition-colors"
           aria-label={`Preview ${certificate.title}`}
         >
           {isPdf ? (
             <div className="aspect-[16/11] flex flex-col items-center justify-center p-4 text-center">
-              <FileText className="w-7 h-7 text-[#D2B77F] mb-2 stroke-[1.5]" />
-              <span className="label-micro text-[#D2B77F]">Original PDF</span>
+              <FileText className="w-7 h-7 text-[#D6B875] mb-2 stroke-[1.5]" />
+              <span className="label-micro text-[#D6B875]">Original PDF</span>
             </div>
           ) : (
-            <div className="aspect-[16/11] overflow-hidden bg-[#542638]">
+            <div className="aspect-[16/11] overflow-hidden bg-[#121110]">
               <img
                 src={certificate.src}
                 alt={certificate.title || `${organization} certificate`}
@@ -68,17 +64,13 @@ export default function CertificatePreviewCard({
         {/* Organization, Role & Actions */}
         <div className="sm:col-span-7 flex flex-col justify-between gap-3">
           <div>
-            <p className={`label-micro ${dark ? 'text-[#D2B77F]' : 'text-[#663448]'}`}>
+            <p className="label-micro text-[#D6B875]">
               Verified Internship Certificate
             </p>
-            <h4 className="mt-1.5 font-editorial text-2xl sm:text-3xl font-medium leading-snug">
+            <h4 className="mt-1.5 font-editorial text-2xl sm:text-3xl font-medium text-[#F5F0E8] leading-snug">
               {organization || certificate.organization}
             </h4>
-            <p
-              className={`mt-1 text-xs uppercase tracking-[0.18em] font-medium ${
-                dark ? 'text-[#E9DFD0]' : 'text-[#382B29]'
-              }`}
-            >
+            <p className="mt-1 text-xs uppercase tracking-[0.18em] font-medium text-[#C9BBA8]">
               {role || certificate.role}
             </p>
           </div>
@@ -87,9 +79,7 @@ export default function CertificatePreviewCard({
             <button
               type="button"
               onClick={handlePreview}
-              className={`inline-flex items-center gap-2 px-5 py-2.5 text-xs uppercase tracking-[0.18em] cursor-pointer ${
-                dark ? 'btn-gold-primary' : 'btn-obsidian-primary'
-              }`}
+              className="inline-flex items-center gap-2 px-5 py-2.5 text-xs uppercase tracking-[0.18em] btn-gold-primary cursor-pointer"
             >
               <Eye className="w-3.5 h-3.5" />
               <span>View Certificate</span>
@@ -99,9 +89,7 @@ export default function CertificatePreviewCard({
               href={certificate.src}
               target="_blank"
               rel="noreferrer"
-              className={`inline-flex items-center gap-1.5 px-4 py-2.5 text-xs uppercase tracking-[0.18em] ${
-                dark ? 'btn-outline-dark' : 'btn-outline-light'
-              }`}
+              className="inline-flex items-center gap-1.5 px-4 py-2.5 text-xs uppercase tracking-[0.18em] btn-outline-dark"
             >
               <span>Open</span>
               <ExternalLink className="w-3.5 h-3.5" />
@@ -111,7 +99,7 @@ export default function CertificatePreviewCard({
               href={certificate.src}
               download
               aria-label="Download certificate"
-              className={`p-2.5 ${dark ? 'btn-outline-dark' : 'btn-outline-light'}`}
+              className="p-2.5 btn-outline-dark"
               title="Download certificate"
             >
               <Download className="w-4 h-4" />

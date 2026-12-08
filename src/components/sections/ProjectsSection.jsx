@@ -33,7 +33,7 @@ function ProjectCoverVisual({ project, compact = false }) {
 
   if (project.images?.length > 0) {
     return (
-      <div className="relative w-full h-full overflow-hidden bg-[#40202E]">
+      <div className="relative w-full h-full overflow-hidden bg-[#121110]">
         <img
           src={project.images[0].src}
           alt={project.images[0].alt || project.title}
@@ -42,11 +42,11 @@ function ProjectCoverVisual({ project, compact = false }) {
         />
         <div
           aria-hidden="true"
-          className="pointer-events-none absolute inset-x-0 bottom-0 h-16 bg-gradient-to-t from-[#40202E]/80 via-[#40202E]/25 to-transparent"
+          className="pointer-events-none absolute inset-x-0 bottom-0 h-16 bg-gradient-to-t from-[#121110]/85 via-[#121110]/30 to-transparent"
         />
         {!compact && project.images.length > 1 && (
-          <span className="absolute bottom-3 right-3 inline-flex items-center gap-1.5 px-2.5 py-1 bg-[#40202E]/92 backdrop-blur-xs border-[1px] border-[#C6AC7E]/75 text-[10px] uppercase tracking-[0.18em] text-[#F5EFE5]">
-            <Images className="w-3 h-3 text-[#D2B77F]" />
+          <span className="absolute bottom-3 right-3 inline-flex items-center gap-1.5 px-2.5 py-1 bg-[#121110]/92 backdrop-blur-xs border-[1px] border-[#9E8050]/75 text-[10px] uppercase tracking-[0.18em] text-[#F5F0E8]">
+            <Images className="w-3 h-3 text-[#D6B875]" />
             {project.images.length} Screens
           </span>
         )}
@@ -58,12 +58,12 @@ function ProjectCoverVisual({ project, compact = false }) {
   if (project.visualMotif === 'commerce-workflow') {
     const stages = ['QUOTATION', 'NEGOTIATION', 'APPROVAL', 'FULFILMENT'];
     return (
-      <div className="relative w-full h-full bg-[#40202E] text-[#F5EFE5] p-6 sm:p-8 flex flex-col justify-between overflow-hidden">
+      <div className="relative w-full h-full bg-[#121110] text-[#F5F0E8] p-6 sm:p-8 flex flex-col justify-between overflow-hidden">
         <div
           aria-hidden="true"
-          className="pointer-events-none absolute inset-3.5 border-[0.75px] border-[#C6AC7E]/35"
+          className="pointer-events-none absolute inset-3.5 border-[0.75px] border-[#9E8050]/35"
         />
-        <div className="relative z-10 flex items-center justify-between text-[9.5px] uppercase tracking-[0.24em] text-[#D2B77F]">
+        <div className="relative z-10 flex items-center justify-between text-[9.5px] uppercase tracking-[0.24em] text-[#D6B875]">
           <span>B2B Commerce Engine</span>
           <span>Indian MSMEs</span>
         </div>
@@ -73,27 +73,27 @@ function ProjectCoverVisual({ project, compact = false }) {
             {stages.map((stage, i) => (
               <div
                 key={stage}
-                className="border-[1px] border-[#C6AC7E]/70 bg-[#542638]/92 px-2.5 py-3 text-center"
+                className="border-[1px] border-[#9E8050]/70 bg-[#201C19]/92 px-2.5 py-3 text-center"
               >
-                <span className="block font-editorial text-lg text-[#D2B77F] leading-none">
+                <span className="block font-editorial text-lg text-[#D6B875] leading-none">
                   0{i + 1}
                 </span>
-                <span className="mt-1.5 block text-[8.5px] tracking-[0.18em] text-[#F5EFE5]/85">
+                <span className="mt-1.5 block text-[8.5px] tracking-[0.18em] text-[#F5F0E8]/85">
                   {stage}
                 </span>
               </div>
             ))}
           </div>
           {!compact && (
-            <p className="mt-4 text-center font-editorial italic text-base text-[#D2B77F]/85">
+            <p className="mt-4 text-center font-editorial italic text-base text-[#D6B875]/85">
               FastAPI · PostgreSQL · JWT/RBAC · Real-Time WebSockets
             </p>
           )}
         </div>
 
-        <div className="relative z-10 flex items-center justify-between text-[9.5px] uppercase tracking-[0.2em] text-[#F5EFE5]/50">
+        <div className="relative z-10 flex items-center justify-between text-[9.5px] uppercase tracking-[0.2em] text-[#F5F0E8]/50">
           <span>Architecture Schematic</span>
-          <span className="text-[#C6AC7E]">Screenshots Pending</span>
+          <span className="text-[#D6B875]">Screenshots Pending</span>
         </div>
       </div>
     );
@@ -110,12 +110,12 @@ function ProjectCoverVisual({ project, compact = false }) {
       'Liquidity',
     ];
     return (
-      <div className="relative w-full h-full bg-[#40202E] text-[#F5EFE5] p-6 sm:p-8 flex flex-col justify-between overflow-hidden">
+      <div className="relative w-full h-full bg-[#121110] text-[#F5F0E8] p-6 sm:p-8 flex flex-col justify-between overflow-hidden">
         <div
           aria-hidden="true"
-          className="pointer-events-none absolute inset-3.5 border-[0.75px] border-[#C6AC7E]/35"
+          className="pointer-events-none absolute inset-3.5 border-[0.75px] border-[#9E8050]/35"
         />
-        <div className="relative z-10 flex items-center justify-between text-[9.5px] uppercase tracking-[0.24em] text-[#D2B77F]">
+        <div className="relative z-10 flex items-center justify-between text-[9.5px] uppercase tracking-[0.24em] text-[#D6B875]">
           <span>Multi-Agent AI Network</span>
           <span>NBFC Intelligence</span>
         </div>
@@ -125,10 +125,10 @@ function ProjectCoverVisual({ project, compact = false }) {
             {agents.map((agent) => (
               <div
                 key={agent}
-                className="border-[0.75px] border-[#C6AC7E]/55 bg-[#542638] px-2 py-2.5 text-center"
+                className="border-[0.75px] border-[#9E8050]/55 bg-[#201C19] px-2 py-2.5 text-center"
               >
-                <span className="block w-1.5 h-1.5 rotate-45 bg-[#C6AC7E] mx-auto mb-1.5" />
-                <span className="block text-[9px] uppercase tracking-[0.14em] text-[#F5EFE5]/85">
+                <span className="block w-1.5 h-1.5 rotate-45 bg-[#D6B875] mx-auto mb-1.5" />
+                <span className="block text-[9px] uppercase tracking-[0.14em] text-[#F5F0E8]/85">
                   {agent}
                 </span>
               </div>
@@ -136,9 +136,9 @@ function ProjectCoverVisual({ project, compact = false }) {
           </div>
         </div>
 
-        <div className="relative z-10 flex items-center justify-between text-[9.5px] uppercase tracking-[0.2em] text-[#F5EFE5]/50">
+        <div className="relative z-10 flex items-center justify-between text-[9.5px] uppercase tracking-[0.2em] text-[#F5F0E8]/50">
           <span>PSG Tech E-Summit Pitch</span>
-          <span className="text-[#C6AC7E]">Screenshots Pending</span>
+          <span className="text-[#D6B875]">Screenshots Pending</span>
         </div>
       </div>
     );
@@ -147,10 +147,10 @@ function ProjectCoverVisual({ project, compact = false }) {
   return (
     <div
       className={`w-full h-full flex items-center justify-center p-6 ${
-        isLightCard ? 'bg-[#663448] text-[#F5EFE5]' : 'bg-[#40202E] text-[#F5EFE5]'
+        isLightCard ? 'bg-[#382B25] text-[#F5F0E8]' : 'bg-[#121110] text-[#F5F0E8]'
       }`}
     >
-      <span className="font-editorial text-4xl font-light text-[#D2B77F]">{project.title}</span>
+      <span className="font-editorial text-4xl font-light text-[#D6B875]">{project.title}</span>
     </div>
   );
 }
@@ -217,14 +217,14 @@ export default function ProjectsSection({ onSelectProject, isDetailOpen = false 
   return (
     <section
       id="projects"
-      className="relative bg-[#542638] text-[#F5EFE5] py-24 sm:py-32 overflow-x-clip border-y-[1.5px] border-[#C6AC7E]/85"
+      className="relative bg-[#121110] text-[#F5F0E8] py-24 sm:py-28 overflow-x-clip border-b border-[#9E8050]/55"
     >
       <div className="relative z-10 max-w-7xl mx-auto px-5 sm:px-8 lg:px-12">
         {/* SECTION MASTHEAD */}
         <EditorialReveal>
           <div className="flex flex-wrap items-center justify-between gap-4 mb-6">
             <div className="flex items-center gap-4 flex-1 min-w-[200px]">
-              <span className="label-micro text-[#D2B77F] shrink-0">03 — Featured Projects</span>
+              <span className="label-micro text-[#D6B875] shrink-0">03 — Featured Projects</span>
               <motion.div
                 initial={{ scaleX: 0 }}
                 whileInView={{ scaleX: 1 }}
@@ -236,8 +236,8 @@ export default function ProjectsSection({ onSelectProject, isDetailOpen = false 
             </div>
 
             <div className="flex items-center gap-2.5 shrink-0">
-              <DiamondSparkle className="w-2.5 h-2.5 text-[#D2B77F]" />
-              <span className="label-micro text-[#D2B77F]">
+              <DiamondSparkle className="w-2.5 h-2.5 text-[#D6B875]" />
+              <span className="label-micro text-[#D6B875]">
                 {PROJECTS_SECTION_META.eyebrow}
               </span>
             </div>
@@ -245,7 +245,7 @@ export default function ProjectsSection({ onSelectProject, isDetailOpen = false 
 
           <div className="flex flex-col lg:flex-row lg:items-end justify-between gap-6 mb-12 sm:mb-16">
             <div className="max-w-3xl">
-              <h2 className="font-monument uppercase text-4xl sm:text-5xl md:text-6xl font-normal tracking-[0.01em] leading-[1.02] text-[#F5EFE5]">
+              <h2 className="font-monument uppercase text-4xl sm:text-5xl md:text-6xl font-normal tracking-[0.01em] leading-[1.02] text-[#F5F0E8]">
                 {PROJECTS_SECTION_META.heading}
               </h2>
               <p className="mt-4 text-base sm:text-[17px] text-[#E8DFD1] leading-[1.78] max-w-2xl">
@@ -255,7 +255,7 @@ export default function ProjectsSection({ onSelectProject, isDetailOpen = false 
 
             {/* Slide Counter & Arrow Controls */}
             <div className="flex items-center gap-5 shrink-0">
-              <div className="font-editorial text-2xl sm:text-3xl tracking-wider text-[#D2B77F] select-none font-medium">
+              <div className="font-editorial text-2xl sm:text-3xl tracking-wider text-[#D6B875] select-none font-medium">
                 <span>{String(activeIndex + 1).padStart(2, '0')}</span>
                 <span className="text-[#E8DFD1]/50 text-xl mx-1.5">/</span>
                 <span className="text-[#E8DFD1] text-xl">
@@ -300,27 +300,27 @@ export default function ProjectsSection({ onSelectProject, isDetailOpen = false 
               whileHover={{ opacity: 0.98, y: 10, scale: 0.96 }}
               transition={{ duration: 0.45, ease: EASE_EDITORIAL }}
               aria-label={`Activate previous project: ${prevProject.title}`}
-              className="hidden lg:flex lg:col-span-3 flex-col text-left bg-[#40202E] gold-border-dark shadow-[0_24px_55px_-22px_rgba(36,21,26,0.85)] overflow-hidden group cursor-pointer"
+              className="hidden lg:flex lg:col-span-3 flex-col text-left bg-[#201C19] gold-border-dark shadow-[0_24px_55px_-22px_rgba(0,0,0,0.85)] overflow-hidden group cursor-pointer"
             >
-              <div className="aspect-[16/10] w-full overflow-hidden border-b-[1.5px] border-[#D2B77F]/65">
+              <div className="aspect-[16/10] w-full overflow-hidden border-b-[1.5px] border-[#D6B875]/65">
                 <ProjectCoverVisual project={prevProject} compact />
               </div>
               <div className="p-5 flex-1 flex flex-col justify-between min-h-[168px]">
                 <div>
                   <div className="flex items-center justify-between gap-2">
-                    <span className="label-micro text-[#D2B77F]">{prevProject.index}</span>
+                    <span className="label-micro text-[#D6B875]">{prevProject.index}</span>
                     <span className="text-xs font-medium uppercase tracking-[0.16em] text-[#E8DFD1]">
                       Previous
                     </span>
                   </div>
-                  <h3 className="mt-2 font-editorial text-2xl font-medium text-[#F5EFE5] leading-tight">
+                  <h3 className="mt-2 font-editorial text-2xl font-medium text-[#F5F0E8] leading-tight">
                     {prevProject.title}
                   </h3>
-                  <p className="mt-1 text-xs uppercase tracking-[0.14em] text-[#D2B77F] truncate">
+                  <p className="mt-1 text-xs uppercase tracking-[0.14em] text-[#D6B875] truncate">
                     {prevProject.category}
                   </p>
                 </div>
-                <span className="mt-4 inline-flex items-center gap-1.5 text-xs font-semibold uppercase tracking-[0.18em] text-[#D2B77F]">
+                <span className="mt-4 inline-flex items-center gap-1.5 text-xs font-semibold uppercase tracking-[0.18em] text-[#D6B875]">
                   <ArrowLeft className="w-3.5 h-3.5" />
                   <span>Bring Forward</span>
                 </span>
@@ -350,23 +350,23 @@ export default function ProjectsSection({ onSelectProject, isDetailOpen = false 
                     {/* Subtle offset architectural gold frame behind active exhibition card */}
                     <div
                       aria-hidden="true"
-                      className="pointer-events-none hidden sm:block absolute -inset-2.5 border-[1.5px] border-[#D2B77F]/40"
+                      className="pointer-events-none hidden sm:block absolute -inset-2.5 border-[1.5px] border-[#D6B875]/40"
                     />
                     <GoldCornerFrame
-                      dark={!isActiveLight}
-                      cornerSize={18}
-                      className={`relative overflow-hidden shadow-[0_34px_95px_-28px_rgba(36,21,26,0.75)] ${
+                      showCorners
+                      cornerSize={14}
+                      className={`relative overflow-hidden shadow-[0_34px_95px_-28px_rgba(0,0,0,0.9)] ${
                         isActiveWarm
-                          ? 'bg-[#E9DFD0] text-[#382B29] ring-1 ring-[#C6AC7E]/70'
+                          ? 'bg-[#382B25] text-[#F5F0E8] ring-1 ring-[#D6B875]/65'
                           : isActiveBeige
-                            ? 'bg-[#E9DFD0] text-[#382B29]'
-                            : 'bg-[#663448] text-[#F5EFE5] shadow-[0_0_16px_rgba(198,172,126,0.28),0_34px_95px_-28px_rgba(36,21,26,0.8)]'
+                            ? 'bg-[#542638] text-[#F5F0E8]'
+                            : 'bg-[#29231F] text-[#F5F0E8]'
                       }`}
                     >
                       {/* Visual Showcase Stage */}
                       <div
                         onClick={() => onSelectProject(activeProject)}
-                        className="relative aspect-[16/10] w-full overflow-hidden border-b-[1.5px] border-[#C6AC7E]/65 cursor-pointer"
+                        className="relative aspect-[16/10] w-full overflow-hidden border-b border-[#9E8050]/65 cursor-pointer"
                       >
                         <ProjectCoverVisual project={activeProject} />
 
@@ -374,9 +374,9 @@ export default function ProjectsSection({ onSelectProject, isDetailOpen = false 
                         {activeProject.images?.length > 1 && (
                           <div
                             aria-hidden="true"
-                            className="hidden sm:block absolute bottom-3.5 left-3.5 w-36 bg-[#40202E]/96 p-1 border-[1.5px] border-[#D2B77F] shadow-[0_14px_34px_-10px_rgba(36,21,26,0.85),0_0_10px_rgba(198,172,126,0.28)] transition-transform duration-500 group-hover:-translate-y-1"
+                            className="hidden sm:block absolute bottom-3.5 left-3.5 w-36 bg-[#121110]/96 p-1 rounded-[4px] border border-[#D6B875] shadow-[0_14px_34px_-10px_rgba(0,0,0,0.85)] transition-transform duration-500 group-hover:-translate-y-1"
                           >
-                            <div className="aspect-[16/10] w-full overflow-hidden bg-[#542638]">
+                            <div className="aspect-[16/10] w-full overflow-hidden bg-[#201C19]">
                               <img
                                 src={activeProject.images[1].src}
                                 alt=""
@@ -389,19 +389,13 @@ export default function ProjectsSection({ onSelectProject, isDetailOpen = false 
 
                       {/* Top Overlay Index & Special Badges */}
                       <div className="absolute top-3.5 left-3.5 right-3.5 flex items-center justify-between gap-2 pointer-events-none">
-                        <span className="px-3 py-1 bg-[#40202E]/94 backdrop-blur-xs border-[1px] border-[#D2B77F]/80 text-[10px] uppercase tracking-[0.22em] text-[#D2B77F]">
+                        <span className="px-3 py-1 rounded-[4px] bg-[#121110]/92 backdrop-blur-xs border border-[#D6B875]/80 text-[10px] font-semibold uppercase tracking-[0.22em] text-[#D6B875]">
                           {activeProject.index} · {activeProject.year}
                         </span>
 
                         {activeProject.specialLabel && (
-                          <span
-                            className={`inline-flex items-center gap-1.5 px-3 py-1 backdrop-blur-xs border-[1px] text-[10px] uppercase tracking-[0.18em] ${
-                              isActiveWarm
-                                ? 'bg-[#F5EFE5]/94 border-[#C6AC7E] text-[#542638] font-semibold'
-                                : 'bg-[#40202E]/94 border-[#D2B77F]/85 text-[#D2B77F]'
-                            }`}
-                          >
-                            {isActiveWarm && <Heart className="w-3 h-3 text-[#663448]" />}
+                          <span className="inline-flex items-center gap-1.5 px-3 py-1 rounded-[4px] backdrop-blur-xs border border-[#D6B875]/80 bg-[#201C19]/92 text-[10px] font-semibold uppercase tracking-[0.18em] text-[#F5F0E8]">
+                            {isActiveWarm && <Heart className="w-3 h-3 text-[#D6B875]" />}
                             {activeProject.specialLabel}
                           </span>
                         )}
@@ -410,77 +404,46 @@ export default function ProjectsSection({ onSelectProject, isDetailOpen = false 
 
                     {/* Editorial Body */}
                     <div className="p-6 sm:p-8">
-                      <p
-                        className={`label-micro ${
-                          isActiveLight ? 'text-[#663448]' : 'text-[#D2B77F]'
-                        }`}
-                      >
+                      <p className="label-micro text-[#D6B875]">
                         {activeProject.category}
                       </p>
 
                       <div className="mt-2 flex flex-wrap items-baseline justify-between gap-3">
-                        <h3
-                          className={`font-monument text-3xl sm:text-4xl font-normal tracking-[0.01em] transition-colors ${
-                            isActiveLight
-                              ? 'text-[#542638]'
-                              : 'text-[#F5EFE5] group-hover:text-[#D2B77F]'
-                          }`}
-                        >
+                        <h3 className="font-monument text-3xl sm:text-4xl font-normal tracking-[0.01em] text-[#F5F0E8] group-hover:text-[#D6B875] transition-colors">
                           {activeProject.title}
                         </h3>
-                        <span
-                          className={`font-editorial italic text-lg font-medium ${
-                            isActiveLight ? 'text-[#5A4A47]' : 'text-[#D2B77F]'
-                          }`}
-                        >
+                        <span className="font-editorial italic text-lg font-medium text-[#D6B875]">
                           No. {activeProject.index}
                         </span>
                       </div>
 
-                      <div className="w-20 h-[2px] bg-[#C6AC7E] my-4 shadow-[0_0_8px_rgba(198,172,126,0.28)]" />
+                      <div className="w-20 h-[1.5px] bg-[#D6B875] my-4" />
 
-                      <p
-                        className={`text-[15.5px] sm:text-base leading-[1.75] ${
-                          isActiveLight ? 'text-[#382B29]' : 'text-[#E9DFD0]'
-                        }`}
-                      >
+                      <p className="text-[15.5px] sm:text-base leading-[1.78] text-[#C9BBA8]">
                         {activeProject.oneLiner}
                       </p>
 
                       {/* Special warm personal touch for Pawtopia */}
                       {isActiveWarm && activeProject.personalReflection && (
-                        <p className="mt-4 pl-4 border-l-2 border-[#663448] font-editorial italic text-lg text-[#382B29] font-medium leading-relaxed line-clamp-2">
+                        <p className="mt-4 pl-4 border-l-2 border-[#D6B875] font-editorial italic text-lg text-[#F1E6D2] font-normal leading-relaxed line-clamp-2">
                           &ldquo;{activeProject.personalReflection}&rdquo;
                         </p>
                       )}
 
-                      {/* Tech Stack Preview with Recognizable SVG Icons */}
+                      {/* Tech Stack Preview in Dark Espresso Brown with Gold/Ivory Text */}
                       {activeProject.techStack?.length > 0 && (
                         <div className="mt-5 flex flex-wrap gap-2">
                           {activeProject.techStack.slice(0, 5).map((tech) => (
                             <span
                               key={tech}
-                              className={`inline-flex items-center gap-1.5 px-3 py-1.5 text-xs font-semibold uppercase tracking-[0.12em] border-[1.5px] ${
-                                isActiveLight
-                                  ? 'border-[#C6AC7E] bg-[#F5EFE5] text-[#542638]'
-                                  : 'border-[#C6AC7E]/80 bg-[#40202E] text-[#F5EFE5]'
-                              }`}
+                              className="inline-flex items-center gap-1.5 px-3 py-1.5 rounded-[4px] text-xs font-semibold uppercase tracking-[0.12em] border border-[#9E8050]/80 bg-[#382B25] text-[#F1E6D2]"
                             >
-                              <TechIcon
-                                name={tech}
-                                className={`w-3.5 h-3.5 ${
-                                  isActiveLight ? 'text-[#663448]' : 'text-[#D2B77F]'
-                                }`}
-                              />
+                              <TechIcon name={tech} className="w-3.5 h-3.5 text-[#D6B875]" />
                               <span>{tech}</span>
                             </span>
                           ))}
                           {activeProject.techStack.length > 5 && (
-                            <span
-                              className={`px-2 py-1.5 text-xs font-semibold uppercase tracking-[0.14em] ${
-                                isActiveLight ? 'text-[#663448]' : 'text-[#D2B77F]'
-                              }`}
-                            >
+                            <span className="px-2 py-1.5 text-xs font-semibold uppercase tracking-[0.14em] text-[#D6B875]">
                               +{activeProject.techStack.length - 5}
                             </span>
                           )}
@@ -488,17 +451,11 @@ export default function ProjectsSection({ onSelectProject, isDetailOpen = false 
                       )}
 
                       {/* Action Buttons Row */}
-                      <div
-                        className={`mt-7 pt-5 border-t-[1.5px] flex flex-wrap items-center justify-between gap-3 ${
-                          isActiveLight ? 'border-[#C6AC7E]/60' : 'border-[#D2B77F]/65'
-                        }`}
-                      >
+                      <div className="mt-7 pt-5 border-t border-[#9E8050]/55 flex flex-wrap items-center justify-between gap-3">
                         <button
                           type="button"
                           onClick={() => onSelectProject(activeProject)}
-                          className={`inline-flex items-center gap-2.5 px-6 py-3 text-xs uppercase tracking-[0.2em] cursor-pointer ${
-                            isActiveLight ? 'btn-obsidian-primary' : 'btn-gold-primary'
-                          }`}
+                          className="inline-flex items-center gap-2.5 px-6 py-3 text-xs uppercase tracking-[0.2em] btn-gold-primary cursor-pointer"
                         >
                           <span>Explore Project</span>
                           <ArrowUpRight className="w-4 h-4" />
@@ -511,9 +468,7 @@ export default function ProjectsSection({ onSelectProject, isDetailOpen = false 
                               href={activeProject.githubUrl}
                               target="_blank"
                               rel="noreferrer"
-                              className={`inline-flex items-center gap-2 px-4 py-2.5 text-xs uppercase tracking-[0.18em] ${
-                                isActiveLight ? 'btn-outline-light' : 'btn-outline-dark'
-                              }`}
+                              className="inline-flex items-center gap-2 px-4 py-2.5 text-xs uppercase tracking-[0.18em] btn-outline-dark"
                             >
                               <Github className="w-4 h-4" />
                               <span>View GitHub</span>
@@ -550,27 +505,27 @@ export default function ProjectsSection({ onSelectProject, isDetailOpen = false 
               whileHover={{ opacity: 0.98, y: -24, scale: 0.96 }}
               transition={{ duration: 0.45, ease: EASE_EDITORIAL }}
               aria-label={`Activate next project: ${nextProject.title}`}
-              className="hidden lg:flex lg:col-span-3 flex-col text-left bg-[#40202E] gold-border-dark shadow-[0_24px_55px_-22px_rgba(36,21,26,0.85)] overflow-hidden group cursor-pointer"
+              className="hidden lg:flex lg:col-span-3 flex-col text-left bg-[#201C19] gold-border-dark shadow-[0_24px_55px_-22px_rgba(0,0,0,0.85)] overflow-hidden group cursor-pointer"
             >
-              <div className="aspect-[16/10] w-full overflow-hidden border-b-[1.5px] border-[#D2B77F]/65">
+              <div className="aspect-[16/10] w-full overflow-hidden border-b-[1.5px] border-[#D6B875]/65">
                 <ProjectCoverVisual project={nextProject} compact />
               </div>
               <div className="p-5 flex-1 flex flex-col justify-between min-h-[168px]">
                 <div>
                   <div className="flex items-center justify-between gap-2">
-                    <span className="label-micro text-[#D2B77F]">{nextProject.index}</span>
+                    <span className="label-micro text-[#D6B875]">{nextProject.index}</span>
                     <span className="text-xs font-medium uppercase tracking-[0.16em] text-[#E8DFD1]">
                       Next
                     </span>
                   </div>
-                  <h3 className="mt-2 font-editorial text-2xl font-medium text-[#F5EFE5] leading-tight">
+                  <h3 className="mt-2 font-editorial text-2xl font-medium text-[#F5F0E8] leading-tight">
                     {nextProject.title}
                   </h3>
-                  <p className="mt-1 text-xs uppercase tracking-[0.14em] text-[#D2B77F] truncate">
+                  <p className="mt-1 text-xs uppercase tracking-[0.14em] text-[#D6B875] truncate">
                     {nextProject.category}
                   </p>
                 </div>
-                <span className="mt-4 inline-flex items-center gap-1.5 text-xs font-semibold uppercase tracking-[0.18em] text-[#D2B77F]">
+                <span className="mt-4 inline-flex items-center gap-1.5 text-xs font-semibold uppercase tracking-[0.18em] text-[#D6B875]">
                   <span>Bring Forward</span>
                   <ArrowRight className="w-3.5 h-3.5" />
                 </span>
@@ -588,15 +543,15 @@ export default function ProjectsSection({ onSelectProject, isDetailOpen = false 
                 aria-label={`Go to project ${proj.index}: ${proj.title}`}
                 className={`h-[4px] transition-all duration-300 cursor-pointer ${
                   idx === activeIndex
-                    ? 'w-10 bg-[#C6AC7E] shadow-[0_0_8px_rgba(198,172,126,0.45)]'
-                    : 'w-3.5 bg-[#C6AC7E]/50 hover:bg-[#C6AC7E]'
+                    ? 'w-10 bg-[#D6B875] shadow-[0_0_8px_rgba(198,172,126,0.45)]'
+                    : 'w-3.5 bg-[#D6B875]/50 hover:bg-[#D6B875]'
                 }`}
               />
             ))}
           </div>
 
           {/* Interactive 6-Project Editorial Index Selector */}
-          <div className="mt-10 pt-6 border-t-[1.5px] border-[#D2B77F]/65 grid grid-cols-2 sm:grid-cols-3 lg:grid-cols-6 gap-3">
+          <div className="mt-10 pt-6 border-t-[1.5px] border-[#D6B875]/65 grid grid-cols-2 sm:grid-cols-3 lg:grid-cols-6 gap-3">
             {FEATURED_PROJECTS.map((proj, idx) => {
               const isActive = idx === activeIndex;
               return (
@@ -604,29 +559,29 @@ export default function ProjectsSection({ onSelectProject, isDetailOpen = false 
                   key={proj.id}
                   type="button"
                   onClick={() => goTo(idx)}
-                  className={`group text-left px-4 py-3.5 border-[1.5px] transition-all duration-300 cursor-pointer ${
+                  className={`group text-left px-4 py-3.5 rounded-[5px] border-[1.5px] transition-all duration-300 cursor-pointer ${
                     isActive
-                      ? 'border-[#D2B77F] bg-[#663448] shadow-[0_0_12px_rgba(198,172,126,0.3)]'
-                      : 'border-[#C6AC7E]/65 hover:border-[#D2B77F] bg-[#40202E]/85'
+                      ? 'border-[#D6B875] bg-[#382B25] shadow-[0_0_14px_rgba(214,184,117,0.2)]'
+                      : 'border-[#9E8050]/55 hover:border-[#D6B875] bg-[#201C19]'
                   }`}
                 >
                   <div className="flex items-center justify-between gap-1">
                     <span
                       className={`text-xs font-semibold tracking-[0.2em] ${
-                        isActive ? 'text-[#D2B77F]' : 'text-[#E8DFD1]/75 group-hover:text-[#D2B77F]'
+                        isActive ? 'text-[#D6B875]' : 'text-[#E8DFD1]/75 group-hover:text-[#D6B875]'
                       }`}
                     >
                       {proj.index}
                     </span>
                     {proj.cardTheme === 'warm-personal' && (
-                      <Heart className="w-3 h-3 text-[#D2B77F]" />
+                      <Heart className="w-3 h-3 text-[#D6B875]" />
                     )}
                   </div>
                   <p
                     className={`mt-1.5 font-editorial text-xl leading-tight truncate ${
                       isActive
-                        ? 'text-[#F5EFE5] font-medium'
-                        : 'text-[#E8DFD1] group-hover:text-[#F5EFE5]'
+                        ? 'text-[#F5F0E8] font-medium'
+                        : 'text-[#E8DFD1] group-hover:text-[#F5F0E8]'
                     }`}
                   >
                     {proj.title}

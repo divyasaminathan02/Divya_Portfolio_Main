@@ -5,10 +5,7 @@ import { CODING_PROFILES, CODING_SECTION_META } from '../../data/codingProfiles'
 import {
   DiamondSparkle,
   EditorialReveal,
-  EditorialWatermark,
-  FolioTag,
   GoldCornerFrame,
-  OrbitalMotif,
 } from '../ui/EditorialPrimitives';
 import { TechIcon } from '../ui/TechIcons';
 
@@ -68,13 +65,13 @@ export default function CodingProfilesSection({ onOpenLightbox }) {
   return (
     <section
       id="coding-profiles"
-      className="relative bg-[#E3D6C4] text-[#382B29] py-24 sm:py-28 overflow-x-clip border-t border-[#C6AC7E]/70"
+      className="relative bg-[#201C19] text-[#F5F0E8] py-24 sm:py-28 overflow-x-clip border-b border-[#9E8050]/55"
     >
       <div className="relative z-10 max-w-7xl mx-auto px-5 sm:px-8 lg:px-12">
         {/* SECTION MASTHEAD */}
         <EditorialReveal>
           <div className="flex items-center gap-4 mb-6">
-            <span className="label-micro text-[#663448] shrink-0">
+            <span className="label-micro text-[#D6B875] shrink-0">
               08 — {CODING_SECTION_META.eyebrow}
             </span>
             <motion.div
@@ -85,17 +82,17 @@ export default function CodingProfilesSection({ onOpenLightbox }) {
               style={{ transformOrigin: '0% 50%' }}
               className="gold-hairline-left flex-1"
             />
-            <DiamondSparkle className="w-2.5 h-2.5 text-[#C6AC7E] shrink-0" />
+            <DiamondSparkle className="w-2.5 h-2.5 text-[#D6B875] shrink-0" />
           </div>
 
           <div className="grid grid-cols-1 lg:grid-cols-12 gap-6 lg:gap-10 items-end mb-12 sm:mb-14">
             <div className="lg:col-span-7">
-              <h2 className="font-monument uppercase text-4xl sm:text-5xl lg:text-[54px] font-normal tracking-[-0.015em] leading-[1.03] text-[#542638]">
+              <h2 className="font-monument uppercase text-4xl sm:text-5xl lg:text-[54px] font-normal tracking-[-0.015em] leading-[1.03] text-[#F5F0E8]">
                 {CODING_SECTION_META.heading}
               </h2>
             </div>
             <div className="lg:col-span-5">
-              <p className="text-base sm:text-[17px] text-[#382B29] leading-[1.82] border-l-2 border-[#C6AC7E] pl-5">
+              <p className="text-base sm:text-[17px] text-[#C9BBA8] leading-[1.82] border-l-2 border-[#D6B875] pl-5">
                 {CODING_SECTION_META.introduction}
               </p>
             </div>
@@ -111,23 +108,19 @@ export default function CodingProfilesSection({ onOpenLightbox }) {
             {/* LEETCODE — Dark Architectural Feature (7 columns) */}
             <EditorialReveal className="lg:col-span-7 flex flex-col">
               <GoldCornerFrame
-                dark
+                showCorners
                 cornerSize={14}
-                className="relative overflow-hidden flex-1 bg-[#40202E] text-[#F5EFE5] p-7 sm:p-10 lg:p-12 flex flex-col justify-between group shadow-[0_24px_65px_-28px_rgba(16,16,16,0.55)]"
+                className="relative overflow-hidden flex-1 bg-[#121110] text-[#F5F0E8] p-7 sm:p-10 lg:p-12 flex flex-col justify-between group"
               >
-                <OrbitalMotif
-                  dark
-                  className="hidden sm:block absolute -right-16 -bottom-16 w-[260px] h-[260px] opacity-35"
-                />
                 <div className="relative z-10">
-                  <div className="flex items-center justify-between gap-3 pb-5 border-b border-[#D2B77F]/75">
+                  <div className="flex items-center justify-between gap-3 pb-5 border-b border-[#9E8050]/65">
                     <div className="flex items-center gap-3">
-                      <span className="font-editorial text-2xl text-[#D2B77F]">
+                      <span className="font-editorial text-2xl text-[#D6B875]">
                         {leetcode.index}
                       </span>
-                      <span className="label-micro text-[#F5EFE5]">{leetcode.platform}</span>
+                      <span className="label-micro text-[#F5F0E8]">{leetcode.platform}</span>
                     </div>
-                    <span className="text-xs tracking-[0.18em] text-[#D2B77F]/85">
+                    <span className="text-xs tracking-[0.18em] text-[#D6B875]/90">
                       @{leetcode.handle}
                     </span>
                   </div>
@@ -135,22 +128,22 @@ export default function CodingProfilesSection({ onOpenLightbox }) {
                   {/* Monumental Serif Number Reveal */}
                   <div className="mt-9 grid grid-cols-1 sm:grid-cols-12 gap-6 items-end">
                     <div className="sm:col-span-7">
-                      <p className="font-monument text-7xl sm:text-8xl font-normal text-[#D2B77F] leading-none tracking-[-0.02em]">
+                      <p className="font-monument text-7xl sm:text-8xl font-normal text-[#D6B875] leading-none tracking-[-0.02em]">
                         <AnimatedMetric
                           target={leetcode.targetNumber}
                           suffix={leetcode.suffix}
                         />
                       </p>
-                      <p className="mt-3 label-micro text-[#F5EFE5]">
+                      <p className="mt-3 label-micro text-[#F1E6D2]">
                         {leetcode.metricLabel}
                       </p>
                     </div>
 
-                    <div className="sm:col-span-5 sm:border-l sm:border-[#D2B77F]/75 sm:pl-6">
-                      <p className="text-xs uppercase tracking-[0.22em] text-[#E9DFD0]">
+                    <div className="sm:col-span-5 sm:border-l sm:border-[#9E8050]/65 sm:pl-6">
+                      <p className="text-xs uppercase tracking-[0.22em] text-[#C9BBA8]">
                         {leetcode.secondaryLabel}
                       </p>
-                      <p className="mt-1.5 font-editorial text-3xl sm:text-4xl font-light text-[#F5EFE5]">
+                      <p className="mt-1.5 font-editorial text-3xl sm:text-4xl font-light text-[#F5F0E8]">
                         {leetcode.secondaryValue}
                       </p>
                     </div>
@@ -161,7 +154,7 @@ export default function CodingProfilesSection({ onOpenLightbox }) {
                     <button
                       type="button"
                       onClick={() => openProfileImage(leetcode)}
-                      className="mt-7 group/img relative block w-full overflow-hidden border-[1.5px] border-[#D2B77F]/85 bg-[#663448] cursor-pointer"
+                      className="mt-7 group/img relative block w-full overflow-hidden rounded-[4px] border-[1.5px] border-[#9E8050]/80 hover:border-[#D6B875] bg-[#201C19] transition-colors cursor-pointer"
                     >
                       <img
                         src={leetcode.images[0].src}
@@ -169,7 +162,7 @@ export default function CodingProfilesSection({ onOpenLightbox }) {
                         loading="lazy"
                         className="w-full max-h-44 object-cover object-top transition-transform duration-700 group-hover/img:scale-[1.03]"
                       />
-                      <span className="absolute bottom-2 right-2 p-1.5 bg-[#40202E]/92 text-[#D2B77F]">
+                      <span className="absolute bottom-2 right-2 p-1.5 bg-[#121110]/90 border border-[#D6B875]/60 text-[#D6B875]">
                         <Expand className="w-3.5 h-3.5" />
                       </span>
                     </button>
@@ -177,8 +170,8 @@ export default function CodingProfilesSection({ onOpenLightbox }) {
                 </div>
 
                 {/* Visit Profile CTA */}
-                <div className="mt-9 pt-6 border-t border-[#D2B77F]/75 flex flex-wrap items-center justify-between gap-4">
-                  <span className="text-xs text-[#E9DFD0]">
+                <div className="mt-9 pt-6 border-t border-[#9E8050]/65 flex flex-wrap items-center justify-between gap-4">
+                  <span className="text-xs text-[#C9BBA8]">
                     Verified Resume Record · LeetCode
                   </span>
                   {leetcode.profileUrl && (
@@ -196,43 +189,43 @@ export default function CodingProfilesSection({ onOpenLightbox }) {
               </GoldCornerFrame>
             </EditorialReveal>
 
-            {/* SKILLRACK — Warm Sand Editorial Pillar (5 columns) */}
+            {/* SKILLRACK — Espresso Brown Editorial Pillar (5 columns) */}
             <EditorialReveal className="lg:col-span-5 flex flex-col" delay={0.08}>
               <GoldCornerFrame
-                dark={false}
-                cornerSize={14}
-                className="flex-1 bg-[#E9DFD0] text-[#382B29] p-7 sm:p-10 flex flex-col justify-between"
+                showCorners
+                cornerSize={12}
+                className="flex-1 bg-[#382B25] text-[#F5F0E8] p-7 sm:p-10 flex flex-col justify-between"
               >
                 <div>
-                  <div className="flex items-center justify-between gap-3 pb-5 border-b border-[#D2B77F]/85">
+                  <div className="flex items-center justify-between gap-3 pb-5 border-b border-[#9E8050]/65">
                     <div className="flex items-center gap-3">
-                      <span className="font-editorial text-2xl text-[#C6AC7E]">
+                      <span className="font-editorial text-2xl text-[#D6B875]">
                         {skillrack.index}
                       </span>
-                      <span className="label-micro text-[#382B29]">{skillrack.platform}</span>
+                      <span className="label-micro text-[#F5F0E8]">{skillrack.platform}</span>
                     </div>
-                    <span className="text-xs uppercase tracking-[0.2em] text-[#382B29]">
+                    <span className="text-xs uppercase tracking-[0.2em] text-[#C9BBA8]">
                       Consistent Practice
                     </span>
                   </div>
 
                   <div className="mt-9">
-                    <p className="font-monument text-6xl sm:text-7xl lg:text-[74px] font-normal text-[#382B29] leading-none tracking-[-0.02em]">
+                    <p className="font-monument text-6xl sm:text-7xl lg:text-[74px] font-normal text-[#D6B875] leading-none tracking-[-0.02em]">
                       <AnimatedMetric
                         target={skillrack.targetNumber}
                         suffix={skillrack.suffix}
                       />
                     </p>
-                    <p className="mt-3 label-micro text-[#663448]">
+                    <p className="mt-3 label-micro text-[#F1E6D2]">
                       {skillrack.metricLabel}
                     </p>
                   </div>
 
-                  <div className="mt-7 pt-5 border-t border-[#D2B77F]/80 flex items-baseline justify-between gap-3">
-                    <span className="text-xs uppercase tracking-[0.2em] text-[#382B29]">
+                  <div className="mt-7 pt-5 border-t border-[#9E8050]/55 flex items-baseline justify-between gap-3">
+                    <span className="text-xs uppercase tracking-[0.2em] text-[#C9BBA8]">
                       {skillrack.secondaryLabel}
                     </span>
-                    <span className="font-editorial text-3xl text-[#382B29]">
+                    <span className="font-editorial text-3xl text-[#F5F0E8]">
                       {skillrack.secondaryValue}
                     </span>
                   </div>
@@ -241,7 +234,7 @@ export default function CodingProfilesSection({ onOpenLightbox }) {
                     <button
                       type="button"
                       onClick={() => openProfileImage(skillrack)}
-                      className="mt-6 group/img relative block w-full overflow-hidden border-[1.5px] border-[#D2B77F]/90 cursor-pointer"
+                      className="mt-6 group/img relative block w-full overflow-hidden rounded-[4px] border-[1.5px] border-[#9E8050]/85 hover:border-[#D6B875] transition-colors cursor-pointer"
                     >
                       <img
                         src={skillrack.images[0].src}
@@ -254,21 +247,21 @@ export default function CodingProfilesSection({ onOpenLightbox }) {
                 </div>
 
                 {/* Only display Visit Profile if real Skillrack URL is configured */}
-                <div className="mt-8 pt-5 border-t border-[#D2B77F]/80 flex items-center justify-between gap-3">
+                <div className="mt-8 pt-5 border-t border-[#9E8050]/65 flex items-center justify-between gap-3">
                   {skillrack.profileUrl ? (
                     <a
                       href={skillrack.profileUrl}
                       target="_blank"
                       rel="noreferrer"
-                      className="inline-flex items-center gap-2 px-5 py-2.5 bg-[#542638] text-[#F5EFE5] text-xs uppercase tracking-[0.22em] hover:border-[#C6AC7E] transition-colors"
+                      className="inline-flex items-center gap-2 px-5 py-2.5 text-xs uppercase tracking-[0.22em] btn-gold-primary"
                     >
                       <span>Visit Profile</span>
-                      <ArrowUpRight className="w-3.5 h-3.5 text-[#D2B77F]" />
+                      <ArrowUpRight className="w-3.5 h-3.5" />
                     </a>
                   ) : (
                     <>
-                      <span className="text-xs text-[#382B29]">Verified Resume Record</span>
-                      <DiamondSparkle className="w-2.5 h-2.5 text-[#C6AC7E]" />
+                      <span className="text-xs text-[#C9BBA8]">Verified Resume Record</span>
+                      <DiamondSparkle className="w-2.5 h-2.5 text-[#D6B875]" />
                     </>
                   )}
                 </div>
@@ -279,22 +272,22 @@ export default function CodingProfilesSection({ onOpenLightbox }) {
           {/* BOTTOM ROW — FULL-WIDTH ARCHITECTURAL HACKERRANK BAND (RICH CHARCOAL) */}
           <EditorialReveal delay={0.12}>
             <GoldCornerFrame
-              dark
+              showCorners
               cornerSize={12}
-              className="bg-[#663448] text-[#F5EFE5] p-7 sm:p-10 shadow-[0_24px_65px_-28px_rgba(16,16,16,0.5)]"
+              className="bg-[#542638] text-[#F5F0E8] p-7 sm:p-10"
             >
               <div className="grid grid-cols-1 lg:grid-cols-12 gap-8 items-center">
-                <div className="lg:col-span-4 lg:border-r lg:border-[#D2B77F]/75 lg:pr-8">
+                <div className="lg:col-span-4 lg:border-r lg:border-[#9E8050]/65 lg:pr-8">
                   <div className="flex items-center gap-3 mb-3">
-                    <span className="font-editorial text-2xl text-[#D2B77F]">
+                    <span className="font-editorial text-2xl text-[#D6B875]">
                       {hackerrank.index}
                     </span>
-                    <span className="label-micro text-[#D2B77F]">Verified Badges</span>
+                    <span className="label-micro text-[#D6B875]">Verified Badges</span>
                   </div>
-                  <h3 className="font-monument uppercase text-3xl sm:text-4xl font-normal text-[#F5EFE5]">
+                  <h3 className="font-monument uppercase text-3xl sm:text-4xl font-normal text-[#F5F0E8]">
                     {hackerrank.platform}
                   </h3>
-                  <p className="mt-1.5 text-xs tracking-[0.16em] text-[#E9DFD0]">
+                  <p className="mt-1.5 text-xs tracking-[0.16em] text-[#F1E6D2]">
                     @{hackerrank.handle}
                   </p>
                 </div>
@@ -304,11 +297,11 @@ export default function CodingProfilesSection({ onOpenLightbox }) {
                   {hackerrank.achievements.map((item) => (
                     <div
                       key={item.language}
-                      className="p-5 bg-[#542638] border-[1.5px] border-[#D2B77F]/85 flex flex-col justify-between hover:-translate-y-0.5 transition-transform duration-300"
+                      className="p-5 rounded-[6px] bg-[#201C19]/80 border-[1.5px] border-[#9E8050]/85 hover:border-[#D6B875] flex flex-col justify-between hover:-translate-y-0.5 transition-all duration-300"
                     >
                       <div className="flex items-center justify-between gap-2">
-                        <span className="label-micro text-[#E9DFD0]">{item.language}</span>
-                        <span className="w-7 h-7 flex items-center justify-center bg-[#663448] border border-[#D2B77F]/60 text-[#D2B77F]">
+                        <span className="label-micro text-[#F1E6D2]">{item.language}</span>
+                        <span className="w-7 h-7 flex items-center justify-center rounded-[4px] bg-[#542638] border border-[#D6B875]/65 text-[#D6B875]">
                           <TechIcon
                             name={item.language.toLowerCase().includes('sql') ? 'SQL' : 'C'}
                             className="w-3.5 h-3.5"
@@ -316,14 +309,14 @@ export default function CodingProfilesSection({ onOpenLightbox }) {
                         </span>
                       </div>
                       <div className="mt-3 flex items-center justify-between gap-2">
-                        <span className="font-editorial text-3xl text-[#D2B77F] leading-none">
+                        <span className="font-editorial text-3xl text-[#D6B875] leading-none">
                           {item.stars} Stars
                         </span>
                         <div className="flex items-center gap-1" aria-label={`${item.stars} stars`}>
                           {Array.from({ length: item.stars }).map((_, sIdx) => (
                             <Star
                               key={sIdx}
-                              className="w-4 h-4 fill-[#C6AC7E] text-[#D2B77F]"
+                              className="w-4 h-4 fill-[#D6B875] text-[#E5CA8A]"
                             />
                           ))}
                         </div>
@@ -349,11 +342,11 @@ export default function CodingProfilesSection({ onOpenLightbox }) {
               </div>
 
               {hackerrank.images?.length > 0 && (
-                <div className="mt-6 pt-6 border-t border-[#D2B77F]/75">
+                <div className="mt-6 pt-6 border-t border-[#9E8050]/65">
                   <button
                     type="button"
                     onClick={() => openProfileImage(hackerrank)}
-                    className="group/img relative block w-full overflow-hidden border-[1.5px] border-[#D2B77F]/85 cursor-pointer"
+                    className="group/img relative block w-full overflow-hidden rounded-[4px] border-[1.5px] border-[#9E8050]/85 hover:border-[#D6B875] transition-colors cursor-pointer"
                   >
                     <img
                       src={hackerrank.images[0].src}

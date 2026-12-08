@@ -26,12 +26,12 @@ function ExperienceGallery({ internship, onOpenLightbox }) {
 
   if (images.length === 0) {
     return (
-      <GoldCornerFrame dark cornerSize={12} className="bg-[#663448] p-8 sm:p-12 text-center">
-        <Images className="w-6 h-6 text-[#C6AC7E] mx-auto mb-3 stroke-[1.4]" />
-        <p className="font-editorial text-2xl text-[#F5EFE5]">Project Visuals Ready</p>
-        <p className="mt-2 text-xs text-[#E9DFD0]">
-          Add screenshots inside <code className="text-[#D2B77F]">{internship.folderHint}</code> and
-          register them in <code className="text-[#D2B77F]">src/data/internships.js</code>.
+      <GoldCornerFrame dark cornerSize={12} className="bg-[#382B25] p-8 sm:p-12 text-center">
+        <Images className="w-6 h-6 text-[#D6B875] mx-auto mb-3 stroke-[1.4]" />
+        <p className="font-editorial text-2xl text-[#F5F0E8]">Project Visuals Ready</p>
+        <p className="mt-2 text-xs text-[#C9BBA8]">
+          Add screenshots inside <code className="text-[#D6B875]">{internship.folderHint}</code> and
+          register them in <code className="text-[#D6B875]">src/data/internships.js</code>.
         </p>
       </GoldCornerFrame>
     );
@@ -49,7 +49,7 @@ function ExperienceGallery({ internship, onOpenLightbox }) {
 
   return (
     <div className="space-y-4">
-      <GoldCornerFrame dark cornerSize={14} className="overflow-hidden bg-[#40202E]">
+      <GoldCornerFrame dark cornerSize={14} className="overflow-hidden bg-[#121110]">
         <div className="relative overflow-hidden">
           <AnimatePresence mode="wait">
             <motion.div
@@ -72,7 +72,7 @@ function ExperienceGallery({ internship, onOpenLightbox }) {
                 src={current.src}
                 alt={current.alt || internship.projectTitle}
                 loading="lazy"
-                className="max-h-[66vh] w-auto max-w-full object-contain border-[1.5px] border-[#D2B77F]/80 select-none"
+                className="max-h-[66vh] w-auto max-w-full object-contain border-[1.5px] border-[#D6B875]/80 select-none"
               />
             </motion.div>
           </AnimatePresence>
@@ -88,9 +88,9 @@ function ExperienceGallery({ internship, onOpenLightbox }) {
                 startIndex: idx,
               })
             }
-            className="absolute top-4 right-4 inline-flex items-center gap-1.5 px-3 py-1.5 bg-[#40202E]/94 border-[1.5px] border-[#C6AC7E]/55 text-xs uppercase tracking-[0.2em] text-[#F5EFE5] hover:border-[#C6AC7E] transition-colors cursor-pointer"
+            className="absolute top-4 right-4 inline-flex items-center gap-1.5 px-3 py-1.5 bg-[#121110]/94 border-[1.5px] border-[#9E8050]/55 text-xs uppercase tracking-[0.2em] text-[#F5F0E8] hover:border-[#9E8050] transition-colors cursor-pointer"
           >
-            <Expand className="w-3 h-3 text-[#D2B77F]" />
+            <Expand className="w-3 h-3 text-[#D6B875]" />
             <span>Full Screen</span>
           </button>
 
@@ -100,7 +100,7 @@ function ExperienceGallery({ internship, onOpenLightbox }) {
                 type="button"
                 onClick={prev}
                 aria-label="Previous screenshot"
-                className="absolute left-3 sm:left-4 top-1/2 -translate-y-1/2 w-10 h-10 bg-[#40202E]/92 border-[1.5px] border-[#D2B77F]/90 text-[#F5EFE5] hover:border-[#C6AC7E] flex items-center justify-center cursor-pointer"
+                className="absolute left-3 sm:left-4 top-1/2 -translate-y-1/2 w-10 h-10 bg-[#121110]/92 border-[1.5px] border-[#D6B875]/90 text-[#F5F0E8] hover:border-[#9E8050] flex items-center justify-center cursor-pointer"
               >
                 <ChevronLeft className="w-4 h-4" />
               </button>
@@ -108,7 +108,7 @@ function ExperienceGallery({ internship, onOpenLightbox }) {
                 type="button"
                 onClick={next}
                 aria-label="Next screenshot"
-                className="absolute right-3 sm:right-4 top-1/2 -translate-y-1/2 w-10 h-10 bg-[#40202E]/92 border-[1.5px] border-[#D2B77F]/90 text-[#F5EFE5] hover:border-[#C6AC7E] flex items-center justify-center cursor-pointer"
+                className="absolute right-3 sm:right-4 top-1/2 -translate-y-1/2 w-10 h-10 bg-[#121110]/92 border-[1.5px] border-[#D6B875]/90 text-[#F5F0E8] hover:border-[#9E8050] flex items-center justify-center cursor-pointer"
               >
                 <ChevronRight className="w-4 h-4" />
               </button>
@@ -116,11 +116,11 @@ function ExperienceGallery({ internship, onOpenLightbox }) {
           )}
         </div>
 
-        <div className="px-5 py-4 bg-[#663448] border-t border-[#D2B77F]/75 flex flex-wrap items-center justify-between gap-3">
-          <p className="text-xs sm:text-sm text-[#F5EFE5] leading-relaxed">
+        <div className="px-5 py-4 bg-[#382B25] border-t border-[#D6B875]/75 flex flex-wrap items-center justify-between gap-3">
+          <p className="text-xs sm:text-sm text-[#F5F0E8] leading-relaxed">
             {current.caption || current.alt}
           </p>
-          <span className="label-micro text-[#D2B77F] shrink-0">
+          <span className="label-micro text-[#D6B875] shrink-0">
             {String(idx + 1).padStart(2, '0')} / {String(images.length).padStart(2, '0')}
           </span>
         </div>
@@ -133,10 +133,10 @@ function ExperienceGallery({ internship, onOpenLightbox }) {
               key={`${img.src}-expthumb-${i}`}
               type="button"
               onClick={() => setIdx(i)}
-              className={`relative h-16 w-28 shrink-0 overflow-hidden bg-[#663448] border-[1.5px] transition-all cursor-pointer ${
+              className={`relative h-16 w-28 shrink-0 overflow-hidden bg-[#382B25] border-[1.5px] transition-all cursor-pointer ${
                 i === idx
-                  ? 'border-[#C6AC7E] opacity-100'
-                  : 'border-[#D2B77F]/75 opacity-55 hover:opacity-90'
+                  ? 'border-[#9E8050] opacity-100'
+                  : 'border-[#D6B875]/75 opacity-55 hover:opacity-90'
               }`}
               aria-label={`View screenshot ${i + 1}`}
             >
@@ -186,37 +186,37 @@ export default function InternshipDetailModal({
         animate={{ opacity: 1 }}
         exit={{ opacity: 0 }}
         transition={{ duration: 0.28 }}
-        className="fixed inset-0 z-50 overflow-y-auto bg-[#542638] text-[#F5EFE5]"
+        className="fixed inset-0 z-50 overflow-y-auto bg-[#201C19] text-[#F5F0E8]"
         role="dialog"
         aria-modal="true"
         aria-label={`${internship.organization} — ${internship.role} Case Study`}
       >
         {/* Sticky Editorial Header */}
-        <div className="sticky top-0 z-40 bg-[#542638]/95 backdrop-blur-md border-b border-[#D2B77F]/85">
+        <div className="sticky top-0 z-40 bg-[#201C19]/95 backdrop-blur-md border-b border-[#D6B875]/85">
           <div className="max-w-5xl mx-auto px-5 sm:px-8 h-16 flex items-center justify-between gap-4">
             <button
               type="button"
               onClick={onClose}
-              className="inline-flex items-center gap-2.5 text-xs uppercase tracking-[0.22em] text-[#D2B77F] hover:text-[#F5EFE5] transition-colors cursor-pointer"
+              className="inline-flex items-center gap-2.5 text-xs uppercase tracking-[0.22em] text-[#D6B875] hover:text-[#F5F0E8] transition-colors cursor-pointer"
             >
               <ArrowLeft className="w-4 h-4" />
               <span>Back to Experience</span>
             </button>
 
             <div className="hidden sm:flex items-center gap-2.5">
-              <span className="label-micro text-[#C6AC7E]">{internship.year}</span>
-              <span className="text-[#C6AC7E]/45">·</span>
-              <span className="font-editorial text-xl text-[#F5EFE5]">
+              <span className="label-micro text-[#D6B875]">{internship.year}</span>
+              <span className="text-[#D6B875]/45">·</span>
+              <span className="font-editorial text-xl text-[#F5F0E8]">
                 {internship.organization}
               </span>
             </div>
 
-            <span className="label-micro text-[#D2B77F]">{internship.role}</span>
+            <span className="label-micro text-[#D6B875]">{internship.role}</span>
           </div>
         </div>
 
         {/* BAND 1 — WARM BEIGE HEADER */}
-        <header className="bg-[#E9DFD0] text-[#382B29] border-b border-[#D2B77F]/85 py-14 sm:py-20">
+        <header className="bg-[#29231F] text-[#C9BBA8] border-b border-[#D6B875]/85 py-14 sm:py-20">
           <div className="max-w-5xl mx-auto px-5 sm:px-8">
             <motion.div
               initial={{ opacity: 0, y: 16 }}
@@ -224,36 +224,36 @@ export default function InternshipDetailModal({
               transition={{ duration: 0.55, ease: EASE }}
             >
               <div className="flex flex-wrap items-center gap-3 mb-4">
-                <span className="inline-flex items-center gap-2 px-3 py-1 bg-[#542638] text-[#D2B77F] text-xs uppercase tracking-[0.22em]">
+                <span className="inline-flex items-center gap-2 px-3 py-1 bg-[#201C19] text-[#D6B875] text-xs uppercase tracking-[0.22em]">
                   <Briefcase className="w-3 h-3" />
                   {internship.role}
                 </span>
-                <span className="label-micro text-[#382B29]">{internship.year}</span>
+                <span className="label-micro text-[#C9BBA8]">{internship.year}</span>
               </div>
 
-              <h1 className="font-monument uppercase text-4xl sm:text-6xl font-normal text-[#382B29] leading-[1.03]">
+              <h1 className="font-monument uppercase text-4xl sm:text-6xl font-normal text-[#C9BBA8] leading-[1.03]">
                 {internship.organization}
               </h1>
 
-              <p className="mt-4 font-editorial italic text-2xl sm:text-3xl text-[#382B29]">
+              <p className="mt-4 font-editorial italic text-2xl sm:text-3xl text-[#C9BBA8]">
                 Associated Project:{' '}
-                <span className="text-[#382B29] not-italic">{internship.projectTitle}</span>
+                <span className="text-[#C9BBA8] not-italic">{internship.projectTitle}</span>
               </p>
 
-              <div className="w-24 h-[1.5px] bg-[#C6AC7E] my-7" />
+              <div className="w-24 h-[1.5px] bg-[#D6B875] my-7" />
 
               <div className="grid grid-cols-1 lg:grid-cols-12 gap-8">
                 <div className="lg:col-span-6">
-                  <p className="label-micro text-[#C6AC7E] mb-2">Internship Overview</p>
-                  <p className="text-sm sm:text-base text-[#382B29] leading-[1.82]">
+                  <p className="label-micro text-[#D6B875] mb-2">Internship Overview</p>
+                  <p className="text-sm sm:text-base text-[#C9BBA8] leading-[1.82]">
                     {internship.overview}
                   </p>
                 </div>
-                <div className="lg:col-span-6 lg:border-l lg:border-[#D2B77F]/85 lg:pl-8">
-                  <p className="label-micro text-[#C6AC7E] mb-2">
+                <div className="lg:col-span-6 lg:border-l lg:border-[#D6B875]/85 lg:pl-8">
+                  <p className="label-micro text-[#D6B875] mb-2">
                     Project — {internship.projectTitle}
                   </p>
-                  <p className="text-sm sm:text-base text-[#382B29] leading-[1.82]">
+                  <p className="text-sm sm:text-base text-[#C9BBA8] leading-[1.82]">
                     {internship.projectDescription}
                   </p>
                 </div>
@@ -267,11 +267,11 @@ export default function InternshipDetailModal({
           {/* Associated Project Gallery */}
           <section>
             <div className="flex items-center gap-4 mb-7">
-              <span className="label-micro text-[#D2B77F] shrink-0">
+              <span className="label-micro text-[#D6B875] shrink-0">
                 {internship.projectTitle} — Project Gallery
               </span>
               <div className="gold-hairline-left flex-1" />
-              <DiamondSparkle className="w-2.5 h-2.5 text-[#D2B77F] shrink-0" />
+              <DiamondSparkle className="w-2.5 h-2.5 text-[#D6B875] shrink-0" />
             </div>
 
             <ExperienceGallery internship={internship} onOpenLightbox={onOpenLightbox} />
@@ -280,7 +280,7 @@ export default function InternshipDetailModal({
           {/* Technologies Used (Grouped cleanly e.g. Frontend / Backend or AI / Dev) */}
           <section>
             <div className="flex items-center gap-4 mb-7">
-              <span className="label-micro text-[#D2B77F] shrink-0 flex items-center gap-2">
+              <span className="label-micro text-[#D6B875] shrink-0 flex items-center gap-2">
                 <Layers className="w-3.5 h-3.5" />
                 Technologies &amp; Skills Used
               </span>
@@ -293,14 +293,14 @@ export default function InternshipDetailModal({
                   key={group.label}
                   dark
                   cornerSize={10}
-                  className="bg-[#663448] p-6 sm:p-7"
+                  className="bg-[#382B25] p-6 sm:p-7"
                 >
-                  <p className="label-micro text-[#D2B77F] mb-4">{group.label}</p>
+                  <p className="label-micro text-[#D6B875] mb-4">{group.label}</p>
                   <div className="flex flex-wrap gap-2">
                     {group.items.map((tech) => (
                       <span
                         key={tech}
-                        className="px-3 py-1.5 text-xs uppercase tracking-[0.14em] text-[#F5EFE5] border-[1.5px] border-[#D2B77F]/85 bg-[#542638]"
+                        className="px-3 py-1.5 text-xs uppercase tracking-[0.14em] text-[#F5F0E8] border-[1.5px] border-[#D6B875]/85 bg-[#201C19]"
                       >
                         {tech}
                       </span>
@@ -315,7 +315,7 @@ export default function InternshipDetailModal({
           {internship.certificate && (
             <section>
               <div className="flex items-center gap-4 mb-7">
-                <span className="label-micro text-[#D2B77F] shrink-0">
+                <span className="label-micro text-[#D6B875] shrink-0">
                   Official Certificate of Completion
                 </span>
                 <div className="gold-hairline-left flex-1" />
@@ -332,7 +332,7 @@ export default function InternshipDetailModal({
           )}
 
           {/* Bottom Navigation */}
-          <footer className="pt-10 border-t border-[#D2B77F]/80 flex flex-col sm:flex-row items-center justify-between gap-4">
+          <footer className="pt-10 border-t border-[#D6B875]/80 flex flex-col sm:flex-row items-center justify-between gap-4">
             <button
               type="button"
               onClick={onClose}
@@ -345,17 +345,17 @@ export default function InternshipDetailModal({
               <button
                 type="button"
                 onClick={() => onSelectInternship?.(otherInternship)}
-                className="w-full sm:w-auto inline-flex items-center justify-between sm:justify-end gap-3 px-6 py-3.5 bg-[#663448] gold-border-dark text-[#F5EFE5] cursor-pointer group"
+                className="w-full sm:w-auto inline-flex items-center justify-between sm:justify-end gap-3 px-6 py-3.5 bg-[#382B25] gold-border-dark text-[#F5F0E8] cursor-pointer group"
               >
                 <div className="text-left sm:text-right">
-                  <span className="block text-xs uppercase tracking-[0.2em] text-[#D2B77F]">
+                  <span className="block text-xs uppercase tracking-[0.2em] text-[#D6B875]">
                     Explore Other Experience ({otherInternship.year})
                   </span>
                   <span className="font-editorial text-xl">
                     {otherInternship.organization} — {otherInternship.role}
                   </span>
                 </div>
-                <ArrowRight className="w-4 h-4 text-[#D2B77F] transition-transform group-hover:translate-x-1" />
+                <ArrowRight className="w-4 h-4 text-[#D6B875] transition-transform group-hover:translate-x-1" />
               </button>
             )}
           </footer>
